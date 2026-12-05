@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.1"
     },
-    "CreationDate": "2026-12-06T03:22:10+08:00"
+    "CreationDate": "2026-12-06T04:33:51+08:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -99,6 +99,7 @@
   "MaterialStackup": [
     {
       "Type": "Legend",
+      "Color": "White",
       "Name": "Top Silk Screen"
     },
     {
@@ -168,6 +169,7 @@
     },
     {
       "Type": "Legend",
+      "Color": "White",
       "Name": "Bottom Silk Screen"
     }
   ]

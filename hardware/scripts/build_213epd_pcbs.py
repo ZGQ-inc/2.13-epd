@@ -425,7 +425,8 @@ class BoardBuilder:
     def add_typec_hro(self, x, y, rot=180):
         """
         Official HRO TYPE-C-31-M-12 (LCSC C165948) top-mount 16P Type-C receptacle.
-        Mouth edge sits flush at Y_k = 0 when placed at (x, 3.65, rot=180). No PCB cutout required!
+        Mouth edge overhangs 1.25mm past Y_k = 0 (Y_c = +16.55) when placed at (x, 2.40, rot=180),
+        leaving an exact 1.00mm front wall thickness on the enclosure (OUT_Y2 = +17.55).
         """
         pads = []
         # 16 electrical pins collapsed to 12/14 SMD pads matching KiCad official HRO TYPE-C-31-M-12
@@ -457,7 +458,7 @@ class BoardBuilder:
         self.add_fp_raw(
             "J1", "TYPE-C-31-M-12", "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", "C165948",
             x, y, rot, "F.Cu", pads,
-            silk_lines=[(-4.6, 3.8, 4.6, 3.8)],
+            silk_lines=[(-5.05, -1.80, -5.05, 1.90), (5.05, -1.80, 5.05, 1.90)],
             step_model="components/HRO_TYPE-C-31-M-12.wrl",
             note="Top-mount 16P USB-C (Basic Part)", fanout_len=0.75, extra_pad_sexps=extra
         )
@@ -492,10 +493,35 @@ class BoardBuilder:
             note="Side Tactile Button"
         )
 
-    def add_bat_pad(self, ref, net_name, x, y):
-        pads = [("1", 0.0, 0.0, 2.0, 2.0, net_name, '"F.Cu" "F.Mask" "F.Paste"', "circle")]
-        self.add_fp_raw(ref, net_name, "TestPoint:TestPoint_Pad_D2.0mm", "DNP",
-                        x, y, 0, "F.Cu", pads, in_bom=False)
+    def add_jst_sh_2p(self, x, y, rot=90):
+        """
+        JST SH 1.0mm 2P horizontal SMD battery connector (SM02B-SRSS-TB, LCSC C160402).
+        At rot=90 on bottom-left (6.2, 27.6), plug entry faces inward (+X) into the battery bay.
+        """
+        pads = [
+            ("1", -0.5, -2.0, 0.60, 1.55, "BAT_RAW", '"F.Cu" "F.Mask" "F.Paste"', "roundrect"),
+            ("2",  0.5, -2.0, 0.60, 1.55, "GND", '"F.Cu" "F.Mask" "F.Paste"', "roundrect"),
+            ("MP1", -1.8, 1.875, 1.20, 1.80, "GND", '"F.Cu" "F.Mask" "F.Paste"', "roundrect"),
+            ("MP2",  1.8, 1.875, 1.20, 1.80, "GND", '"F.Cu" "F.Mask" "F.Paste"', "roundrect"),
+        ]
+        silk = [
+            (-2.0, -1.675, -1.05, -1.675), (1.05, -1.675, 2.0, -1.675),
+            (-2.0, -1.675, -2.0, 0.75), (2.0, -1.675, 2.0, 0.75),
+            (-0.95, 2.575, 0.95, 2.575),
+        ]
+        fab = [
+            (-2.0, -1.675, 2.0, -1.675), (2.0, -1.675, 2.0, 2.575),
+            (2.0, 2.575, -2.0, 2.575), (-2.0, 2.575, -2.0, -1.675),
+        ]
+        self.add_fp_raw(
+            "J_BAT", "SM02B-SRSS-TB",
+            "Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal",
+            "C160402",
+            x, y, rot, "F.Cu", pads,
+            silk_lines=silk, fab_lines=fab,
+            step_model="Connector_JST.3dshapes/JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal.step",
+            note="JST SH 1.0mm 2P LiPo Battery Connector", fanout_len=0.0
+        )
 
     def add_epd_connector(self):
         epd_nets = [
@@ -540,7 +566,7 @@ class BoardBuilder:
         # 2. Zone 2: Top Edge Controls (identical X/Y coordinates for ZIF & Solder!)
         self.add_sw_slide(18.5, 1.6, 0)
         self.add_sw_tactile("SW2", 27.5, 1.5, 0, "SW2_BOOT")
-        self.add_typec_hro(37.0, 3.65, 180)
+        self.add_typec_hro(37.0, 2.40, 180)
         self.add_sw_tactile("SW3", 46.5, 1.5, 0, "SW3_BTN")
 
         # 3. Zone 3: EPD Boost Driver
@@ -599,10 +625,9 @@ class BoardBuilder:
         self.add_chip2("R_ADC2", "1M", "0402", "C26083", 40.5, 26.8, 0, "VBAT_ADC", "GND", pro=False, lite=True)
         self.add_chip2("C_ADC", "0.1uF", "0402", "C1525", 40.5, 28.6, 0, "VBAT_ADC", "GND", pro=False, lite=True)
 
-        # J_NFC & Battery Pads
+        # J_NFC & JST SH 1.0mm 2P Battery Connector (bottom-left on F.Cu, plug opening faces +X into battery bay)
         self.add_j_nfc(35.0, 27.3, 0)
-        self.add_bat_pad("PAD_BAT_P", "BAT_RAW", 30.6, 28.4)
-        self.add_bat_pad("PAD_BAT_N", "GND", 28.0, 28.4)
+        self.add_jst_sh_2p(6.2, 27.6, 90)
 
         # 5. Zone 5: ESP32-C6FH8 Bare SoC + Crystals + RF Match + Sensors
         self.add_esp32_c6fh8(50.8, 13.6, 270)
@@ -782,7 +807,7 @@ class MultiLayerRouter:
             self._paint_copper_box(li, 32.08, 28.18, 37.92, BOARD_H, -1, 0.0)
             # J1 NPTH drill holes (0.65mm drill -> radius 0.325 + 0.25 hole_clr + 0.10 margin = 0.68mm box)
             for npx in (37.0 - 2.89, 37.0 + 2.89):
-                self._paint_copper_box(li, npx - 0.68, 6.25 - 0.68, npx + 0.68, 6.25 + 0.68, -1, 0.0)
+                self._paint_copper_box(li, npx - 0.68, 5.00 - 0.68, npx + 0.68, 5.00 + 0.68, -1, 0.0)
             # ANT1 Keepout: strictly block non-RF routing across (58.6..65.0, 0..8.6)
             self._paint_copper_box(li, 58.6, 0.0, BOARD_W, 8.6, -1, 0.0)
         # Keep traces out of U10 package interior on F.Cu so GND/signals don't pinch pins 4 or 7
@@ -956,14 +981,24 @@ class MultiLayerRouter:
                 print(f"  [WARN] Pre-plane via skipped for {net} ({ref}.{pno}) @ ({vx:.2f},{vy:.2f})")
 
         # Verified pin-exit / via escapes keeping crowded U1 south, U10, and R2/R3 alleys deadlock-free
-        def _pre_seg(li: int, net: str, x1: float, y1: float, x2: float, y2: float) -> None:
+        def _pre_seg(li: int, net: str, x1: float, y1: float, x2: float, y2: float, w: float = 0.14) -> None:
             lyr = "F.Cu" if li == 0 else "B.Cu"
-            self.segments.append((lyr, net, 0.14, x1, y1, x2, y2))
-            self._paint_copper_seg(li, x1, y1, x2, y2, 0.14, NET_MAP[net], 0.165)
+            self.segments.append((lyr, net, w, x1, y1, x2, y2))
+            self._paint_copper_seg(li, x1, y1, x2, y2, w, NET_MAP[net], max(0.165, w + 0.02))
 
         def _pre_via(net: str, vx: float, vy: float) -> None:
             self.vias_pos.append((vx, vy, net))
             self._paint_via(vx, vy, NET_MAP[net], 0.175)
+
+        if ("J_BAT", "1") in pk:
+            # Feed bottom-left JST SH1.0 BAT_RAW (4.20, 28.10) along open B.Cu bottom edge to Zone 4 (30.60, 28.40)
+            _pre_seg(0, "BAT_RAW", 4.20, 28.10, 4.20, 29.20, 0.22)
+            _pre_via("BAT_RAW", 4.20, 29.20)
+            _pre_seg(1, "BAT_RAW", 4.20, 29.20, 30.60, 29.20, 0.22)
+            _pre_seg(1, "BAT_RAW", 30.60, 29.20, 30.60, 28.40, 0.22)
+            _pre_via("BAT_RAW", 30.60, 28.40)
+            self.pad_exits[("J_BAT", "1")] = (30.60, 28.40)
+            self.pad_exit_layers[("J_BAT", "1")] = 0
 
         _pre_seg(0, "EPD_SCK", 52.55, 17.50, 54.00, 17.50)
         self.pad_exits[("U1", "24")] = (54.00, 17.50)
@@ -1298,7 +1333,7 @@ class MultiLayerRouter:
             ("RGB_PWR_EN", 0.14), ("RGB_DIN", 0.14), ("RGB_VDD", 0.14), ("SW2_BOOT", 0.14), ("SW2_WAKE", 0.14), ("SW3_BTN", 0.14),
             ("FG_ALRT", 0.14),
             ("EPD_BUSY", 0.14), ("EPD_RST", 0.14), ("EPD_DC", 0.14), ("EPD_CS", 0.14), ("EPD_DIN", 0.14), ("EPD_SCK", 0.14),
-            ("RTC_INT", 0.14), ("IMU_INT", 0.14), ("NFC_GPO", 0.14), ("VBAT_ADC", 0.14),
+            ("RTC_INT", 0.14), ("IMU_INT", 0.14), ("VBAT_ADC", 0.14), ("NFC_GPO", 0.14),
             ("NFC_VEH", 0.14), ("I2C_SCL", 0.14), ("I2C_SDA", 0.14),
             ("NFC_AC0", 0.14), ("NFC_AC1", 0.14),
         ]
@@ -1569,7 +1604,7 @@ def write_kicad_pcb(pcb_path: str, builder: BoardBuilder, router: MultiLayerRout
         '\t\t(pad_to_mask_clearance 0.05)',
         '\t\t(allow_soldermask_bridges_in_footprints yes)',
         '\t\t(stackup',
-        '\t\t\t(layer "F.SilkS" (type "Top Silk Screen"))',
+        '\t\t\t(layer "F.SilkS" (type "Top Silk Screen") (color "White"))',
         '\t\t\t(layer "F.Paste" (type "Top Solder Paste"))',
         '\t\t\t(layer "F.Mask" (type "Top Solder Mask") (thickness 0.01))',
         '\t\t\t(layer "F.Cu" (type "copper") (thickness 0.035))',
@@ -1581,7 +1616,7 @@ def write_kicad_pcb(pcb_path: str, builder: BoardBuilder, router: MultiLayerRout
         '\t\t\t(layer "B.Cu" (type "copper") (thickness 0.035))',
         '\t\t\t(layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.01))',
         '\t\t\t(layer "B.Paste" (type "Bottom Solder Paste"))',
-        '\t\t\t(layer "B.SilkS" (type "Bottom Silk Screen"))',
+        '\t\t\t(layer "B.SilkS" (type "Bottom Silk Screen") (color "White"))',
         '\t\t\t(copper_finish "ENIG")',
         '\t\t\t(dielectric_constraints yes)',
         '\t\t)',
@@ -1616,12 +1651,13 @@ def write_kicad_pcb(pcb_path: str, builder: BoardBuilder, router: MultiLayerRout
     earc(0.0, r, d45, d45, r, 0.0)
 
     # Silkscreen markings (>=0.80mm height, strictly clear of solder mask openings & Edge.Cuts!)
-    lines.append(f'\t(gr_text "2.13 EPD C6 {builder.variant.upper()} V1.0" (at 12.0 29.4 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
-    lines.append(f'\t(gr_text "ON/OFF" (at 18.5 4.2 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
-    lines.append(f'\t(gr_text "SW2" (at 30.8 2.0 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
+    lines.append(f'\t(gr_text "2.13 EPD C6 {builder.variant.upper()} V1.0" (at 21.0 29.4 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.75 0.75) (thickness 0.13))))')
+    lines.append(f'\t(gr_text "ON/OFF" (at 14.0 4.2 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
+    lines.append(f'\t(gr_text "SW2" (at 30.6 2.0 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
     lines.append(f'\t(gr_text "SW3" (at 51.0 2.0 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
-    lines.append(f'\t(gr_text "B+" (at 30.6 26.2 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
-    lines.append(f'\t(gr_text "B-" (at 28.0 26.2 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
+    lines.append(f'\t(gr_text "B+" (at 2.1 28.4 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
+    lines.append(f'\t(gr_text "B-" (at 2.1 26.8 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
+    lines.append(f'\t(gr_text "SH1.0" (at 6.2 24.4 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.75 0.75) (thickness 0.13))))')
     lines.append(f'\t(gr_text "ANT" (at 61.6 1.5 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
     if builder.variant == "solder":
         lines.append(f'\t(gr_text "FPC FLAT ZONE" (at 5.2 15.3 90) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
@@ -1768,21 +1804,60 @@ def run_drc_and_production(out_dir: str, variant: str, pcb_path: str):
         for fn in sorted(os.listdir(gerb_dir)):
             zf.write(os.path.join(gerb_dir, fn), arcname=fn)
 
-    # 3. Export Top/Bottom/Isometric 3D Populated Renders for visual inspection
+    # 3. Export Top/Bottom/Isometric Populated + Bare PCB Renders for visual inspection
     render_dir = os.path.join(REPO_ROOT, "hardware", "renders")
     os.makedirs(render_dir, exist_ok=True)
+    common_flags = ["--preset", "follow_pcb_editor", "--background", "opaque", "--quality", "high"]
     render_jobs = [
-        (f"pcb_{variant}_top.png", ["--side", "top", "--background", "opaque", "--quality", "high"]),
-        (f"pcb_{variant}_bottom.png", ["--side", "bottom", "--background", "opaque", "--quality", "high"]),
-        (f"pcb_{variant}_iso.png", ["--side", "top", "--perspective", "--rotate", "-38,0,22",
-                                    "--floor", "--background", "opaque", "--quality", "high"]),
+        (f"pcb_{variant}_top.png", pcb_path, ["--side", "top", *common_flags]),
+        (f"pcb_{variant}_bottom.png", pcb_path, ["--side", "bottom", *common_flags]),
+        (f"pcb_{variant}_iso.png", pcb_path, ["--side", "top", "--perspective", "--rotate", "-38,0,22",
+                                              "--floor", *common_flags]),
     ]
-    for fn, rargs in render_jobs:
-        out_png = os.path.join(render_dir, fn)
-        subprocess.run(
-            [KICAD_CLI, "pcb", "render", "--width", "1600", "--height", "900", *rargs, "--output", out_png, pcb_path],
-            env=env, capture_output=True, text=True
-        )
+
+    def _strip_models(pcb_src: str) -> str:
+        out: list[str] = []
+        i = 0
+        n = len(pcb_src)
+        while i < n:
+            if pcb_src.startswith("(model ", i):
+                depth = 0
+                j = i
+                while j < n:
+                    if pcb_src[j] == "(":
+                        depth += 1
+                    elif pcb_src[j] == ")":
+                        depth -= 1
+                        if depth == 0:
+                            j += 1
+                            break
+                    j += 1
+                i = j
+                continue
+            out.append(pcb_src[i])
+            i += 1
+        return "".join(out)
+
+    bare_pcb_path = os.path.join(out_dir, f"_bare_{variant}.kicad_pcb")
+    try:
+        with open(pcb_path, "r", encoding="utf-8") as fh:
+            raw_pcb = fh.read()
+        with open(bare_pcb_path, "w", encoding="utf-8") as fh:
+            fh.write(_strip_models(raw_pcb))
+        render_jobs.extend([
+            (f"pcb_{variant}_bare_top.png", bare_pcb_path, ["--side", "top", *common_flags]),
+            (f"pcb_{variant}_bare_bottom.png", bare_pcb_path, ["--side", "bottom", *common_flags]),
+        ])
+        for fn, target_pcb, rargs in render_jobs:
+            out_png = os.path.join(render_dir, fn)
+            subprocess.run(
+                [KICAD_CLI, "pcb", "render", "--width", "1600", "--height", "900", *rargs, "--output", out_png, target_pcb],
+                env=env, capture_output=True, text=True
+            )
+    finally:
+        for tmp_p in (bare_pcb_path, os.path.join(out_dir, f"_bare_{variant}.kicad_prl")):
+            if os.path.exists(tmp_p):
+                os.remove(tmp_p)
     return len(unconn), len(errs), vc
 
 

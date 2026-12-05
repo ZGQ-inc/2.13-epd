@@ -2,7 +2,7 @@ Designator,Mid X,Mid Y,Layer,Rotation
 J_EPD_B,8.800mm,-15.300mm,top,0
 SW1,18.500mm,-1.600mm,top,0
 SW2,27.500mm,-1.500mm,top,0
-J1,37.000mm,-3.650mm,top,180
+J1,37.000mm,-2.400mm,top,180
 SW3,46.500mm,-1.500mm,top,0
 L1,17.500mm,-7.200mm,top,0
 C1,18.500mm,-4.100mm,top,0
@@ -42,6 +42,7 @@ R_ADC1,40.500mm,-25.000mm,top,0
 R_ADC2,40.500mm,-26.800mm,top,0
 C_ADC,40.500mm,-28.600mm,top,0
 J_NFC,35.000mm,-27.300mm,top,0
+J_BAT,6.200mm,-27.600mm,top,90
 U1,50.800mm,-13.600mm,top,270
 Y_MAIN,58.400mm,-13.600mm,top,90
 L_XTAL,58.200mm,-10.600mm,top,0

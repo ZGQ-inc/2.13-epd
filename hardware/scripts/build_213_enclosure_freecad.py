@@ -31,9 +31,9 @@ os.makedirs(OUT_DIR, exist_ok=True)
 # ---------------------------------------------------------------------------
 # Shared Precision Coordinate Frame (Origin = X_c = 31.7 - X_k, Y_c = 15.3 - Y_k, Z_c = B.Cu)
 # ---------------------------------------------------------------------------
-# Outer Enclosure Profile (Slim bezel: 69.80 x 35.70 mm vs 65.0 x 30.6 mm PCB)
-OUT_X1, OUT_X2 = -35.80, 34.00  # 69.80 mm wide (-2.50 mm vs previous)
-OUT_Y1, OUT_Y2 = -17.85, 17.85  # 35.70 mm tall (-3.00 mm vs previous)
+# Outer Enclosure Profile (Slim bezel: 69.80 x 35.10 mm, 1.00 mm front lip over J1 Type-C mouth at +16.55)
+OUT_X1, OUT_X2 = -35.80, 34.00  # 69.80 mm wide
+OUT_Y1, OUT_Y2 = -17.55, 17.55  # 35.10 mm tall (exact 1.00mm over J1 mouth at Y_c=+16.55!)
 OUT_R = 3.20
 
 # Z Stack Planes (B.Cu = 0.00)
@@ -97,6 +97,30 @@ def cyl_z(x: float, y: float, r: float, z1: float, z2: float) -> Part.Shape:
     return Part.makeCylinder(r, abs(z2 - z1), FreeCAD.Vector(x, y, min(z1, z2)), FreeCAD.Vector(0, 0, 1))
 
 
+def stadium_xz_wire(xc: float, y: float, zc: float, w: float, h: float) -> Part.Wire:
+    """Create a true rounded-end stadium/pill wire in the XZ plane (semicircles of r=h/2 at both X ends)."""
+    r = min(h * 0.499, w * 0.48)
+    dx = w * 0.5 - r
+    edges = [
+        Part.makeLine(FreeCAD.Vector(xc - dx, y, zc - r), FreeCAD.Vector(xc + dx, y, zc - r)),
+        Part.Arc(FreeCAD.Vector(xc + dx, y, zc - r), FreeCAD.Vector(xc + dx + r, y, zc), FreeCAD.Vector(xc + dx, y, zc + r)).toShape(),
+        Part.makeLine(FreeCAD.Vector(xc + dx, y, zc + r), FreeCAD.Vector(xc - dx, y, zc + r)),
+        Part.Arc(FreeCAD.Vector(xc - dx, y, zc + r), FreeCAD.Vector(xc - dx - r, y, zc), FreeCAD.Vector(xc - dx, y, zc - r)).toShape(),
+    ]
+    return Part.Wire(edges)
+
+
+def stadium_y_prism(xc: float, y1: float, y2: float, zc: float, w: float, h: float) -> Part.Shape:
+    """Extrude an XZ stadium/pill profile cleanly along +Y from y1 to y2 (true rounded port opening!)."""
+    w1 = stadium_xz_wire(xc, y1, zc, w, h)
+    return Part.Face(w1).extrude(FreeCAD.Vector(0, y2 - y1, 0))
+
+
+def stadium_y_loft(xc: float, y1: float, y2: float, zc: float, w1: float, h1: float, w2: float, h2: float) -> Part.Shape:
+    """Tapered/chamfered stadium loft along +Y for cable plug lead-in bezel."""
+    return Part.makeLoft([stadium_xz_wire(xc, y1, zc, w1, h1), stadium_xz_wire(xc, y2, zc, w2, h2)], True)
+
+
 def export_stl(shape: Part.Shape, name: str):
     stl_path = os.path.join(OUT_DIR, f"{name}.stl")
     step_path = os.path.join(OUT_DIR, f"{name}.step")
@@ -157,24 +181,25 @@ def build_front_housing(variant: str) -> Part.Shape:
     # 7. Main PCB Tray Recess (Z = -0.80 .. 0.00)
     cuts.append(rrect_prism(PCB_X1, PCB_Y1, PCB_X2, PCB_Y2, 1.6, Z_SPLIT - 0.05, Z_PCB_TOP + 0.02))
 
-    # 7b. Exact Type-C Top Shell Relief (TYPE-C-31-M-12 top at Z=-0.80: +0.15mm clearance only in mouth X_c=J1_X+-4.72)
-    cuts.append(rrect_prism(J1_X - 4.72, 15.25, J1_X + 4.72, 17.95, 1.45, Z_SPLIT - 0.05, Z_SPLIT + 0.15))
+    # 7b. Tight XZ Stadium Pill Type-C Relief in Front Housing:
+    # TYPE-C-31-M-12 sits at Y_c = +15.30..+16.55 (overhang 1.25mm, leaving 1.00mm outer wall 16.55..17.55!).
+    # Metal shell (8.94x3.20mm) spans Z=-4.00..-0.80 -> centered Z_c=-2.40. True 9.30x3.52mm pill (r=1.76mm)!
+    cuts.append(stadium_y_prism(J1_X, 15.20, 17.65, -2.40, 9.30, 3.52))
+    cuts.append(stadium_y_loft(J1_X, 17.25, 17.65, -2.40, 9.30, 3.52, 9.80, 4.02))
 
-    # 8. Slimmed Snap-Fit Receiving Channels + Outward Undercut Pockets (>=1.0mm outer wall!)
+    # 8. Slimmed Snap-Fit Receiving Channels + Outward Undercut Pockets (matching 17.55 wall!)
     for axis, pos, sign, length in SNAP_SPECS:
         hl = length * 0.5 + 0.25  # +0.25 clearance per end
         if axis == "H":
-            # Y_c wall (15.55..17.85): beam in [15.70, 16.50], undercut pocket in [16.30, 16.85], outer wall [16.85..17.85]=1.0mm
-            by1, by2 = (15.70, 16.50) if sign > 0 else (-16.50, -15.70)
-            uy1, uy2 = (16.30, 16.85) if sign > 0 else (-16.85, -16.30)
-            cuts.append(rrect_prism(pos - hl, by1, pos + hl, by2, 0.15, Z_SPLIT - 0.05, 0.80))
-            cuts.append(rrect_prism(pos - hl, uy1, pos + hl, uy2, 0.10, 0.05, 0.78))
+            # Y_c wall (15.55..17.55): beam in [15.65, 16.30], undercut pocket in [16.15, 16.62], outer wall 0.93mm
+            by1, by2 = (15.65, 16.30) if sign > 0 else (-16.30, -15.65)
+            uy1, uy2 = (16.15, 16.62) if sign > 0 else (-16.62, -16.15)
+            cuts.append(rrect_prism(pos - hl, by1, pos + hl, by2, 0.12, Z_SPLIT - 0.05, 0.80))
+            cuts.append(rrect_prism(pos - hl, uy1, pos + hl, uy2, 0.08, 0.05, 0.78))
         elif sign < 0:
-            # Left wall (-33.55..-35.80): beam in [-34.65, -33.85], undercut [-35.00, -34.45], outer wall [-35.80..-35.00]=0.8mm? Wait shift beam [-34.55..-33.80], undercut [-34.85..-34.35] -> outer 0.95mm!
             cuts.append(rrect_prism(-34.55, pos - hl, -33.75, pos + hl, 0.15, Z_SPLIT - 0.05, 0.80))
             cuts.append(rrect_prism(-34.85, pos - hl, -34.35, pos + hl, 0.10, 0.05, 0.78))
         else:
-            # Right wall (+31.95..+34.00): beam in [32.15, 32.85], undercut [32.70, 33.15], outer wall [33.15..34.00]=0.85mm
             cuts.append(rrect_prism(32.15, pos - hl, 32.85, pos + hl, 0.15, Z_SPLIT - 0.05, 0.80))
             cuts.append(rrect_prism(32.70, pos - hl, 33.15, pos + hl, 0.10, 0.05, 0.78))
 
@@ -185,7 +210,7 @@ def build_back_cover(tier: str) -> Part.Shape:
     assert tier in ("standard", "longlife")
     # Battery height: 303040/303048 = 3.0mm + 0.35mm swell; 603040/603048 = 6.0mm + 0.35mm swell
     bat_h = 3.35 if tier == "standard" else 6.35
-    z_bat_floor = -4.15  # Clears HRO TYPE-C-31-M-12 bottom (-0.80 - 3.21 = -4.01) safely!
+    z_bat_floor = -4.15  # Clears Type-C (-4.01) and JST SH1.0 2P (-3.76) cleanly!
     z_back_in = z_bat_floor - bat_h
     z_back_out = z_back_in - 1.25  # 1.25mm structural rear shell
 
@@ -197,48 +222,45 @@ def build_back_cover(tier: str) -> Part.Shape:
     except Exception:
         pass
 
-    # 2. Expanded continuous internal cavity: full component + giant battery zone up to ANT1 keepout edge!
-    # Opens X_c in [-33.6, +32.0] down to z_back_in across entire height (battery fits up to ~56.5 x 31.1 mm cleanly!)
+    # 2. Expanded continuous internal cavity: full component + giant battery zone + SH1.0 plug space
     cav_comp = rrect_prism(PCB_X1 - 0.25, PCB_Y1 - 0.25, PCB_X2 + 0.25, PCB_Y2 + 0.25, 1.4, z_bat_floor, Z_SPLIT + 0.1)
     cav_full_floor = rrect_prism(PCB_X1 - 0.15, PCB_Y1 - 0.15, PCB_X2 + 0.15, PCB_Y2 + 0.15, 1.3, z_back_in, z_bat_floor + 0.1)
     shell = shell.cut(Part.makeCompound([cav_comp, cav_full_floor]))
 
-    # 3. Top Wall Control U-Slots & Side Lanyard in Left ANT1 Keepout Zone!
+    # 3. Top Wall Snug Control Slots, True Pill Type-C Port & Side Lanyard in Left ANT1 Keepout Zone!
     ctrl_cuts = [
-        # SW1 MSK12C02 cutout (center +13.20, outer wall ends at 17.85)
-        rrect_prism(SW1_X - 2.6, 15.3, SW1_X + 2.6, 18.0, 0.3, -2.55, Z_SPLIT + 0.1),
-        rrect_prism(SW1_X - 3.6, 15.3, SW1_X + 3.6, 17.0, 0.2, -3.05, Z_SPLIT + 0.1),  # Internal retaining rail pocket
-        # SW2 Button cutout (center +4.20)
-        rrect_prism(SW2_X - 2.0, 15.3, SW2_X + 2.0, 18.0, 0.45, -2.65, Z_SPLIT + 0.1),
-        rrect_prism(SW2_X - 2.9, 15.3, SW2_X + 2.9, 17.0, 0.25, -3.10, Z_SPLIT + 0.1),  # Captive cap flange slot
-        # J1 HRO TYPE-C-31-M-12 Tight Snug Opening (8.94x3.21mm shell + 0.25mm clearance -> 9.44x3.36mm, Z=[-4.16..-0.80])
-        rrect_prism(J1_X - 4.72, 15.25, J1_X + 4.72, 17.95, 1.45, -4.16, Z_SPLIT + 0.1),
-        frustum_rrect(J1_X - 4.72, 17.35, J1_X + 4.72, 17.95, 1.45, -4.16, Z_SPLIT + 0.05, 0.25),
-        # SW3 Button cutout (center -14.80)
-        rrect_prism(SW3_X - 2.0, 15.3, SW3_X + 2.0, 18.0, 0.45, -2.65, Z_SPLIT + 0.1),
-        rrect_prism(SW3_X - 2.9, 15.3, SW3_X + 2.9, 17.0, 0.25, -3.10, Z_SPLIT + 0.1),
-        # Left Side Lanyard Anchor Bar in empty ANT1 keepout side (Y_c = +7.5 .. +12.5, X_c = -35.80 .. -33.30)
-        # Rear slot + Left side window leave a 1.35mm wide x 1.80mm thick flush outer bar at [-35.80..-34.45, z_back_out..z_back_out+1.8]
-        rrect_prism(-34.45, 7.6, -33.25, 12.4, 0.45, z_back_out - 0.1, z_back_out + 4.0),
-        rrect_prism(-35.95, 7.6, -33.25, 12.4, 0.45, z_back_out + 1.80, z_back_out + 4.0),
-        # Fingernail pry notch on Bottom Center-Right seam edge (17.85)
-        rrect_prism(7.5, -18.0, 12.5, -16.8, 0.3, -1.65, Z_SPLIT + 0.1),
+        # SW1 MSK12C02 snug slide slot (center +13.20, travel 2.0mm + 2.55mm neck = 4.80mm window, 1.35mm Z height)
+        rrect_prism(SW1_X - 2.40, 15.30, SW1_X + 2.40, 17.75, 0.25, -2.15, Z_SPLIT + 0.1),
+        rrect_prism(SW1_X - 3.35, 15.30, SW1_X + 3.35, 16.45, 0.20, -2.30, Z_SPLIT + 0.1),  # Flange guide rail
+        # SW2 Snug Pill Button Cutout (center +4.20, 3.50 x 1.30mm window -> only 0.12mm running clearance!)
+        rrect_prism(SW2_X - 1.75, 15.30, SW2_X + 1.75, 17.75, 0.35, -2.10, Z_SPLIT + 0.1),
+        rrect_prism(SW2_X - 2.40, 15.30, SW2_X + 2.40, 16.30, 0.20, -2.25, Z_SPLIT + 0.1),  # Flange pocket
+        # J1 HRO TYPE-C-31-M-12 TRUE ROUNDED PILL OPENING (1.00mm wall over J1 mouth +16.55 -> +17.55!)
+        stadium_y_prism(J1_X, 15.20, 17.65, -2.40, 9.30, 3.52),
+        stadium_y_loft(J1_X, 17.25, 17.65, -2.40, 9.30, 3.52, 9.80, 4.02),
+        # SW3 Snug Pill Button Cutout (center -14.80, 3.50 x 1.30mm window)
+        rrect_prism(SW3_X - 1.75, 15.30, SW3_X + 1.75, 17.75, 0.35, -2.10, Z_SPLIT + 0.1),
+        rrect_prism(SW3_X - 2.40, 15.30, SW3_X + 2.40, 16.30, 0.20, -2.25, Z_SPLIT + 0.1),
+        # Left Side Lanyard Anchor Bar in empty ANT1 keepout side (Y_c = +7.8 .. +12.4)
+        rrect_prism(-34.50, 7.8, -33.30, 12.4, 0.45, z_back_out - 0.1, z_back_out + 4.0),
+        rrect_prism(-35.95, 7.8, -33.30, 12.4, 0.45, z_back_out + 1.80, z_back_out + 4.0),
+        # Fingernail pry notch on Bottom Center-Right seam edge (17.55)
+        rrect_prism(7.5, -17.70, 12.5, -16.55, 0.3, -1.65, Z_SPLIT + 0.1),
     ]
     shell = shell.cut(Part.makeCompound(ctrl_cuts))
 
     # 4. Subtle 0.40mm L-Shaped Antenna Keepout Tactile Marker + 6 Slim Cantilever Snap-Fit Beams
     additions = [
-        # Low 0.40mm tall x 0.80mm wide ridge gently indicating Top-Left ANT1 keepout zone [-33.6..-25.4, +5.8..+15.5]
-        rrect_prism(-25.80, 5.4, -25.00, 15.50, 0.25, z_back_in - 0.1, z_back_in + 0.40),
+        rrect_prism(-25.80, 5.4, -25.00, 15.30, 0.25, z_back_in - 0.1, z_back_in + 0.40),
         rrect_prism(-33.50, 5.4, -25.00, 6.20, 0.25, z_back_in - 0.1, z_back_in + 0.40),
     ]
     for axis, pos, sign, length in SNAP_SPECS:
         hl = length * 0.5
         if axis == "H":
-            by1, by2 = (15.80, 16.40) if sign > 0 else (-16.40, -15.80)
-            hy1, hy2 = (16.35, 16.75) if sign > 0 else (-16.75, -16.35)
-            additions.append(rrect_prism(pos - hl, by1, pos + hl, by2, 0.12, Z_SPLIT - 1.2, 0.65))
-            additions.append(rrect_prism(pos - hl, hy1, pos + hl, hy2, 0.08, 0.12, 0.48))
+            by1, by2 = (15.72, 16.24) if sign > 0 else (-16.24, -15.72)
+            hy1, hy2 = (16.18, 16.52) if sign > 0 else (-16.52, -16.18)
+            additions.append(rrect_prism(pos - hl, by1, pos + hl, by2, 0.10, Z_SPLIT - 1.2, 0.65))
+            additions.append(rrect_prism(pos - hl, hy1, pos + hl, hy2, 0.06, 0.12, 0.48))
         elif sign < 0:
             additions.append(rrect_prism(-34.45, pos - hl, -33.85, pos + hl, 0.12, Z_SPLIT - 1.2, 0.65))
             additions.append(rrect_prism(-34.75, pos - hl, -34.35, pos + hl, 0.08, 0.12, 0.48))
@@ -250,22 +272,25 @@ def build_back_cover(tier: str) -> Part.Shape:
 
 
 def build_switch_cap_slim() -> Part.Shape:
-    """Captive power slide switch cap for SW1 (MSK12C02, 1.4x1.4x2.0mm knob)."""
-    # Fits 2.55mm thin top wall [15.30..17.85]; flange inside [15.3..17.0], neck protrudes 0.75mm past 17.85!
-    flange = rrect_prism(-3.3, -1.0, 3.3, 0.6, 0.3, 0.0, 1.45)
-    neck = rrect_prism(-1.4, 0.5, 1.4, 2.1, 0.3, 0.15, 1.30)
+    """Zero-rattle captive power slide switch cap for SW1 (MSK12C02, 1.40x1.40mm actuator knob)."""
+    # Wall [15.30..17.55]; flange rides in [15.30..16.35]; neck exits through 1.35x4.80mm slot cleanly by 0.85mm
+    flange = rrect_prism(-3.15, -0.85, 3.15, 0.25, 0.25, 0.0, 1.18)
+    neck = rrect_prism(-1.28, 0.20, 1.28, 2.25, 0.30, 0.04, 1.14)
     cap = flange.fuse(neck)
-    slot = rrect_prism(-0.82, -1.05, 0.82, 0.35, 0.08, 0.25, 1.15)
+    # Snug 1.48x1.45mm socket over MSK12C02 1.40x1.40mm slider actuator
+    slot = rrect_prism(-0.74, -0.90, 0.74, 0.55, 0.06, 0.18, 1.05)
     return cap.cut(slot)
 
 
 def build_button_cap_func() -> Part.Shape:
-    """Captive tactile keycap for SW2 / SW3 (B3U-3000P). Print 2 copies."""
-    # Fits 2.55mm thin top wall [15.30..17.85]; flange inside [15.3..17.0], plunger protrudes cleanly past 17.85!
-    flange = rrect_prism(-2.65, -0.7, 2.65, 0.0, 0.25, 0.0, 1.45)
-    plunger = rrect_prism(-1.70, 0.0, 1.70, 2.35, 0.40, 0.12, 1.33)
+    """Zero-rattle captive tactile keycap for SW2 / SW3 (B3U-3000P at Y_c=+15.75). Print 2 copies."""
+    # Back of flange sits flush at Y_c=15.75 against B3U-3000P plunger -> zero axial rattle!
+    # 3.26x1.12mm plunger slides cleanly in 3.50x1.30mm outer window (0.12mm side gap) & protrudes 0.75mm past +17.55!
+    flange = rrect_prism(-2.25, -0.50, 2.25, 0.00, 0.20, 0.0, 1.18)
+    plunger = rrect_prism(-1.63, 0.00, 1.63, 2.05, 0.35, 0.03, 1.15)
     cap = flange.fuse(plunger)
-    recess = cyl_z(0.0, -0.7, 0.65, 0.35, 1.05)
+    # Snug rear cradle recess over B3U-3000P plunger tip
+    recess = rrect_prism(-0.72, -0.55, 0.72, -0.10, 0.15, 0.25, 0.95)
     return cap.cut(recess)
 
 

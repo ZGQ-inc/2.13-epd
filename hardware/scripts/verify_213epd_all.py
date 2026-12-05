@@ -59,8 +59,8 @@ def render_spatial_audit():
     # Panel 1: Front (+Z) Alignment View (X_c, Y_c)
     ax = axes[0]
     ax.set_title("Front (+Z) Spatial Alignment: Window, Screen, NFC Coil & Left Optics (mm)", fontsize=11, fontweight="bold")
-    ax.add_patch(patches.FancyBboxPatch((-35.80, -17.85), 69.80, 35.70, boxstyle="round,pad=0,rounding_size=3.2",
-                                        ec="#2c3e50", fc="#f4f6f7", lw=2, label="Outer Shell (69.8x35.7mm)"))
+    ax.add_patch(patches.FancyBboxPatch((-35.80, -17.55), 69.80, 35.10, boxstyle="round,pad=0,rounding_size=3.2",
+                                        ec="#2c3e50", fc="#f4f6f7", lw=2, label="Outer Shell (69.8x35.1mm)"))
     ax.add_patch(patches.Rectangle((-33.3, -15.3), 65.0, 30.6, ec="#16a085", fc="#e8f8f5", lw=1.5, ls="--", label="PCB (65.0x30.6mm)"))
     ax.add_patch(patches.Rectangle((-29.1, -14.6), 59.3, 29.2, ec="#2980b9", fc="#ebf5fb", alpha=0.7, lw=1.5, label="Glass (59.3x29.2mm)"))
     ax.add_patch(patches.Rectangle((-28.0, -12.5), 47.0, 25.0, ec="#d35400", fc="none", lw=1.8, ls="-.", label="NFC Coil Back (47.0x25.0mm)"))
@@ -73,7 +73,7 @@ def render_spatial_audit():
     ax.add_patch(patches.Rectangle((30.2, -10.7), 1.9, 21.4, ec="#9333ea", fc="none", lw=1.5, ls=":", label="Solder FPC Channel (21.4mm)"))
     # Left B.Cu optics + ANT1 keepout + Left side lanyard bar
     ax.add_patch(patches.Rectangle((-33.3, 6.7), 6.5, 8.6, ec="#b91c1c", fc="#fee2e2", alpha=0.7, label="ANT1 Keepout"))
-    ax.add_patch(patches.Rectangle((-35.8, 7.6), 2.3, 4.8, ec="#475569", fc="#cbd5e1", lw=1.5, label="Side Lanyard Bar"))
+    ax.add_patch(patches.Rectangle((-35.8, 7.8), 2.3, 4.6, ec="#475569", fc="#cbd5e1", lw=1.5, label="Side Lanyard Bar"))
     ax.add_patch(patches.Circle((-30.5, 3.1), 0.70, ec="#2563eb", fc="#60a5fa", lw=1.5, label="RGB LED (SK6805)"))
     ax.add_patch(patches.Circle((-30.5, -2.9), 0.85, ec="#d97706", fc="#fbbf24", lw=1.5, label="Lux Sensor (OPT3001)"))
     ax.set_xlim(-38.5, 37)
@@ -82,26 +82,31 @@ def render_spatial_audit():
     ax.grid(True, alpha=0.3)
     ax.legend(loc="upper right", fontsize=7, ncol=2)
 
-    # Panel 2: Back (-Z) Battery, Top Controls, J_NFC & Snap Beams
+    # Panel 2: Back (-Z) Battery, Top Controls, J_BAT SH1.0, J_NFC & Snap Beams
     ax = axes[1]
-    ax.set_title("Rear (-Z) Assembly: Expanded Battery Bay, Low ANT Marker & Snug Type-C", fontsize=11, fontweight="bold")
-    ax.add_patch(patches.FancyBboxPatch((-35.80, -17.85), 69.80, 35.70, boxstyle="round,pad=0,rounding_size=3.2",
+    ax.set_title("Rear (-Z) Assembly: Expanded Battery + SH1.0, 1mm Type-C & Snug Buttons", fontsize=11, fontweight="bold")
+    ax.add_patch(patches.FancyBboxPatch((-35.80, -17.55), 69.80, 35.10, boxstyle="round,pad=0,rounding_size=3.2",
                                         ec="#2c3e50", fc="#f8fafc", lw=2))
     ax.add_patch(patches.Rectangle((-33.3, -15.3), 65.0, 30.6, ec="#16a085", fc="#ecfdf5", lw=1.5, ls="--", label="PCB (65x30.6mm)"))
     ax.add_patch(patches.Rectangle((-33.3, 6.7), 6.5, 8.6, ec="#dc2626", fc="#fecaca", alpha=0.8, label="ANT1 RF Keepout"))
-    ax.add_patch(patches.Rectangle((-25.8, 5.4), 0.8, 10.1, ec="#ef4444", fc="#fca5a5", lw=1.0, label="0.4mm Keepout Ridge"))
-    ax.add_patch(patches.Rectangle((-24.8, -15.3), 56.6, 30.6, ec="#0284c7", fc="#bae6fd", alpha=0.45, lw=2, label="Expanded Battery Bay (up to 56.6x30.6mm)"))
-    # Top controls
-    for lbl, cx, cw, col in [("SW1", 13.2, 5.2, "#64748b"), ("SW2", 4.2, 4.0, "#10b981"),
-                             ("Type-C J1", -5.3, 9.44, "#334155"), ("SW3", -14.8, 4.0, "#10b981")]:
-        ax.add_patch(patches.Rectangle((cx - cw/2, 15.25), cw, 2.6, ec="black", fc=col, alpha=0.8))
-        ax.text(cx, 18.4, lbl, ha="center", va="bottom", fontsize=8, fontweight="bold")
+    ax.add_patch(patches.Rectangle((-25.8, 5.4), 0.8, 9.9, ec="#ef4444", fc="#fca5a5", lw=1.0, label="0.4mm Keepout Ridge"))
+    ax.add_patch(patches.Rectangle((-24.0, -15.0), 40.0, 30.0, ec="#0284c7", fc="#bae6fd", alpha=0.45, lw=2, label="303040 / 603040 Cell (w/ SH1.0 bay)"))
+    ax.add_patch(patches.Rectangle((23.4, -14.3), 4.2, 4.0, ec="#0f766e", fc="#99f6e4", lw=1.5, label="J_BAT SH1.0-2P"))
+    # Top controls (J1 overhangs +1.25mm leaving 1.00mm wall!)
+    for lbl, cx, cw, y0, ch, col in [
+        ("SW1", 13.2, 4.8, 15.3, 2.25, "#64748b"),
+        ("SW2", 4.2, 3.5, 15.3, 2.25, "#10b981"),
+        ("Type-C J1 (1mm rim)", -5.3, 9.3, 15.3, 1.25, "#334155"),
+        ("SW3", -14.8, 3.5, 15.3, 2.25, "#10b981"),
+    ]:
+        ax.add_patch(patches.Rectangle((cx - cw/2, y0), cw, ch, ec="black", fc=col, alpha=0.8))
+        ax.text(cx, 18.1, lbl, ha="center", va="bottom", fontsize=7.5, fontweight="bold")
     # J_NFC + Left side lanyard
     ax.add_patch(patches.Rectangle((-5.8, -14.4), 5.0, 2.2, ec="#c2410c", fc="#fdba74", lw=1.5, label="J_NFC Notch (X_c=-3.3)"))
-    ax.add_patch(patches.Rectangle((-35.8, 7.6), 2.3, 4.8, ec="#475569", fc="#cbd5e1", lw=1.5))
+    ax.add_patch(patches.Rectangle((-35.8, 7.8), 2.3, 4.6, ec="#475569", fc="#cbd5e1", lw=1.5))
     # 6 Snap Tabs
-    snap_boxes = [(-27.75, 15.80, 6.5, 0.8), (21.25, 15.80, 6.5, 0.8), (-23.5, -16.40, 7.0, 0.8),
-                  (16.0, -16.40, 7.0, 0.8), (-34.45, -12.25, 0.7, 5.5), (32.22, 11.05, 0.7, 3.0)]
+    snap_boxes = [(-27.75, 15.72, 6.5, 0.52), (21.25, 15.72, 6.5, 0.52), (-23.5, -16.24, 7.0, 0.52),
+                  (16.0, -16.24, 7.0, 0.52), (-34.45, -12.25, 0.6, 5.5), (32.22, 11.05, 0.6, 3.0)]
     for i, (sx, sy, sw, sh) in enumerate(snap_boxes):
         ax.add_patch(patches.Rectangle((sx, sy), sw, sh, ec="#7e22ce", fc="#c084fc", lw=1.5,
                                        label="Snap-Fit Beams (x6)" if i == 0 else None))

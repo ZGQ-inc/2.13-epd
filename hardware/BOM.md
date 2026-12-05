@@ -23,6 +23,7 @@
 | **U9** | `PCF8563T` | `TSSOP-8` | `C7787` | ✅ | ❌ DNP | 独立实时时钟（I2C `0x51`） |
 | **U10** | `ST25DV04KC` | `UFDFPN-8 (2×3mm)` | `C2908287` | ✅ | ❌ DNP | 动态 NFC 标签 IC（I2C `0x53/0x57`） |
 | **J_NFC** | `FPC 0.5mm 4P 卧贴` | `FPC_0.5mm_4P` | `C510961` | ✅ | ❌ DNP | 连接贴于屏幕背面的 NFC 天线 FPC |
+| **J_BAT** | `SM02B-SRSS-TB` | `JST SH 1.0mm 2P 卧贴` | `C160402` | ✅ | ✅ | 锂电池接口（主板正面左下角，接口朝右面向电池仓） |
 | **J_EPD_B** | `AFC24-S24FIC-00` *(仅 ZIF 版)* | `0.5mm 24P 上下双接` | `C262292` | 仅 ZIF | 仅 ZIF | 插接款屏幕座（适配 `HINK-E0213A07-A1`） |
 | **J_EPD_A** | `0.8mm 24P 沉金焊盘` *(仅 Solder 版)* | `ENIG Pads` | `—` | 仅 Solder | 仅 Solder | 焊接款屏幕焊盘（适配 `HINK-E0213A41-FPC`） |
 | **J1** | `TYPE-C-31-M-12` | `HRO 16P Type-C` | `C165948` | ✅ | ✅ | USB Type-C 接口（原生 USB JTAG 烧录 + 充电） |
