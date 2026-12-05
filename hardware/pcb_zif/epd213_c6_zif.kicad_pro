@@ -1,0 +1,81 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {
+        "zones": {
+          "min_clearance": 0.2
+        }
+      },
+      "rule_severities": {
+        "clearance": "error",
+        "copper_edge_clearance": "error",
+        "hole_clearance": "error",
+        "hole_to_hole": "error",
+        "holes_co_located": "error",
+        "shorting_items": "error",
+        "tracks_crossing": "error",
+        "unconnected_items": "error",
+        "via_dangling": "error",
+        "track_dangling": "error",
+        "solder_mask_bridge": "warning",
+        "lib_footprint_mismatch": "ignore",
+        "lib_footprint_issues": "ignore",
+        "silk_over_copper": "warning",
+        "silk_overlap": "warning",
+        "text_height": "warning"
+      },
+      "rules": {
+        "min_clearance": 0.127,
+        "min_copper_edge_clearance": 0.3,
+        "min_hole_clearance": 0.25,
+        "min_hole_to_hole": 0.25,
+        "min_resolved_spokes": 2,
+        "min_text_height": 0.7,
+        "min_text_thickness": 0.1,
+        "min_through_hole_diameter": 0.3,
+        "min_track_width": 0.127,
+        "min_via_annular_width": 0.1,
+        "min_via_diameter": 0.45
+      }
+    }
+  },
+  "meta": {
+    "filename": "epd213_c6_zif.kicad_pro",
+    "version": 3
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "bus_width": 12,
+        "clearance": 0.127,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.18,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Default",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2147483647,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.14,
+        "tuning_profile": "",
+        "via_diameter": 0.5,
+        "via_drill": 0.3,
+        "wire_width": 6
+      }
+    ],
+    "meta": {
+      "version": 5
+    }
+  },
+  "schematic": {
+    "top_level_sheets": [
+      {
+        "filename": "epd213_c6_zif.kicad_sch",
+        "name": "Root",
+        "uuid": "4614013f-3303-4822-831d-ab87b21ec6f6"
+      }
+    ]
+  }
+}
