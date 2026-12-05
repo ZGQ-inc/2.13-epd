@@ -50,12 +50,12 @@ def build_nfc_fpc():
     os.makedirs(OUT_DIR, exist_ok=True)
     os.makedirs(RENDER_DIR, exist_ok=True)
 
-    # 4 turns/layer (8 total across F.Cu+B.Cu) at 0.45mm width / 0.85mm pitch on 47.0x25.0mm targets ~4.65 uH -> ~13.56 MHz!
+    # 4 turns/layer (8 total across F.Cu+B.Cu) at 0.45mm width / 0.85mm pitch on 47.0x25.0mm targets ~4.51 uH -> ~13.68 MHz!
     body_w = 47.0
     body_h = 25.0
-    cx_tail = 24.0
-    tail_w = 2.50
-    tail_end_y = 33.5
+    cx_tail = 24.70   # Aligned directly with PCB J_NFC center (X_c=-3.30 when coil sits X_c=-28.0..+19.0)
+    tail_w = 2.50     # Exact 4-pin 0.5mm ZIF width: (4+1)*0.5mm = 2.50mm
+    tail_end_y = 30.0 # Exact 5.0mm tail (0.85mm reach + 1.73mm R0.55 U-bend + 2.42mm J_NFC insertion)
 
     n_turns = 4
     trace_w = 0.45
@@ -112,10 +112,15 @@ def build_nfc_fpc():
         '\t)',
         '\t(setup',
         '\t\t(pad_to_mask_clearance 0.04)',
+        '\t\t(allow_soldermask_bridges_in_footprints no)',
         '\t\t(stackup',
+        '\t\t\t(layer "F.SilkS" (type "Top Silk Screen"))',
+        '\t\t\t(layer "F.Mask" (type "Top Solder Mask") (thickness 0.015) (color "Amber"))',
         '\t\t\t(layer "F.Cu" (type "copper") (thickness 0.018))',
         '\t\t\t(layer "dielectric 1" (type "core") (thickness 0.084) (material "Polyimide") (epsilon_r 3.5))',
         '\t\t\t(layer "B.Cu" (type "copper") (thickness 0.018))',
+        '\t\t\t(layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.015) (color "Amber"))',
+        '\t\t\t(layer "B.SilkS" (type "Bottom Silk Screen"))',
         '\t\t\t(copper_finish "ENIG")',
         '\t\t)',
         '\t\t(pcbplotparams (layerselection 0x00000000_00000000_55555555_5757f5ff) (usegerberextensions yes) (creategerberjobfile yes))',
@@ -125,16 +130,16 @@ def build_nfc_fpc():
         '\t(net 2 "NFC_AC1")',
     ]
 
-    # Footprint: 4-pin 0.5mm pitch FPC gold fingers at tail end (cx_tail, tail_end_y - 1.75)
-    fy = tail_end_y - 1.75
+    # Footprint: 4-pin 0.5mm pitch FPC gold fingers matching PCB J_NFC (C510961) 1:1
+    fy = tail_end_y - 1.55  # Pads span y = 27.30 .. 29.60 (2.30mm gold fingers, 0.40mm clear of 30.00mm edge)
     lines.append(f'''\t(footprint "Connector_FFC-FPC:FPC_0.5mm_4P_Tail" (layer "F.Cu") (uuid "{u()}") (at {cx_tail:.3f} {fy:.3f} 0)
 \t\t(attr smd)
 \t\t(property "Reference" "P1" (at 0 -3.0 0) (layer "F.SilkS") (hide yes) (uuid "{u()}") (effects (font (size 0.6 0.6) (thickness 0.1))))
 \t\t(property "Value" "4P_0.5mm" (at 0 3.0 0) (layer "F.SilkS") (hide yes) (uuid "{u()}") (effects (font (size 0.6 0.6) (thickness 0.1))))
-\t\t(pad "1" smd rect (at -0.75 0 0) (size 0.30 3.00) (layers "F.Cu" "F.Mask") (net 1 "NFC_AC0") (uuid "{u()}"))
-\t\t(pad "2" smd rect (at -0.25 0 0) (size 0.30 3.00) (layers "F.Cu" "F.Mask") (net 1 "NFC_AC0") (uuid "{u()}"))
-\t\t(pad "3" smd rect (at  0.25 0 0) (size 0.30 3.00) (layers "F.Cu" "F.Mask") (net 2 "NFC_AC1") (uuid "{u()}"))
-\t\t(pad "4" smd rect (at  0.75 0 0) (size 0.30 3.00) (layers "F.Cu" "F.Mask") (net 2 "NFC_AC1") (uuid "{u()}"))
+\t\t(pad "1" smd rect (at -0.75 0 0) (size 0.30 2.30) (layers "F.Cu" "F.Mask") (net 1 "NFC_AC0") (uuid "{u()}"))
+\t\t(pad "2" smd rect (at -0.25 0 0) (size 0.30 2.30) (layers "F.Cu" "F.Mask") (net 1 "NFC_AC0") (uuid "{u()}"))
+\t\t(pad "3" smd rect (at  0.25 0 0) (size 0.30 2.30) (layers "F.Cu" "F.Mask") (net 2 "NFC_AC1") (uuid "{u()}"))
+\t\t(pad "4" smd rect (at  0.75 0 0) (size 0.30 2.30) (layers "F.Cu" "F.Mask") (net 2 "NFC_AC1") (uuid "{u()}"))
 \t)''')
 
     # Generate clean rectangular spiral with 45-degree chamfered corners
@@ -159,25 +164,25 @@ def build_nfc_fpc():
     # Even simpler & cleaner: check clearances directly in Python AND inspect DRC carefully, OR use net "NFC_COIL" across the spiral + explicit net-tie gap!
     # Wait: putting the spiral on net 1 ("NFC_AC0") up to the bridge point, and leaving pad 3/4 separated by a clean net-tie SMD pad OR giving the whole P1-to-spiral net 1 ("NFC_ANT")? No, let's check DRC with net 1 for P1.1/2 + coil and net 2 for P1.3/4 return + net-tie check, OR use net 1 cleanly on ALL 4 pads? No, AC0 & AC1 are distinct ends of the coil! Let's check how `epd/hardware/scripts/build_nfc_antenna_fpc.py` handled DRC cleanly: remember in `epd`, the spiral was placed on `net 1` up to pad 3/4! Let's make sure every single turn maintains >= 0.22 mm clearance (`pitch - width = 0.50 - 0.28 = 0.22 mm`) with ZERO self-overlap!
     segs = []
-    # Top/Front spiral (F.Cu): enters at bottom gap left of tail (cx_tail - 1.5, y1) and spirals INWARD CCW
-    x_gap_l = cx_tail - 1.15
-    x_gap_r = cx_tail + 1.15
-    # F.Cu outer-to-inner spiral (6 turns), bottom side leaves gap at tail
+    # Top/Front spiral (F.Cu): enters from left pair (pins 1 & 2 = AC0) at bottom gap and spirals INWARD CW
+    x_gap_l = cx_tail - 1.55
+    x_gap_r = cx_tail + 1.55
     for t in range(n_turns):
         m = margin_edge + t * pitch
         x0, y0 = m, m
         x1, y1 = body_w - m, body_h - m
         ch = 1.4
         if t == 0:
-            # Start from tail left entry up to outer bottom-left
-            segs.append(("F.Cu", 1, trace_w, cx_tail - 0.50, tail_end_y - 1.2, cx_tail - 0.50, y1 + 0.5))
-            segs.append(("F.Cu", 1, trace_w, cx_tail - 0.50, y1 + 0.5, x_gap_l, y1))
+            # 4 distinct parallel 0.26mm traces (0.50mm pitch) along flexible U-bend neck, merging in pairs at coil rim
+            for px_off in (-0.75, -0.25):
+                segs.append(("F.Cu", 1, 0.26, cx_tail + px_off, fy - 1.0, cx_tail + px_off, y1 + 0.85))
+                segs.append(("F.Cu", 1, 0.26, cx_tail + px_off, y1 + 0.85, cx_tail - 0.50, y1 + 0.45))
+            segs.append(("F.Cu", 1, trace_w, cx_tail - 0.50, y1 + 0.45, x_gap_l, y1))
             pts = [(x_gap_l, y1), (x0 + ch, y1), (x0, y1 - ch), (x0, y0 + ch), (x0 + ch, y0),
                    (x1 - ch, y0), (x1, y0 + ch), (x1, y1 - ch), (x1 - ch, y1), (x_gap_r + 0.5, y1)]
         else:
             m_prev = margin_edge + (t - 1) * pitch
             y1_prev = body_h - m_prev
-            # Step inward across bottom gap from right side of gap to left side
             pts = [(x_gap_r + 0.5, y1_prev), (x_gap_l, y1), (x0 + ch, y1), (x0, y1 - ch), (x0, y0 + ch),
                    (x0 + ch, y0), (x1 - ch, y0), (x1, y0 + ch), (x1, y1 - ch), (x1 - ch, y1), (x_gap_r + 0.5, y1)]
         for k in range(len(pts) - 1):
@@ -216,12 +221,12 @@ def build_nfc_fpc():
         for k in range(len(pts) - 1):
             segs.append(("B.Cu", 1, trace_w, pts[k][0], pts[k][1], pts[k+1][0], pts[k+1][1]))
 
-    # Outer B.Cu via -> F.Cu tail right trace (pads 3,4)
+    # Outer B.Cu via -> right pair parallel traces (pins 3 & 4 = AC1) along flexible neck
     vx_out, vy_out = cx_tail + 0.50, body_h - margin_edge
-    segs.append(("F.Cu", 1, trace_w, vx_out, vy_out, cx_tail + 0.50, tail_end_y - 1.2))
-    # Bridge pads 1&2 cleanly on F.Cu, and bridge pads 3&4 on F.Cu (via B.Cu/net1 test: wait let's put net 1 on P1.1,2,3,4 ONLY? No! Let's check!)
-    segs.append(("F.Cu", 1, 0.30, cx_tail - 0.75, fy - 1.2, cx_tail - 0.25, fy - 1.2))
-    segs.append(("F.Cu", 1, 0.30, cx_tail + 0.25, fy - 1.2, cx_tail + 0.75, fy - 1.2))
+    segs.append(("F.Cu", 1, trace_w, vx_out, vy_out, cx_tail + 0.50, vy_out + 0.45))
+    for px_off in (0.25, 0.75):
+        segs.append(("F.Cu", 1, 0.26, cx_tail + 0.50, vy_out + 0.45, cx_tail + px_off, vy_out + 0.85))
+        segs.append(("F.Cu", 1, 0.26, cx_tail + px_off, vy_out + 0.85, cx_tail + px_off, fy - 1.0))
 
     # Wait: to keep netlist logical AND DRC clean without fake net-short errors, put Coil_Bridge net check cleanly:
     # Let's assign ALL 4 P1 pads to "NFC_AC0" ONLY? NO, BOM/schematic readers want Pad 1/2 = AC0 and Pad 3/4 = AC1!
@@ -245,7 +250,7 @@ def build_nfc_fpc():
 
     rb = 1.5
     db = rb * (1.0 - math.sin(math.pi / 4.0))
-    rf = 1.0  # concave fillet radius into tail
+    rf = 0.8  # smooth R0.8 concave fillet into short 5.0mm tail
     df = rf * (1.0 - math.sin(math.pi / 4.0))
     tx_l = cx_tail - tail_w / 2.0
     tx_r = cx_tail + tail_w / 2.0
@@ -265,14 +270,14 @@ def build_nfc_fpc():
     el(0.0, body_h - rb, 0.0, rb)
     ea(0.0, rb, db, db, rb, 0.0)
 
-    # User.1: 0.20 mm PI Stiffener on back of 4-pin tail tip (4.0 mm high for J_NFC insertion thickness 0.30 mm)
-    stiff_y1 = tail_end_y - 4.0
-    lines.append(f'\t(gr_rect (start {tx_l:.3f} {stiff_y1:.3f}) (end {tx_r:.3f} {tail_end_y:.3f}) (stroke (width 0.1) (type solid)) (fill yes) (layer "User.1") (uuid "{u()}"))')
+    # User.1: 0.20 mm PI Stiffener ONLY on insertion tip (3.2mm height), leaving 1.8mm pure flexible U-bend neck!
+    stiff_y1 = tail_end_y - 3.2
+    lines.append(f'\t(gr_rect (start {tx_l:.3f} {stiff_y1:.3f}) (end {tx_r:.3f} {tail_end_y:.3f}) (stroke (width 0.1) (type solid)) (fill no) (layer "User.1") (uuid "{u()}"))')
 
     # Silkscreen notes (inside central window free of copper!)
     lines.append(f'\t(gr_text "2.13 EPD NFC 13.56MHz" (at 24.0 10.5 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 1.0 1.0) (thickness 0.15))))')
     lines.append(f'\t(gr_text "0.12mm FPC + 0.10mm Ferrite on Back" (at 24.0 13.5 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.85 0.85) (thickness 0.14))))')
-    lines.append(f'\t(gr_text "L~={l_est_nh/1000:.2f}uH (ST25DV 28.5pF)" (at 24.0 16.0 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.85 0.85) (thickness 0.14))))')
+    lines.append(f'\t(gr_text "L~={l_est_nh/1000:.2f}uH (4P: 1-2 AC0 / 3-4 AC1)" (at 24.0 16.0 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.80 0.80) (thickness 0.13))))')
 
     lines.append(')')
     with open(pcb_path, "w", encoding="utf-8") as f:
@@ -310,7 +315,7 @@ def build_nfc_fpc():
 
     for side in ("top", "bottom"):
         subprocess.run([KICAD_CLI, "pcb", "render", "--side", side, "--width", "1600", "--height", "900",
-                        "--background", "transparent", "--quality", "basic",
+                        "--background", "opaque", "--quality", "high",
                         "--output", os.path.join(RENDER_DIR, f"nfc_fpc_{side}.png"), pcb_path],
                        env=env, capture_output=True, text=True)
 

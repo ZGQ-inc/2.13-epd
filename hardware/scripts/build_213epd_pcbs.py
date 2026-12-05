@@ -20,8 +20,9 @@ import zipfile
 from collections import Counter, defaultdict
 
 KICAD_CLI = r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe"
-STEP_ROOT = r"C:\Program Files\KiCad\10.0\share\kicad\3dmodels"
+STEP_ROOT = "C:/Program Files/KiCad/10.0/share/kicad/3dmodels"
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+COMP_STEP_ROOT = os.path.join(REPO_ROOT, "hardware", "3d_models", "components").replace("\\", "/")
 
 BOARD_W = 65.0
 BOARD_H = 30.6
@@ -158,7 +159,12 @@ class BoardBuilder:
                     self._add_pad_record(ref, ep["pnum"], gx, gy, gw, gh, ep["layer"], ep["net"], x, y, 0.0, ep["pad_type"])
 
         if step_model:
-            lines.append(f'\t\t(model "{os.path.join(STEP_ROOT, step_model)}"')
+            norm = step_model.replace("\\", "/")
+            if norm.startswith("components/"):
+                model_path = f"{COMP_STEP_ROOT}/{norm.split('/', 1)[1]}"
+            else:
+                model_path = f"{STEP_ROOT}/{norm}"
+            lines.append(f'\t\t(model "{model_path}"')
             lines.append(f'\t\t\t(offset (xyz {step_offset[0]} {step_offset[1]} {step_offset[2]}))')
             lines.append('\t\t\t(scale (xyz 1 1 1))')
             lines.append(f'\t\t\t(rotate (xyz {step_rot[0]} {step_rot[1]} {step_rot[2]}))')
@@ -260,7 +266,7 @@ class BoardBuilder:
             "ANT1", "RFANT3216120A5T", "RF_Antenna:Walsin_RFANT3216120A5T", "C127629",
             x, y, rot, "F.Cu", pads,
             silk_rects=[(-1.6, -0.8, 1.6, 0.8)],
-            step_model=r"Capacitor_SMD.3dshapes\C_1206_3216Metric.step",
+            step_model="components/RFANT3216120A5T.wrl",
             note="2.4GHz Ceramic Antenna (6.5x8.5mm Keepout)"
         )
 
@@ -331,7 +337,8 @@ class BoardBuilder:
             "U6", "QMI8658C", "Package_LGA:LGA-14_2.5x3mm_P0.5mm", "C3021082",
             x, y, rot, "F.Cu", pads,
             silk_lines=[(-1.25, -1.8, 1.25, -1.8), (-1.25, 1.8, 1.25, 1.8)],
-            step_model=r"Package_LGA.3dshapes\Bosch_LGA-14_3x2.5mm_P0.5mm.step",
+            step_model="Package_LGA.3dshapes/Bosch_LGA-14_3x2.5mm_P0.5mm.step",
+            step_rot=(0, 0, 90),
             pro=True, lite=False, note="6-Axis IMU (Pro only)", fanout_len=0.70
         )
 
@@ -348,7 +355,7 @@ class BoardBuilder:
             "U8", "OPT3001DNPR", "Package_SON:Texas_S-PDSO-N6", "C90462",
             x, y, rot, "B.Cu", pads,
             silk_lines=[(-1.0, -1.1, 1.0, -1.1), (-1.0, 1.1, 1.0, 1.1)],
-            step_model=r"Package_SON.3dshapes\WSON-6_1.5x1.5mm_P0.5mm.step",
+            step_model="components/OPT3001_SON6.wrl",
             pro=True, lite=False, note="Ambient Lux Sensor on B.Cu (Pro only)", fanout_len=0.50
         )
 
@@ -396,6 +403,7 @@ class BoardBuilder:
             "J_NFC", "FPC_0.5mm_4P", "Connector_FFC-FPC:FPC_0.5mm_4P_Horizontal", "C510961",
             x, y, rot, "F.Cu", pads,
             silk_lines=[(-1.3, -0.1, 1.3, -0.1), (-1.3, 0.7, 1.3, 0.7)],
+            step_model="components/FPC_0.5mm_4P_Horizontal.wrl",
             pro=True, lite=False, note="Screen-back NFC FPC socket (Pro only)", fanout_len=0.50
         )
 
@@ -410,7 +418,7 @@ class BoardBuilder:
             "LED1", "SK6805-EC15", "LED_SMD:LED_SK6805_1515", "C2890035",
             x, y, rot, "B.Cu", pads,
             silk_lines=[(-0.95, 0.0, 0.95, 0.0)],
-            step_model=r"LED_SMD.3dshapes\LED_0603_1608Metric.step",
+            step_model="components/SK6805_EC15.wrl",
             note="Addressable RGB LED on B.Cu", fanout_len=0.45
         )
 
@@ -450,7 +458,7 @@ class BoardBuilder:
             "J1", "TYPE-C-31-M-12", "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", "C165948",
             x, y, rot, "F.Cu", pads,
             silk_lines=[(-4.6, 3.8, 4.6, 3.8)],
-            step_model=r"Connector_USB.3dshapes\USB_C_Receptacle_HRO_TYPE-C-31-M-12.step",
+            step_model="components/HRO_TYPE-C-31-M-12.wrl",
             note="Top-mount 16P USB-C (Basic Part)", fanout_len=0.75, extra_pad_sexps=extra
         )
 
@@ -507,8 +515,9 @@ class BoardBuilder:
                 "J_EPD_B", "AFC24-S24FIC-00", "Connector_FFC-FPC:FPC_0.5mm_24P_DualContact", "C262292",
                 8.8, 15.3, 0, "F.Cu", pads,
                 silk_lines=[(-0.2, -7.8, 2.1, -7.8), (-0.2, 7.8, 2.1, 7.8)],
-                step_model=r"Connector_FFC-FPC.3dshapes\Hirose_FH12-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal.step",
-                step_rot=(0, 0, -90),
+                step_model="Connector_FFC-FPC.3dshapes/Hirose_FH12-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal.step",
+                step_offset=(-0.4, 0, 0),
+                step_rot=(0, 0, 90),
                 note="0.5mm 24P Dual-Contact ZIF", fanout_len=0.80
             )
         else:
@@ -1759,14 +1768,19 @@ def run_drc_and_production(out_dir: str, variant: str, pcb_path: str):
         for fn in sorted(os.listdir(gerb_dir)):
             zf.write(os.path.join(gerb_dir, fn), arcname=fn)
 
-    # 3. Export Top/Bottom 3D Renders for visual inspection
+    # 3. Export Top/Bottom/Isometric 3D Populated Renders for visual inspection
     render_dir = os.path.join(REPO_ROOT, "hardware", "renders")
     os.makedirs(render_dir, exist_ok=True)
-    for side in ("top", "bottom"):
-        out_png = os.path.join(render_dir, f"pcb_{variant}_{side}.png")
+    render_jobs = [
+        (f"pcb_{variant}_top.png", ["--side", "top", "--background", "opaque", "--quality", "high"]),
+        (f"pcb_{variant}_bottom.png", ["--side", "bottom", "--background", "opaque", "--quality", "high"]),
+        (f"pcb_{variant}_iso.png", ["--side", "top", "--perspective", "--rotate", "-38,0,22",
+                                    "--floor", "--background", "opaque", "--quality", "high"]),
+    ]
+    for fn, rargs in render_jobs:
+        out_png = os.path.join(render_dir, fn)
         subprocess.run(
-            [KICAD_CLI, "pcb", "render", "--side", side, "--width", "1600", "--height", "900",
-             "--background", "transparent", "--quality", "basic", "--output", out_png, pcb_path],
+            [KICAD_CLI, "pcb", "render", "--width", "1600", "--height", "900", *rargs, "--output", out_png, pcb_path],
             env=env, capture_output=True, text=True
         )
     return len(unconn), len(errs), vc
