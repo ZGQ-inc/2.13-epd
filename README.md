@@ -1,6 +1,43 @@
-# 2.13" E-Paper Smart Badge & Desktop Tag (ESP32-C6 Bare SoC)
+# 2.13" 墨水屏随身伴侣 · Open 2.13" E-Badge (`ESP32-C6`)
 
-开源 **2.13 英寸单色墨水屏（212 × 104，SSD1675A / IL3897）** 极致轻薄硬件与外壳全栈方案，面向盒马 2.13" 拆机电子价签（兼容 **0.5 mm 24-Pin ZIF 插接款** `HINK-E0213A07-A1` / `E213A18` 与 **0.8 mm 24-Pin 裸排线焊接款** `HINK-E0213A41-FPC`）。
+<p align="center">
+  <img src="hardware/renders/pcb_zif_iso.png" width="410" alt="2.13英寸 ESP32-C6 ZIF 主板 3D 渲染">
+  <img src="hardware/renders/spatial_audit_stack.png" width="410" alt="2.13英寸 整机空间堆叠与外壳对齐审计图">
+</p>
+
+<p align="center">
+  <b>ESP32-C6FH8 裸芯片集成设计 · 超薄四层沉金主板 · 2×2×2 全兼容模块化硬件 · 软件与固件 WIP</b><br>
+  专为 2.13 英寸单色电子墨水屏（<code>212×104</code>，兼容 <code>HINK-E0213A07-A1</code> / <code>E213A18</code> / <code>HINK-E0213A41-FPC</code>）打造的极致轻薄随身工牌、NFC 名片与桌面标签硬件开源方案。
+</p>
+
+<p align="center">
+  <a href="#-硬件物料清单-bom"><img src="https://img.shields.io/badge/MCU-ESP32--C6FH8_(BLE_5.3%20%2F%208MB)-005ac1.svg" alt="ESP32-C6"></a>
+  <a href="#-2--2--2-模块化组合矩阵"><img src="https://img.shields.io/badge/E--Ink-2.13%22_212%C3%97104_SSD1675A-2e7d32.svg" alt="Screen"></a>
+  <a href="#-自动化验证与生产文件状态"><img src="https://img.shields.io/badge/Hardware-Ready_(DRC_0_Errors)-success.svg" alt="Hardware Ready"></a>
+  <a href="#-软件与固件-wip"><img src="https://img.shields.io/badge/Software%20%26%20Firmware-WIP-orange.svg" alt="Software WIP"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License"></a>
+</p>
+
+---
+
+## 🌟 项目亮点 (Highlights)
+
+1. **2 × 2 × 2 全兼容模块化硬件矩阵**:
+   - 一套机械边界与核心电路同时支持 **0.5 mm 24P 双面触点 ZIF 插接屏**（`HINK-E0213A07-A1` / `E213A18`）与 **0.8 mm 24P 裸排线焊接屏**（`HINK-E0213A41-FPC`）。
+   - 同板支持 **Pro（全传感 + 独立 RTC + 库仑计 + 动态 NFC）** 与 **Lite（极简显示 + 分压低电监测）** 两种 BOM 配置，通过嘉立创 SMT 一键区分贴片。
+   - 配齐 **Standard (`10.75 mm`)** 与 **Long-Life (`13.75 mm`)** 两款卡扣后盖，大电池仓支持 `303040/303048` 至 `603040/603048` 锂电，整机依然薄于原装电子价签（`14.00 mm`）。
+2. **ESP32-C6FH8 裸芯片 + 2.4 GHz 陶瓷天线极简 4 层板 (`65.0 × 30.6 × 0.8 mm`)**:
+   - 采用 `QFN-32 (5×5×0.85 mm)` `ESP32-C6FH8` 裸芯片直驱（内置 8MB Flash，省去外置 Flash 占用与布线），严格按照 **嘉立创 4 层 0.8 mm 沉金券规范** 设计（`< 100×100 mm`、最小线宽/间距 `0.127 mm / 5 mil`、最小信号孔 `0.30 mm`）。
+   - 主频 `40 MHz ±10ppm` 晶振串接 `24 nH` 谐波抑制电感，配合 `CLCCL` 射频匹配与左上角 `RFANT3216120A5T` 全层禁铜净空区；同时将 `Y_C6` 与 `PCF8563T` (`Y_RTC`) 两颗 `32.768 kHz` 晶振物理隔离解耦，避免共振停振风险。
+3. **屏幕背面超薄 `0.12 mm` NFC 天线 FPC（正面刷卡）**:
+   - 配套独立设计双层 `47.0 × 25.0 mm`、4 匝/层 NFC 线圈 FPC，可连同 `0.10 mm` 抗金属铁氧体磁片直接贴合在墨水屏背面。
+   - 尾部弯折引线精准优化至 `5.0 mm`，**4 根 `0.50 mm` 独立镀金手指**直插主板底部 `J_NFC` 卧贴座，与 `ST25DV04KC` 及 `NFC_GPO` 中断联动实现无线触碰唤醒。
+4. **物理零漏电供电架构 + 真 `JST SH 1.0mm` 电池座**:
+   - 电源链路包含 `USBLC6-2SC6` ESD 保护、`TP4054`（`~300 mA`）锂电充电、`AO3401A` 电源路径切换与 `ME6211C33M5G` 500 mA LDO。
+   - 电池接入采用 **JST `SM02B-SRSS-TB` (`SH 1.0mm 2P`, LCSC `C160402`)**，位于主板正面左下角并朝向电池仓开口；拨动开关 `SW1` 可物理硬切断电池供电实现 **0 μA** 关断；底面 `SK6805-EC15` RGB 指示灯由 `Q2` P-MOS 高端断电控制，深度休眠绝不偷电；`SW2` 通过 `BAT54WS` 与 `SW3` 共用深睡唤醒并支持独立/组合多手势输入。
+5. **极致窄边框、圆角 Type-C 与免螺丝卡扣 3D 打印外壳**:
+   - 外轮廓收窄至 **`69.80 × 35.10 mm`**，取消独立亚克力罩与 M2 热熔铜螺母，通过 6 组悬臂卡扣实现前框与后盖直接咔哒咬合。
+   - Type-C 口改为**贴合金属壳体的 XZ 圆角跑道形精密开口**（不再是宽松方孔），前沿壳壁精准收紧至 **`1.00 mm`** 以确保各类 Type-C 数据线插到底；左侧天线置空区一体集成侧面挂绳桥；配合 `0.12 mm` 收紧滑道的防晃开关拨钮与按键帽，以及仅 `0.40 mm` 高的微型天线禁区示位凸棱。
 
 ---
 
@@ -8,43 +45,129 @@
 
 | 维度 | 选项 1 | 选项 2 | 说明 |
 | :--- | :--- | :--- | :--- |
-| **屏幕接口 PCB** | **`pcb_zif`** (0.5mm 上下双接座) | **`pcb_solder`** (0.8mm 沉金焊盘) | 4 层 0.8mm 沉金（兼容嘉立创 4 层券规范：`≥5 mil` 线距、`0.30 mm` 过孔、`≤100×100 mm`） |
-| **功能等级 BOM** | **`Pro`** (全传感器 + 库仑计 + NFC) | **`Lite`** (极简纯屏 + 双晶振改单晶振 + ADC 欠压) | 同板布局，通过 BOM / DNP 一键区分 |
-| **前盖 (`Front`)** | **`case_front_zif.stl`** | **`case_front_solder.stl`** | 取消亚克力与螺母，窄边框 **`69.80 × 35.10 mm`**，紧贴 `TYPE-C-31-M-12` 精准 `1.00 mm` 边距圆角椭圆形开口，卡扣直扣 |
-| **后盖 (`Back`)** | **`case_back_standard.stl`** (整机 **10.75 mm**) | **`case_back_longlife.stl`** (整机 **13.75 mm**) | 大电池仓（最高支持 `303048`/`603048`），左侧天线置空区一体侧挂绳桥，内底仅留 `0.40 mm` 微型禁区标示线 |
+| **屏幕接口 PCB** | **`pcb_zif`** (0.5mm 上下双接座) | **`pcb_solder`** (0.8mm 沉金焊盘) | 4 层 0.8mm 沉金，65.0×30.6 mm，已完整生成工程/Gerber/BOM/CPL |
+| **功能等级 BOM** | **`Pro`** (`42 / 41` 项物料) | **`Lite`** (`37 / 36` 项物料) | 同板布局，通过 `BOM_JLCSMT_Pro.csv` 与 `BOM_JLCSMT_Lite.csv` 一键区分 |
+| **前盖 (`Front`)** | **`case_front_zif.stl`** | **`case_front_solder.stl`** | `69.80 × 35.10 × 2.80 mm`，针对 ZIF 座与裸 FPC 弯折区分别建模让位 |
+| **后盖 (`Back`)** | **`case_back_standard.stl`** (整机 **10.75 mm**) | **`case_back_longlife.stl`** (整机 **13.75 mm**) | 适配 `303040/303048` (`350–600 mAh`) 与 `603040/603048` (`750–1000 mAh`) 锂电池 |
 
 ---
 
-## 📁 目录结构
+## 🖼️ 硬件 3D 渲染与空板预览
+
+| ZIF 版带元件正面 (`Top`) | ZIF 版空板正面 (`Bare Top`) | Solder 版带元件正面 (`Top`) | Solder 版空板正面 (`Bare Top`) |
+| :---: | :---: | :---: | :---: |
+| <img src="hardware/renders/pcb_zif_top.png" width="210" alt="ZIF Top"> | <img src="hardware/renders/pcb_zif_bare_top.png" width="210" alt="ZIF Bare Top"> | <img src="hardware/renders/pcb_solder_top.png" width="210" alt="Solder Top"> | <img src="hardware/renders/pcb_solder_bare_top.png" width="210" alt="Solder Bare Top"> |
+
+| ZIF 版背面 (`Bottom`) | ZIF 版空板背面 (`Bare Bottom`) | Solder 版背面 (`Bottom`) | NFC FPC 天线线圈 |
+| :---: | :---: | :---: | :---: |
+| <img src="hardware/renders/pcb_zif_bottom.png" width="210" alt="ZIF Bottom"> | <img src="hardware/renders/pcb_zif_bare_bottom.png" width="210" alt="ZIF Bare Bottom"> | <img src="hardware/renders/pcb_solder_bottom.png" width="210" alt="Solder Bottom"> | <img src="hardware/renders/nfc_fpc_top.png" width="210" alt="NFC FPC"> |
+
+---
+
+## 🗂️ 规范项目目录结构 (Repository Layout)
 
 ```text
-2.13epd/
-├── README.md
-├── LICENSE
-├── hardware/
-│   ├── BOM.md                      # Pro / Lite / ZIF / Solder 全套物料清单与引脚定义
-│   ├── pcb_zif/                    # 0.5mm 插接版 KiCad 工程、BOM、CPL 与 Gerber 包
-│   ├── pcb_solder/                 # 0.8mm 焊接版 KiCad 工程、BOM、CPL 与 Gerber 包
-│   ├── nfc_fpc/                    # 贴于屏幕背面的 0.12mm 超薄 NFC FPC 线圈工程与 Gerber
-│   ├── 3d_models/                  # 2 前盖 × 2 后盖 + 开关推钮 + 双侧键 STL/STEP 及自定义器件 3D 模型
-│   ├── renders/                    # 含全器件与空板 PCB 3D 实物渲染（Top/Bottom/Iso/Bare）、NFC FPC 及外壳空间校验图
-│   └── scripts/                    # KiCad / FreeCAD 自动化生成（PCB / NFC / 外壳 / 3D 元件）与审计脚本
+.
+├── README.md                          # 项目主说明文档 (硬件架构、装配指南与软件 WIP 状态)
+├── LICENSE                            # MIT 开源授权协议
+├── .gitignore                         # Git 忽略规则
+│
+├── hardware/                          # 全部硬件 PCB、NFC 天线、3D 打印外壳与自动化构建脚手架
+│   ├── BOM.md                         # 详尽硬件 BOM、LCSC 编号、C6 全引脚分配与电池选型对照
+│   ├── pcb_zif/                       # 0.5mm 插接版 KiCad 工程、原理图、Pro/Lite BOM、CPL 与 Gerber 包
+│   ├── pcb_solder/                    # 0.8mm 焊接版 KiCad 工程、原理图、Pro/Lite BOM、CPL 与 Gerber 包
+│   ├── nfc_fpc/                       # 贴于屏幕背面的 0.12mm NFC 线圈 FPC KiCad 工程与 Gerber 包
+│   ├── 3d_models/                     # 2 前盖 × 2 后盖 × 2 按键帽的水密 STL / STEP 与器件 3D 模型
+│   │   └── components/                # HRO Type-C、4P FPC、RFANT、OPT3001、SK6805 自建 3D 模型
+│   ├── renders/                       # KiCad 全器件 & 空板 3D 实物渲染图 + 外壳空间堆叠验证图
+│   └── scripts/                       # KiCad / FreeCAD 自动化脚本 (主板 / NFC FPC / 3D 壳 / 校验)
+│       ├── build_213epd_pcbs.py       # ZIF / SOLDER 四层板全自动生成、布线、DRC、Gerber 与渲染导出
+│       ├── build_213_nfc_fpc.py       # NFC 双层线圈 FPC 自动布线、DRC 与 Gerber 导出
+│       ├── build_213_enclosure_freecad.py # FreeCAD 参数化极窄外壳与按键帽 STL/STEP 生成
+│       ├── build_3d_components.py     # 多材质封装 3D STEP / WRL 生成器
+│       └── verify_213epd_all.py       # 全套 STL 水密/包络校验与空间堆叠渲染审计
+│
+└── demo/                              # 临时硬件点屏验证用的历史 MicroPython 测试脚本 (非最终固件)
+    ├── epd2in13.py                    # HINK-E0213A07-A1 基础驱动参考
+    └── eink*.py / ufont.py            # 时钟/字库屏幕基础点亮示例
 ```
+
+> 📌 规划中的固件源码 (`src/` / `firmware/`) 与前端控制端 (`cf_pages/` / `tools/`) 目前处于留空 **WIP** 状态，待软件开发完成后补充接入。
 
 ---
 
-## ✨ 硬件设计亮点
+## 📋 硬件物料清单 (BOM)
 
-1. **ESP32-C6FH8 / FH4 裸芯片 (`QFN-32 5×5×0.85 mm`) + 2.4 GHz 陶瓷天线**：内置 8MB / 4MB Flash，省去外置 Flash 芯片；`40 MHz ±10ppm` 主晶振 + `24 nH` 谐波抑制 + `CLCCL` 射频匹配网络 + 左上角全层净空陶瓷天线（后方无电池铝膜遮挡）。
-2. **双 `32.768 kHz` 晶振焊盘解耦**：`Y_C6` 接 C6 `GPIO0/GPIO1`（Lite/Pro 均贴），`Y_RTC` 接 `PCF8563T`（仅 Pro 贴），彻底避免共晶振停振。
-3. **双键深睡唤醒 + 全组合按键**：`SW2` (`GPIO9` + `BAT54WS` 隔离至 `LP_GPIO2`) 与 `SW3` (`LP_GPIO3`) 均支持深睡唤醒、独立单击/双击/长按（翻页/返回/确认）及双键同按单击/双击/长按（Home）。
-4. **超薄屏幕背面 NFC（正面感应）**：`0.12 mm` FPC 线圈（`47.0 × 25.0 mm`，双层 4 匝/层，估算电感 `≈ 4.51 µH`，搭 `ST25DV04KC` 约 `13.68 MHz` 谐振）+ `0.10 mm` 铁氧体抗金属磁片贴于屏幕背面；排线尾端经空间折弯计算精准缩短至 `5.0 mm`（`1.8 mm` 弯折颈 + `3.2 mm` 补强），**4 根 `0.50 mm` 间距独立金手指**直插底部 `J_NFC`。
-5. **RGB 待机零漏电设计**：`SK6805-EC15` 供电脚由 `AO3401A` P-MOS 高端开关受控断电，深度休眠不偷电。
+关于全部 **Pro / Lite** 版本贴片器件的型号、封装、嘉立创 LCSC 物料编号（含左下角 `SM02B-SRSS-TB` / `C160402` 电池座、双 `32.768 kHz` 晶振及 RF 匹配网络）、**ESP32-C6FH8 QFN-32 全部 22 路 GPIO 无冲突分配表**以及电池尺寸选型对照，请直接参阅单一事实来源文档：
+
+👉 **[硬件物料清单与 ESP32-C6 引脚分配总表 (`hardware/BOM.md`)](hardware/BOM.md)**
+
+---
+
+## 🖨️ 3D 打印外壳、焊接与组装指南 (Hardware & Enclosure Guide)
+
+### 1. 3D 打印参数推荐 (`hardware/3d_models/`)
+
+<p align="center">
+  <img src="hardware/renders/enclosure_3d_preview.png" width="560" alt="2.13英寸 全套 3D 打印外壳组件预览">
+</p>
+
+| 打印部件 | 外观实测包络 (mm) | 推荐层高 | 填充率 | 支撑设置 | 打印朝向与配合提示 |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **`case_front_zif.stl`** / **`solder`** | `69.80 × 35.10 × 2.80` | 0.12 mm | 100% | 无需支撑 | 正面屏幕框朝下贴紧热床（配纹理 PEI 板可获磨砂面板质感） |
+| **`case_back_standard.stl`** | `69.80 × 35.10 × 9.40` | 0.12 - 0.16 mm | 100% | 局部轻支撑 | 仅顶部 `Type-C` 圆角窗与侧键窗需局部树状支撑；内底有 `0.40 mm` 天线禁区标志棱 |
+| **`case_back_longlife.stl`** | `69.80 × 35.10 × 12.40` | 0.12 - 0.16 mm | 100% | 局部轻支撑 | 同上，对应加厚电池仓，适合 `603040 / 603048` 锂电 |
+| **`switch_cap_slim.stl`** | `6.30 × 3.10 × 1.18` | 0.08 - 0.10 mm | 100% | 无需支撑 | `SW1` 拨动键帽；若 FDM 机器存在 XY 溢料可在切片软件微调 `-0.03~-0.05 mm` 水平扩展 |
+| **`button_cap_func.stl`** *(×2)* | `4.50 × 2.55 × 1.18` | 0.08 - 0.10 mm | 100% | 无需支撑 | `SW2 / SW3` 侧按键帽（需打印 2 枚）；建议与外壳一起采用高韧性树脂或细喷嘴 PETG/PLA+ |
+
+### 2. 打样下单与焊接工艺建议 (PCB + FPC + SMT)
+
+1. **推荐首选嘉立创 (JLC) SMT 贴片加工**：
+   - 主板含 `0402` 阻容、QFN 封装的 `ESP32-C6FH8` / `QMI8658C` / `ST25DV04KC` / `USON-6 OPT3001`，手工焊接极易虚焊或连锡。打样时可直接上传对应版本的 `Gerber_PCB_*.zip`、`BOM_JLCSMT_*.csv` 与 `CPL_JLCSMT.csv`，并注意勾选 **4 层 0.8 mm 沉金工艺**（`pcb_zif` / `pcb_solder` 均满足免费券尺寸规范）。
+2. **2.13" 裸排线焊接款 (`pcb_solder` + `HINK-E0213A41-FPC`) 工艺警告**：
+   - `0.8 mm 24-Pin` 排线必须采用**低温/中温锡膏回流焊（恒温加热台 `200~230°C` 或热风枪小风速均匀扫吹）**；严禁用普通大功率电烙铁长时间硬拖焊，避免聚酰亚胺 FPC 起泡脱铜。
+   - 若直接选用 `pcb_zif` 版本配 `AFC24-S24FIC-00` 连接器，插入屏幕排线锁紧即可免焊。
+3. **屏幕背面 NFC 组装与电池安全检查清单**：
+   - 在 `2.13"` 墨水屏金属/塑料背板上居中贴好 `0.10 mm` 铁氧体抗金属吸波片，再贴上 [`Gerber_NFC_FPC.zip`](hardware/nfc_fpc/Gerber_NFC_FPC.zip)（0.12 mm 聚酰亚胺柔性线路板打样，无补强区弯曲半径留足 `1.8 mm`），尾端 4P 金手指插入主板 `J_NFC` 即可。
+   - **锂电池与极性核对**：务必确认自带保护板的 `3.7V` 锂电池所配 **JST SH 1.0mm 2P 公头**线序与主板丝印一致（**`Pin 1 = B+ (BAT_RAW 红线)`**，**`Pin 2 = B- (GND 黑线)`**），且电池铝塑壳与主板芯片/天线区域之间建议隔垫一条耐高温 Kapton 绝缘胶带。
+   - 拨至 `ON` 上电前，请用万用表蜂鸣档抽测 `3V3-GND`、`VBUS-GND`、`B+/B-` 确认无短路。
 
 ---
 
 ## ✅ 自动化验证与生产文件状态
 
-- **`pcb_zif` / `pcb_solder`**：均已通过 KiCad DRC（**`Unconnected: 0 | Errors: 0`**，仅余丝印压焊盘/孤立铜区类无害 warning），电源接口已配齐左下角 **JST SH 1.0mm 2P (`SM02B-SRSS-TB` / `C160402`)** 电池座，已生成完整 Gerber + Excellon 钻孔包、`BOM_JLCSMT_Pro.csv`、`BOM_JLCSMT_Lite.csv`、`CPL_JLCSMT.csv` 及**含元件 3D 模型 (`top / bottom / iso`) 与无元件空板 (`bare_top / bare_bottom`)** 实物渲染图。
-- **`nfc_fpc`**：KiCad DRC 全绿通过（**`Unconnected: 0 | Errors: 0 | Violations: 0`**），已生成 `Gerber_NFC_FPC.zip`。
-- **`3d_models`**：6 组外壳及按键帽（`case_front_zif`、`case_front_solder`、`case_back_standard`、`case_back_longlife`、`switch_cap_slim`、`button_cap_func`）均已输出水密 `.stl` 与 `.step` 文件，外廓收窄至 **`69.80 × 35.10 mm`**，Type-C 采用贴合金属壳体的圆角椭圆形开口并收紧至 **`1.00 mm`** 前沿厚度，搭配紧密配合的低晃动按键帽，实测装配总厚度 **`10.75 mm` / `13.75 mm`**。
+- **`pcb_zif` / `pcb_solder`**：KiCad 10 DRC 实测通过（**`Unconnected: 0 | Errors: 0`**，仅余丝印压焊盘/局部孤立敷铜提示；异网络铜皮最小间距 `0.1515 mm`、过孔最小间距 `0.1474 mm`，无 `< 0.127 mm` 违规），已输出 Gerber + Excellon 钻孔包、`BOM_JLCSMT_Pro.csv`、`BOM_JLCSMT_Lite.csv`、`CPL_JLCSMT.csv` 以及全套带元件/空板 3D 渲染图。
+- **`nfc_fpc`**：KiCad 10 DRC 全绿零违规（**`Unconnected: 0 | Errors: 0 | Violations: 0`**），已生成 [`Gerber_NFC_FPC.zip`](hardware/nfc_fpc/Gerber_NFC_FPC.zip)。
+- **`3d_models`**：6 组 `.stl` / `.step` 实体全部通过水密检验（`watertight=True`），完整尺寸、体积与空间对齐均通过 [`verify_213epd_all.py`](hardware/scripts/verify_213epd_all.py) 审计。
+
+---
+
+## 🚧 软件与固件 (WIP)
+
+> [!NOTE]
+> 本项目当前已完成并交付全套**硬件工程（ZIF / Solder 主板、NFC 天线 FPC、BOM/CPL 及水密 3D 打印外壳）**；**嵌入式固件与上位机控制软件部分目前尚未开发完成，以下模块均保留为 WIP 占位状态，将在后续硬件打样回板调试阶段逐步开放。**
+
+### 1. ESP32-C6 嵌入式主固件 (`WIP / 待开发`)
+- 🚧 **状态**：`Work In Progress`（计划采用 Rust ESP-IDF 或 ESP-IDF C/C++ 实现，待板载验证后提交至 `src/` 与 `firmware/`）。
+- **硬件接口预留特性**：
+  - `SSD1675A / IL3897` `212×104` 黑白（含快刷/局刷波形）硬件 SPI 驱动；
+  - BLE 5.3 GATT 无线传图、动态 PIN 配对与 `ST25DV04KC` NFC 一碰唤醒（`NFC_GPO`）；
+  - `QMI8658C` 姿态唤醒、`OPT3001` 自动环境光与前端 `SK6805` 指示灯控制、`PCF8563T` 低功耗走时与 `MAX17048` / 分压电量计；
+  - `SW2 / SW3` 深睡单键与双键组合唤醒交互。
+- **编译与烧录指引**：`WIP` — 待固件代码落地后补充分区表、`sdkconfig` 与一键烧录命令。
+
+### 2. BLE / WebBLE 控制端与开放 API (`WIP / 待开发`)
+- 🚧 **状态**：`Work In Progress`（拟对齐 [3.98" BWRY 大屏仓库](https://github.com/ZGQ-inc/3.98-epd) 的离线 PWA 控制台与 HTTP/BLE 推送协议，适配 `212×104` 单色工牌、桌面便签、时钟卡片与抖动画板）。
+- **部署与配对说明**：`WIP — 待前端工坊与协议确定后补充。`
+
+### 3. `demo/` 临时验证脚本说明
+- 仓库 [demo/](demo/) 目录当前保留着早先在 MicroPython 下针对盒马 2.13" `HINK-E0213A07-A1` 的基础点屏驱动与字库测试代码，**仅作屏幕引脚时序验证参考，不代表本仓库最终 ESP32-C6 量产固件**。
+
+---
+
+## 📄 开源许可证 (License)
+
+本项目采用 [MIT 许可证](LICENSE) 开源，欢迎自由打样、修改、二次开发与非商业/商业衍生分享！
+
+> 💡 **关于版权与署名说明**：<br>
+> 版权声明中的 `ZGQ Inc.` 仅为作者个人昵称（Author Handle）。本项目硬件工程文件、结构模型及后续软件代码均遵循宽松的 **MIT 许可证** 开放授权，任何人均可在保留版权与许可声明的前提下自由使用与衍生开发。
