@@ -166,67 +166,60 @@ def build_nfc_fpc():
     segs = []
     # Top/Front spiral (F.Cu): enters from left pair (pins 1 & 2 = AC0) at bottom gap and spirals INWARD CW
     x_gap_l = cx_tail - 1.55
-    x_gap_r = cx_tail + 1.55
+    x_gap_r = cx_tail + 1.75
     for t in range(n_turns):
         m = margin_edge + t * pitch
         x0, y0 = m, m
         x1, y1 = body_w - m, body_h - m
         ch = 1.4
         if t == 0:
-            # 4 distinct parallel 0.26mm traces (0.50mm pitch) along flexible U-bend neck, merging in pairs at coil rim
+            # 4 distinct parallel 0.26mm traces (0.50mm pitch) along flexible U-bend neck
             for px_off in (-0.75, -0.25):
-                segs.append(("F.Cu", 1, 0.26, cx_tail + px_off, fy - 1.0, cx_tail + px_off, y1 + 0.85))
-                segs.append(("F.Cu", 1, 0.26, cx_tail + px_off, y1 + 0.85, cx_tail - 0.50, y1 + 0.45))
-            segs.append(("F.Cu", 1, trace_w, cx_tail - 0.50, y1 + 0.45, x_gap_l, y1))
+                segs.append(("F.Cu", 1, 0.26, cx_tail + px_off, fy - 1.0, cx_tail + px_off, 25.35))
+                segs.append(("F.Cu", 1, 0.26, cx_tail + px_off, 25.35, cx_tail - 0.55, 25.00))
+            segs.append(("F.Cu", 1, trace_w, cx_tail - 0.55, 25.00, x_gap_l, y1))
             pts = [(x_gap_l, y1), (x0 + ch, y1), (x0, y1 - ch), (x0, y0 + ch), (x0 + ch, y0),
-                   (x1 - ch, y0), (x1, y0 + ch), (x1, y1 - ch), (x1 - ch, y1), (x_gap_r + 0.5, y1)]
+                   (x1 - ch, y0), (x1, y0 + ch), (x1, y1 - ch), (x1 - ch, y1), (x_gap_r, y1)]
         else:
             m_prev = margin_edge + (t - 1) * pitch
             y1_prev = body_h - m_prev
-            pts = [(x_gap_r + 0.5, y1_prev), (x_gap_l, y1), (x0 + ch, y1), (x0, y1 - ch), (x0, y0 + ch),
-                   (x0 + ch, y0), (x1 - ch, y0), (x1, y0 + ch), (x1, y1 - ch), (x1 - ch, y1), (x_gap_r + 0.5, y1)]
+            pts = [(x_gap_r, y1_prev), (x_gap_l, y1), (x0 + ch, y1), (x0, y1 - ch), (x0, y0 + ch),
+                   (x0 + ch, y0), (x1 - ch, y0), (x1, y0 + ch), (x1, y1 - ch), (x1 - ch, y1), (x_gap_r, y1)]
         for k in range(len(pts) - 1):
             segs.append(("F.Cu", 1, trace_w, pts[k][0], pts[k][1], pts[k+1][0], pts[k+1][1]))
 
-    # Innermost end of F.Cu spiral drops via at (cx_tail + 1.15, body_h - (margin_edge + (n_turns-1)*pitch)) -> B.Cu!
+    # Innermost end of F.Cu spiral steps cleanly INSIDE inner window (vy_in = y1_inner - 0.90) so via never touches Turn 3!
     m_in = margin_edge + (n_turns - 1) * pitch
-    vx_in, vy_in = x_gap_r + 0.5, body_h - m_in
-    # B.Cu spirals OUTWARD in same winding direction (additive magnetic flux!)
+    y1_in = body_h - m_in
+    vx_in, vy_in = cx_tail + 0.50, y1_in - 0.90
+    segs.append(("F.Cu", 1, trace_w, x_gap_r, y1_in, vx_in, vy_in))
+
+    # B.Cu spirals OUTWARD in SAME clockwise direction (additive magnetic flux, zero trace overlap!):
+    # From inner via (vx_in, vy_in) -> (x_gap_l, y1_in) -> CW loop -> (x_gap_r, y1) -> step down-left to (x_gap_l, y1_next)!
     for t in range(n_turns - 1, -1, -1):
         m = margin_edge + t * pitch
         x0, y0 = m, m
         x1, y1 = body_w - m, body_h - m
         ch = 1.4
         if t == n_turns - 1:
-            pts = [(vx_in, vy_in), (x_gap_r + 1.4, y1 - 0.5), (x1 - ch, y1 - 0.5)]
-            # Clean B.Cu offset concentric from F.Cu by 0mm (stacked aligned) spiraling outward clockwise from bottom-right -> top -> left -> bottom!
-        # Let's make B.Cu spiral cleanly outward from vx_in through TOP-RIGHT-BOTTOM-LEFT so current flows SAME direction as F.Cu!
-        # Notice F.Cu went: Bottom-Left -> Left -> Top -> Right -> Bottom-Right (Clockwise around screen = CCW? Wait: x0->x1 at Top is Rightward = CW in Y-down!)
-        # Yes! Bottom(x_gap_l->x0) -> Left(up y1->y0) -> Top(right x0->x1) -> Right(down y0->y1) -> Bottom(left x1->x_gap_r) = CLOCKWISE!
-        # For B.Cu to ALSO flow CLOCKWISE while moving OUTWARD from inner via (vx_in, vy_in) at bottom:
-        # From (vx_in, vy_in) -> go LEFT along bottom -> UP left side -> RIGHT top -> DOWN right side -> LEFT to next outer turn!
-        x_entry = vx_in if t == n_turns - 1 else (x_gap_r + 0.5)
-        pts = [
-            (x_entry, y1),
-            (x_gap_l, y1),
-            (x0 + ch, y1), (x0, y1 - ch), (x0, y0 + ch), (x0 + ch, y0),
-            (x1 - ch, y0), (x1, y0 + ch), (x1, y1 - ch), (x1 - ch, y1),
-        ]
-        if t > 0:
-            y1_next = body_h - (margin_edge + (t - 1) * pitch)
-            pts.extend([(x_gap_r + 0.5, y1), (x_gap_r + 0.5, y1_next)])
+            pts = [(vx_in, vy_in), (x_gap_l, y1)]
         else:
-            # Outer B.Cu end drops via to F.Cu tail right trace (pads 3,4)
-            pts.append((cx_tail + 0.50, y1))
+            m_prev = margin_edge + (t + 1) * pitch
+            y1_prev = body_h - m_prev
+            pts = [(x_gap_r, y1_prev), (x_gap_l, y1)]
+        pts.extend([
+            (x0 + ch, y1), (x0, y1 - ch), (x0, y0 + ch), (x0 + ch, y0),
+            (x1 - ch, y0), (x1, y0 + ch), (x1, y1 - ch), (x1 - ch, y1), (x_gap_r, y1)
+        ])
         for k in range(len(pts) - 1):
             segs.append(("B.Cu", 1, trace_w, pts[k][0], pts[k][1], pts[k+1][0], pts[k+1][1]))
 
-    # Outer B.Cu via -> right pair parallel traces (pins 3 & 4 = AC1) along flexible neck
-    vx_out, vy_out = cx_tail + 0.50, body_h - margin_edge
-    segs.append(("F.Cu", 1, trace_w, vx_out, vy_out, cx_tail + 0.50, vy_out + 0.45))
+    # Outer B.Cu end drops via OUTSIDE Turn 0 at (cx_tail + 0.50, 24.95) -> >=0.50mm clear of F.Cu Turn 0->1 and AC0!
+    vx_out, vy_out = cx_tail + 0.50, 24.95
+    segs.append(("B.Cu", 1, trace_w, x_gap_r, body_h - margin_edge, vx_out, vy_out))
     for px_off in (0.25, 0.75):
-        segs.append(("F.Cu", 1, 0.26, cx_tail + 0.50, vy_out + 0.45, cx_tail + px_off, vy_out + 0.85))
-        segs.append(("F.Cu", 1, 0.26, cx_tail + px_off, vy_out + 0.85, cx_tail + px_off, fy - 1.0))
+        segs.append(("F.Cu", 1, 0.26, vx_out, vy_out, cx_tail + px_off, 25.35))
+        segs.append(("F.Cu", 1, 0.26, cx_tail + px_off, 25.35, cx_tail + px_off, fy - 1.0))
 
     # Wait: to keep netlist logical AND DRC clean without fake net-short errors, put Coil_Bridge net check cleanly:
     # Let's assign ALL 4 P1 pads to "NFC_AC0" ONLY? NO, BOM/schematic readers want Pad 1/2 = AC0 and Pad 3/4 = AC1!
