@@ -58,9 +58,10 @@ SW2_X = 31.7 - 27.5  # +4.20
 J1_X  = 31.7 - 37.0  # -5.30
 SW3_X = 31.7 - 46.5  # -14.80
 
-# Left Bezel Optical Sensors (B.Cu at X_c = -30.50)
-LED_X, LED_Y = -30.50, 3.10
-OPT_X, OPT_Y = -30.50, -2.90
+# Left Bezel Front Sensors (B.Cu facing Front +Z at X_c = -30.50, thermally isolated from F.Cu C6)
+LED_X,   LED_Y   = -30.50,  3.10
+OPT_X,   OPT_Y   = -30.50, -2.90
+SHT40_X, SHT40_Y = -30.50, -8.50
 
 
 def rrect_wire(x1: float, y1: float, x2: float, y2: float, r: float, z: float = 0.0) -> Part.Wire:
@@ -170,6 +171,9 @@ def build_front_housing(variant: str) -> Part.Shape:
     # OPT3001 Ambient Lux aperture (r=1.05 leaves 0.10mm solid clearance to SCR_X1=-29.35)
     cuts.append(cyl_z(OPT_X, OPT_Y, 1.05, 0.90, 1.45))
     cuts.append(cyl_z(OPT_X, OPT_Y, 0.75, 0.90, Z_FRONT_FACE + 0.1))
+    # SHT40 Front Breathable Vent Aperture (r=1.05 inner pocket -> r=0.80 front air hole, isolated from rear C6 heat)
+    cuts.append(cyl_z(SHT40_X, SHT40_Y, 1.05, 0.90, 1.45))
+    cuts.append(cyl_z(SHT40_X, SHT40_Y, 0.80, 0.90, Z_FRONT_FACE + 0.1))
 
     # 5. Screen-Back NFC FPC Tail Fold Relief at PCB notch (X_c in [-5.8, -0.8], Y_c in [-14.4, -12.8])
     cuts.append(rrect_prism(-5.8, -14.4, -0.8, -12.8, 0.2, Z_PCB_TOP - 0.05, 0.50))
@@ -212,7 +216,7 @@ def build_back_cover(tier: str) -> Part.Shape:
     bat_h = 3.35 if tier == "standard" else 6.35
     z_bat_floor = -4.15  # Clears Type-C (-4.01) and JST SH1.0 2P (-3.76) cleanly!
     z_back_in = z_bat_floor - bat_h
-    z_back_out = z_back_in - 1.25  # 1.25mm structural rear shell
+    z_back_out = z_back_in - 1.45  # 1.45mm structural rear shell (allows 0.50mm deep EPD-side wire trough w/ 0.95mm floor!)
 
     # 1. Outer solid shell [Z_back_out .. Z_SPLIT (-0.80)]
     shell = rrect_prism(OUT_X1, OUT_Y1, OUT_X2, OUT_Y2, OUT_R, z_back_out, Z_SPLIT)
@@ -222,10 +226,12 @@ def build_back_cover(tier: str) -> Part.Shape:
     except Exception:
         pass
 
-    # 2. Expanded continuous internal cavity: full component + giant battery zone + SH1.0 plug space
+    # 2. Expanded continuous internal cavity + Dedicated Recessed Battery Wire Channel on EPD-FPC Side (+X_c)
     cav_comp = rrect_prism(PCB_X1 - 0.25, PCB_Y1 - 0.25, PCB_X2 + 0.25, PCB_Y2 + 0.25, 1.4, z_bat_floor, Z_SPLIT + 0.1)
     cav_full_floor = rrect_prism(PCB_X1 - 0.15, PCB_Y1 - 0.15, PCB_X2 + 0.15, PCB_Y2 + 0.15, 1.3, z_back_in, z_bat_floor + 0.1)
-    shell = shell.cut(Part.makeCompound([cav_comp, cav_full_floor]))
+    # 6.8mm x 30.1mm recessed wire trench (X_c = +25.20..+32.00) on the EPD-FPC side, aligned with J_BAT (X_c=+25.58, Y_c=-12.40)
+    cav_wire_trench = rrect_prism(25.20, PCB_Y1 + 0.20, 32.00, PCB_Y2 - 0.55, 0.65, z_back_in - 0.50, z_back_in + 0.15)
+    shell = shell.cut(Part.makeCompound([cav_comp, cav_full_floor, cav_wire_trench]))
 
     # 3. Top Wall Snug Control Slots, True Pill Type-C Port & Side Lanyard in Left ANT1 Keepout Zone!
     ctrl_cuts = [
@@ -249,10 +255,11 @@ def build_back_cover(tier: str) -> Part.Shape:
     ]
     shell = shell.cut(Part.makeCompound(ctrl_cuts))
 
-    # 4. Subtle 0.40mm L-Shaped Antenna Keepout Tactile Marker + 6 Slim Cantilever Snap-Fit Beams
+    # 4. Subtle 0.40mm L-Shaped Antenna Keepout Tactile Marker + EPD-Side Wire-Channel Guide Rib + 6 Snap Beams
     additions = [
         rrect_prism(-25.80, 5.4, -25.00, 15.30, 0.25, z_back_in - 0.1, z_back_in + 0.40),
         rrect_prism(-33.50, 5.4, -25.00, 6.20, 0.25, z_back_in - 0.1, z_back_in + 0.40),
+        rrect_prism(24.40, -8.50, 25.10, 14.80, 0.25, z_back_in - 0.1, z_back_in + 0.40),
     ]
     for axis, pos, sign, length in SNAP_SPECS:
         hl = length * 0.5

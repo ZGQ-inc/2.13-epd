@@ -147,12 +147,26 @@ def make_opt3001():
     ])
 
 
+def make_sht40():
+    """Sensirion SHT40-AD1B-R2 1.5x1.5x0.50mm DFN-4 temperature & humidity sensor."""
+    body = rrect_prism(-0.75, -0.75, 0.75, 0.75, 0.06, 0.02, 0.50)
+    membrane = Part.makeCylinder(0.36, 0.04, FreeCAD.Vector(0, 0, 0.48), FreeCAD.Vector(0, 0, 1))
+    pins = [rrect_prism(px - 0.20, py - 0.12, px + 0.20, py + 0.12, 0.03, 0.00, 0.16)
+            for px in (-0.56, 0.56) for py in (-0.40, 0.40)]
+    export_colored_step("SHT40_DFN4.step", [
+        ("Body", body, (0.18, 0.19, 0.22)),
+        ("Membrane", membrane, (0.86, 0.87, 0.89)),
+        ("Contacts", Part.makeCompound(pins), (0.88, 0.74, 0.22)),
+    ])
+
+
 def main():
     make_typec_hro()
     make_j_nfc()
     make_ant_ceramic()
     make_sk6805()
     make_opt3001()
+    make_sht40()
 
 
 if __name__ in ("__main__", "build_3d_components"):

@@ -359,6 +359,26 @@ class BoardBuilder:
             pro=True, lite=False, note="Ambient Lux Sensor on B.Cu (Pro only)", fanout_len=0.50
         )
 
+    def add_sht40_bcu(self, x, y, rot):
+        """Sensirion SHT40-AD1B-R2 DFN-4 (1.5x1.5mm) on B.Cu facing Front +Z vent away from C6 heat."""
+        pads = [
+            ("1", -0.7, -0.4, 0.50, 0.30, "I2C_SDA"),
+            ("2", -0.7,  0.4, 0.50, 0.30, "I2C_SCL"),
+            ("3",  0.7,  0.4, 0.50, 0.30, "VCC_3V3"),
+            ("4",  0.7, -0.4, 0.50, 0.30, "GND"),
+        ]
+        fab = [(-0.75, -0.75, 0.75, -0.75), (0.75, -0.75, 0.75, 0.75),
+               (0.75, 0.75, -0.75, 0.75), (-0.75, 0.75, -0.75, -0.75)]
+        self.add_fp_raw(
+            "U7", "SHT40-AD1B-R2", "Sensor_Humidity:Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad",
+            "C2909890",
+            x, y, rot, "B.Cu", pads,
+            silk_lines=[(-0.75, -0.86, 0.75, -0.86), (-0.75, 0.86, 0.75, 0.86)],
+            fab_lines=fab,
+            step_model="components/SHT40_DFN4.wrl",
+            pro=True, lite=False, note="Front Temp/RH Sensor on B.Cu isolated from C6 heat (Pro only)", fanout_len=0.45
+        )
+
     def add_pcf8563t(self, x, y, rot):
         p_nets = ["", "RTC_OSCI", "RTC_OSCO", "RTC_INT", "GND", "I2C_SDA", "I2C_SCL", "", "VCC_3V3"]
         pads = []
@@ -493,10 +513,11 @@ class BoardBuilder:
             note="Side Tactile Button"
         )
 
-    def add_jst_sh_2p(self, x, y, rot=90):
+    def add_jst_sh_2p(self, x, y, rot=270):
         """
         JST SH 1.0mm 2P horizontal SMD battery connector (SM02B-SRSS-TB, LCSC C160402).
-        At rot=90 on bottom-left (6.2, 27.6), plug entry faces inward (+X) into the battery bay.
+        At rot=270 on bottom-left (8.6, 27.7), plug entry faces outward (-X_k = +X_c)
+        directly into the EPD-FPC-side battery wire channel!
         """
         pads = [
             ("1", -0.5, -2.0, 0.60, 1.55, "BAT_RAW", '"F.Cu" "F.Mask" "F.Paste"', "roundrect"),
@@ -625,9 +646,9 @@ class BoardBuilder:
         self.add_chip2("R_ADC2", "1M", "0402", "C26083", 40.5, 26.8, 0, "VBAT_ADC", "GND", pro=False, lite=True)
         self.add_chip2("C_ADC", "0.1uF", "0402", "C1525", 40.5, 28.6, 0, "VBAT_ADC", "GND", pro=False, lite=True)
 
-        # J_NFC & JST SH 1.0mm 2P Battery Connector (bottom-left on F.Cu, plug opening faces +X into battery bay)
+        # J_NFC & JST SH 1.0mm 2P Battery Connector (bottom-left on F.Cu, plug opening faces -X_k = +X_c EPD-side wire trench!)
         self.add_j_nfc(35.0, 27.3, 0)
-        self.add_jst_sh_2p(6.2, 27.6, 90)
+        self.add_jst_sh_2p(8.6, 27.7, 270)
 
         # 5. Zone 5: ESP32-C6FH8 Bare SoC + Crystals + RF Match + Sensors
         self.add_esp32_c6fh8(50.8, 13.6, 270)
@@ -682,11 +703,12 @@ class BoardBuilder:
         self.add_chip2("Y_RTC", "32.768kHz", "3215", "C32346", 52.6, 27.8, 0, "RTC_OSCI", "RTC_OSCO", pro=True, lite=False, note="PCF8563T 32kHz XTAL (Pro only)")
         self.add_chip2("C31", "0.1uF", "0402", "C1525", 56.8, 27.8, 90, "VCC_3V3", "GND", pro=True, lite=False)
 
-        # 6. Zone 6: Left Bezel Wing (B.Cu facing Front +Z)
+        # 6. Zone 6: Left Bezel Wing (B.Cu facing Front +Z, thermally isolated from F.Cu C6/PMIC)
         self.add_sk6805_bcu(62.2, 12.2, 0)
         self.add_chip2("C34", "0.1uF", "0402", "C1525", 62.2, 14.4, 0, "RGB_VDD", "GND", layer="B.Cu")
         self.add_opt3001_bcu(62.2, 18.2, 0)
         self.add_chip2("C30", "0.1uF", "0402", "C1525", 62.2, 20.8, 0, "VCC_3V3", "GND", layer="B.Cu", pro=True, lite=False)
+        self.add_sht40_bcu(62.2, 23.8, 0)
 
 
 # ---------------------------------------------------------------------------
@@ -814,8 +836,8 @@ class MultiLayerRouter:
         self._paint_copper_box(0, 52.5, 20.4, 54.3, 22.3, -1, 0.0)
 
         # Paint every component pad with conservative clearance (0.175mm general, 0.145mm inside 0.5mm pitch pins, 0.20mm for NC)
-        dense_refs = {"U1", "J_EPD_B", "J_EPD_A", "U4", "U6", "U10", "U9", "U8", "J_NFC", "J1"}
-        med_refs = {"U8", "J_NFC"}
+        dense_refs = {"U1", "J_EPD_B", "J_EPD_A", "U4", "U6", "U10", "U9", "U8", "U7", "J_NFC", "J1"}
+        med_refs = {"U8", "U7", "J_NFC"}
         for p in self.pads_info:
             li = 0 if p["layer"] == "F.Cu" else 1
             nid = NET_MAP.get(p["net"], 0) if p["net"] else -1
@@ -991,10 +1013,11 @@ class MultiLayerRouter:
             self._paint_via(vx, vy, NET_MAP[net], 0.175)
 
         if ("J_BAT", "1") in pk:
-            # Feed bottom-left JST SH1.0 BAT_RAW (4.20, 28.10) along open B.Cu bottom edge to Zone 4 (30.60, 28.40)
-            _pre_seg(0, "BAT_RAW", 4.20, 28.10, 4.20, 29.20, 0.22)
-            _pre_via("BAT_RAW", 4.20, 29.20)
-            _pre_seg(1, "BAT_RAW", 4.20, 29.20, 30.60, 29.20, 0.22)
+            # Feed bottom-left JST SH1.0 BAT_RAW (10.60, 27.20) east past pin 2 before dropping onto B.Cu bottom edge
+            _pre_seg(0, "BAT_RAW", 10.60, 27.20, 12.00, 27.20, 0.22)
+            _pre_via("BAT_RAW", 12.00, 27.20)
+            _pre_seg(1, "BAT_RAW", 12.00, 27.20, 12.00, 29.20, 0.22)
+            _pre_seg(1, "BAT_RAW", 12.00, 29.20, 30.60, 29.20, 0.22)
             _pre_seg(1, "BAT_RAW", 30.60, 29.20, 30.60, 28.40, 0.22)
             _pre_via("BAT_RAW", 30.60, 28.40)
             self.pad_exits[("J_BAT", "1")] = (30.60, 28.40)
@@ -1651,14 +1674,16 @@ def write_kicad_pcb(pcb_path: str, builder: BoardBuilder, router: MultiLayerRout
     earc(0.0, r, d45, d45, r, 0.0)
 
     # Silkscreen markings (>=0.80mm height, strictly clear of solder mask openings & Edge.Cuts!)
-    lines.append(f'\t(gr_text "2.13 EPD C6 {builder.variant.upper()} V1.0" (at 21.0 29.4 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.75 0.75) (thickness 0.13))))')
+    lines.append(f'\t(gr_text "2.13 EPD C6 {builder.variant.upper()} V1.0" (at 22.0 29.4 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.75 0.75) (thickness 0.13))))')
     lines.append(f'\t(gr_text "ON/OFF" (at 14.0 4.2 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
     lines.append(f'\t(gr_text "SW2" (at 30.6 2.0 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
     lines.append(f'\t(gr_text "SW3" (at 51.0 2.0 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
-    lines.append(f'\t(gr_text "B+" (at 2.1 28.4 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
-    lines.append(f'\t(gr_text "B-" (at 2.1 26.8 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
-    lines.append(f'\t(gr_text "SH1.0" (at 6.2 24.4 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.75 0.75) (thickness 0.13))))')
+    lines.append(f'\t(gr_text "B+" (at 13.4 27.0 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
+    lines.append(f'\t(gr_text "B-" (at 13.4 28.4 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
+    lines.append(f'\t(gr_text "SH1.0" (at 6.7 24.4 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.75 0.75) (thickness 0.13))))')
     lines.append(f'\t(gr_text "ANT" (at 61.6 1.5 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
+    lines.append(f'\t(gr_text "OPT3001" (at 62.2 16.2 0) (layer "B.SilkS") (uuid "{u()}") (effects (font (size 0.75 0.75) (thickness 0.13)) (justify mirror)))')
+    lines.append(f'\t(gr_text "SHT40" (at 62.2 25.7 0) (layer "B.SilkS") (uuid "{u()}") (effects (font (size 0.75 0.75) (thickness 0.13)) (justify mirror)))')
     if builder.variant == "solder":
         lines.append(f'\t(gr_text "FPC FLAT ZONE" (at 5.2 15.3 90) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
 

@@ -76,6 +76,7 @@ def render_spatial_audit():
     ax.add_patch(patches.Rectangle((-35.8, 7.8), 2.3, 4.6, ec="#475569", fc="#cbd5e1", lw=1.5, label="Side Lanyard Bar"))
     ax.add_patch(patches.Circle((-30.5, 3.1), 0.70, ec="#2563eb", fc="#60a5fa", lw=1.5, label="RGB LED (SK6805)"))
     ax.add_patch(patches.Circle((-30.5, -2.9), 0.85, ec="#d97706", fc="#fbbf24", lw=1.5, label="Lux Sensor (OPT3001)"))
+    ax.add_patch(patches.Circle((-30.5, -8.5), 0.85, ec="#059669", fc="#34d399", lw=1.5, label="Temp/RH Vent (SHT40)"))
     ax.set_xlim(-38.5, 37)
     ax.set_ylim(-21, 21)
     ax.set_aspect("equal")
@@ -84,14 +85,16 @@ def render_spatial_audit():
 
     # Panel 2: Back (-Z) Battery, Top Controls, J_BAT SH1.0, J_NFC & Snap Beams
     ax = axes[1]
-    ax.set_title("Rear (-Z) Assembly: Expanded Battery + SH1.0, 1mm Type-C & Snug Buttons", fontsize=11, fontweight="bold")
+    ax.set_title("Rear (-Z) Assembly: Expanded Battery + EPD-Side Wire Trench, 1mm Type-C & Snug Buttons", fontsize=10.5, fontweight="bold")
     ax.add_patch(patches.FancyBboxPatch((-35.80, -17.55), 69.80, 35.10, boxstyle="round,pad=0,rounding_size=3.2",
                                         ec="#2c3e50", fc="#f8fafc", lw=2))
     ax.add_patch(patches.Rectangle((-33.3, -15.3), 65.0, 30.6, ec="#16a085", fc="#ecfdf5", lw=1.5, ls="--", label="PCB (65x30.6mm)"))
     ax.add_patch(patches.Rectangle((-33.3, 6.7), 6.5, 8.6, ec="#dc2626", fc="#fecaca", alpha=0.8, label="ANT1 RF Keepout"))
     ax.add_patch(patches.Rectangle((-25.8, 5.4), 0.8, 9.9, ec="#ef4444", fc="#fca5a5", lw=1.0, label="0.4mm Keepout Ridge"))
-    ax.add_patch(patches.Rectangle((-24.0, -15.0), 40.0, 30.0, ec="#0284c7", fc="#bae6fd", alpha=0.45, lw=2, label="303040 / 603040 Cell (w/ SH1.0 bay)"))
-    ax.add_patch(patches.Rectangle((23.4, -14.3), 4.2, 4.0, ec="#0f766e", fc="#99f6e4", lw=1.5, label="J_BAT SH1.0-2P"))
+    ax.add_patch(patches.Rectangle((-24.0, -15.0), 40.0, 30.0, ec="#0284c7", fc="#bae6fd", alpha=0.45, lw=2, label="303040 / 603040 Cell (fits up to 48mm)"))
+    ax.add_patch(patches.Rectangle((25.2, -15.1), 6.8, 29.8, ec="#d97706", fc="#fef3c7", alpha=0.65, lw=1.5, ls="-.", label="EPD-Side Wire Trench (-0.5mm)"))
+    ax.add_patch(patches.Rectangle((24.4, -8.5), 0.7, 23.3, ec="#b45309", fc="#fcd34d", lw=1.0))
+    ax.add_patch(patches.Rectangle((20.6, -14.4), 5.0, 4.0, ec="#0f766e", fc="#99f6e4", lw=1.5, label="J_BAT SH1.0-2P (-> +X_c trench)"))
     # Top controls (J1 overhangs +1.25mm leaving 1.00mm wall!)
     for lbl, cx, cw, y0, ch, col in [
         ("SW1", 13.2, 4.8, 15.3, 2.25, "#64748b"),

@@ -42,7 +42,7 @@ R_ADC1,40.500mm,-25.000mm,top,0
 R_ADC2,40.500mm,-26.800mm,top,0
 C_ADC,40.500mm,-28.600mm,top,0
 J_NFC,35.000mm,-27.300mm,top,0
-J_BAT,6.200mm,-27.600mm,top,90
+J_BAT,8.600mm,-27.700mm,top,270
 U1,50.800mm,-13.600mm,top,270
 Y_MAIN,58.400mm,-13.600mm,top,90
 L_XTAL,58.200mm,-10.600mm,top,0
@@ -85,3 +85,4 @@ LED1,62.200mm,-12.200mm,bottom,0
 C34,62.200mm,-14.400mm,bottom,0
 U8,62.200mm,-18.200mm,bottom,0
 C30,62.200mm,-20.800mm,bottom,0
+U7,62.200mm,-23.800mm,bottom,0
