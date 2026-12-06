@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-06T13:39:56",
+    "date": "2026-12-06T15:54:02",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -51,7 +51,7 @@
                         "x": 0.35,
                         "y": 0.35
                     },
-                    "uuid": "acc6955c-b89d-4c00-b364-55b1610658aa"
+                    "uuid": "c34703c0-0df4-4642-9647-d0726ad55deb"
                 }
             ],
             "severity": "warning",
@@ -66,7 +66,7 @@
                         "x": 0.35,
                         "y": 0.35
                     },
-                    "uuid": "acc6955c-b89d-4c00-b364-55b1610658aa"
+                    "uuid": "c34703c0-0df4-4642-9647-d0726ad55deb"
                 }
             ],
             "severity": "warning",
@@ -81,7 +81,7 @@
                         "x": 0.35,
                         "y": 0.35
                     },
-                    "uuid": "acc6955c-b89d-4c00-b364-55b1610658aa"
+                    "uuid": "c34703c0-0df4-4642-9647-d0726ad55deb"
                 }
             ],
             "severity": "warning",
@@ -96,7 +96,7 @@
                         "x": 0.35,
                         "y": 0.35
                     },
-                    "uuid": "acc6955c-b89d-4c00-b364-55b1610658aa"
+                    "uuid": "c34703c0-0df4-4642-9647-d0726ad55deb"
                 }
             ],
             "severity": "warning",
@@ -111,7 +111,7 @@
                         "x": 0.35,
                         "y": 0.35
                     },
-                    "uuid": "acc6955c-b89d-4c00-b364-55b1610658aa"
+                    "uuid": "c34703c0-0df4-4642-9647-d0726ad55deb"
                 }
             ],
             "severity": "warning",
@@ -126,329 +126,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
-                },
-                {
-                    "description": "F.Cu 上 U1 的焊盘 1 [RF_ANT]",
-                    "pos": {
-                        "x": 52.55,
-                        "y": 11.15
-                    },
-                    "uuid": "e478ac07-bdd5-43c9-9bc9-e9263047f54a"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "U1 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 53.3,
-                        "y": 11.1
-                    },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
-                },
-                {
-                    "description": "F.Cu 上 U1 的焊盘 2 [VCC_3V3]",
-                    "pos": {
-                        "x": 52.05,
-                        "y": 11.15
-                    },
-                    "uuid": "aef49ccc-ac97-4f2c-975d-de0a1aab06da"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "U1 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 53.3,
-                        "y": 11.1
-                    },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
-                },
-                {
-                    "description": "F.Cu 上 U1 的焊盘 3 [VCC_3V3]",
-                    "pos": {
-                        "x": 51.55,
-                        "y": 11.15
-                    },
-                    "uuid": "35dcd4a1-877b-4669-8c88-10b2a41a3423"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "U1 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 53.3,
-                        "y": 11.1
-                    },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
-                },
-                {
-                    "description": "F.Cu 上 U1 的焊盘 4 [CHIP_PU]",
-                    "pos": {
-                        "x": 51.05,
-                        "y": 11.15
-                    },
-                    "uuid": "e215e2b7-3bfe-4ae8-a117-5f966b06f8ea"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "U1 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 53.3,
-                        "y": 11.1
-                    },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
-                },
-                {
-                    "description": "F.Cu 上 U1 的焊盘 5 [VCC_3V3]",
-                    "pos": {
-                        "x": 50.55,
-                        "y": 11.15
-                    },
-                    "uuid": "5eb9dc60-d761-49f6-9fe9-900b46ff3ff8"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "U1 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 53.3,
-                        "y": 11.1
-                    },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
-                },
-                {
-                    "description": "F.Cu 上 U1 的焊盘 6 [XTAL_32K_P]",
-                    "pos": {
-                        "x": 50.05,
-                        "y": 11.15
-                    },
-                    "uuid": "5fcf8cbf-cef9-418c-88fb-3269fcc10511"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "U1 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 53.3,
-                        "y": 11.1
-                    },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
-                },
-                {
-                    "description": "F.Cu 上 U1 的焊盘 7 [XTAL_32K_N]",
-                    "pos": {
-                        "x": 49.55,
-                        "y": 11.15
-                    },
-                    "uuid": "1bcc06fa-bb88-4a31-81e8-c45042f778f7"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "U1 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 53.3,
-                        "y": 11.1
-                    },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
-                },
-                {
-                    "description": "F.Cu 上 U1 的焊盘 8 [SW2_WAKE]",
-                    "pos": {
-                        "x": 49.05,
-                        "y": 11.15
-                    },
-                    "uuid": "36e6da94-8acf-4361-9711-65a0b10dd696"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "ANT1 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 60.0,
-                        "y": 3.2
-                    },
-                    "uuid": "a5072c46-88e3-4550-b690-050aaddc8823"
-                },
-                {
-                    "description": "F.Cu 上 ANT1 的焊盘 1 [RF_NODE1]",
-                    "pos": {
-                        "x": 60.15,
-                        "y": 4.0
-                    },
-                    "uuid": "7f48da74-0485-4546-8532-ffe01a1b2273"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "ANT1 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 60.0,
-                        "y": 3.2
-                    },
-                    "uuid": "a5072c46-88e3-4550-b690-050aaddc8823"
-                },
-                {
-                    "description": "F.Cu 上 ANT1 的焊盘 2 [ANT_TERM]",
-                    "pos": {
-                        "x": 63.05,
-                        "y": 4.0
-                    },
-                    "uuid": "ef6dd92a-022c-491f-bbc0-305fc4aa6b30"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Y_MAIN 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 57.15,
-                        "y": 15.2
-                    },
-                    "uuid": "c75d2574-2a88-4eee-93e5-8409f9e1818a"
-                },
-                {
-                    "description": "F.Cu 上 Y_MAIN 的焊盘 1 [XTAL_P]",
-                    "pos": {
-                        "x": 59.25,
-                        "y": 14.7
-                    },
-                    "uuid": "2659e659-7111-4c07-8d3d-589719ddfb2f"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Y_MAIN 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 57.15,
-                        "y": 15.2
-                    },
-                    "uuid": "c75d2574-2a88-4eee-93e5-8409f9e1818a"
-                },
-                {
-                    "description": "F.Cu 上 Y_MAIN 的焊盘 4 [GND]",
-                    "pos": {
-                        "x": 57.55,
-                        "y": 14.7
-                    },
-                    "uuid": "3570737e-f5ec-449f-9072-ec4b9f5ee59c"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Y_MAIN 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 57.15,
-                        "y": 15.2
-                    },
-                    "uuid": "c75d2574-2a88-4eee-93e5-8409f9e1818a"
-                },
-                {
-                    "description": "F.Cu 上 Y_MAIN 的焊盘 2 [GND]",
-                    "pos": {
-                        "x": 59.25,
-                        "y": 12.5
-                    },
-                    "uuid": "82a379ff-482e-47c5-9c6a-36dd7c69b231"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Y_MAIN 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 57.15,
-                        "y": 15.2
-                    },
-                    "uuid": "c75d2574-2a88-4eee-93e5-8409f9e1818a"
-                },
-                {
-                    "description": "F.Cu 上 Y_MAIN 的焊盘 3 [XTAL_N]",
-                    "pos": {
-                        "x": 57.55,
-                        "y": 12.5
-                    },
-                    "uuid": "29185b03-26ae-469f-a2f6-68386440f299"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "U1 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 53.3,
-                        "y": 11.1
-                    },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 9 [SW3_BTN]",
@@ -456,7 +134,7 @@
                         "x": 48.35,
                         "y": 11.85
                     },
-                    "uuid": "ef210e7b-78e0-4f27-b0ce-3900e81234d7"
+                    "uuid": "0958e5b9-b80d-40e5-9d96-bc571a445ea4"
                 }
             ],
             "severity": "warning",
@@ -471,7 +149,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 10 [VBAT_ADC]",
@@ -479,7 +157,7 @@
                         "x": 48.35,
                         "y": 12.35
                     },
-                    "uuid": "dec52676-237e-441d-8f67-290dca528fec"
+                    "uuid": "854601fb-56ec-4c7c-b59a-7cf48fd12777"
                 }
             ],
             "severity": "warning",
@@ -494,7 +172,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 11 [IMU_INT]",
@@ -502,7 +180,7 @@
                         "x": 48.35,
                         "y": 12.85
                     },
-                    "uuid": "d3ce6e05-6369-40c8-976b-d8e0d2daa06a"
+                    "uuid": "f526346f-94e7-4391-99ce-4e6af2c44e28"
                 }
             ],
             "severity": "warning",
@@ -517,7 +195,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 12 [NFC_GPO]",
@@ -525,7 +203,7 @@
                         "x": 48.35,
                         "y": 13.35
                     },
-                    "uuid": "5c0a299c-a39d-4c71-97ef-7cb6648b217f"
+                    "uuid": "1dec1923-d369-4a63-b5fd-8ed02da92706"
                 }
             ],
             "severity": "warning",
@@ -540,7 +218,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 13 [RTC_INT]",
@@ -548,7 +226,7 @@
                         "x": 48.35,
                         "y": 13.85
                     },
-                    "uuid": "4a14fc3f-9a99-4141-b4eb-d9c32ed55fe8"
+                    "uuid": "113f03b4-b814-4c05-974a-fc3a6f153e47"
                 }
             ],
             "severity": "warning",
@@ -563,7 +241,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 14 [I2C_SDA]",
@@ -571,7 +249,7 @@
                         "x": 48.35,
                         "y": 14.35
                     },
-                    "uuid": "da69cc75-11da-4fd2-86ee-6e8d759c4856"
+                    "uuid": "50e3caf6-80d8-45b6-a4cc-6840463d6fd0"
                 }
             ],
             "severity": "warning",
@@ -586,7 +264,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 15 [SW2_BOOT]",
@@ -594,7 +272,7 @@
                         "x": 48.35,
                         "y": 14.85
                     },
-                    "uuid": "50642d11-8f3f-4f2a-a800-4cba7ea9a88e"
+                    "uuid": "a179d461-9a3c-43a2-8d06-f2c7378af0db"
                 }
             ],
             "severity": "warning",
@@ -609,7 +287,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 16 [USB_D-]",
@@ -617,7 +295,7 @@
                         "x": 48.35,
                         "y": 15.35
                     },
-                    "uuid": "20a8f7b9-c59b-4b32-a735-160b403136df"
+                    "uuid": "602aaa0f-1de6-4f6b-ab60-db865bf302a3"
                 }
             ],
             "severity": "warning",
@@ -632,15 +310,38 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
                 },
                 {
-                    "description": "F.Cu 上 U1 的焊盘 17 [USB_D+]",
+                    "description": "F.Cu 上 U1 的焊盘 7 [XTAL_32K_N]",
+                    "pos": {
+                        "x": 49.55,
+                        "y": 11.15
+                    },
+                    "uuid": "70040f22-aafe-4cd0-86e0-5d37e6424301"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "U1 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 53.3,
+                        "y": 11.1
+                    },
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
+                },
+                {
+                    "description": "F.Cu 上 U1 的焊盘 8 [SW2_WAKE]",
                     "pos": {
                         "x": 49.05,
-                        "y": 16.05
+                        "y": 11.15
                     },
-                    "uuid": "b7121e9e-edcc-4881-947f-c9674ab681f8"
+                    "uuid": "2bb9e4ff-0279-46f9-bd4e-a03d0b4fde0d"
                 }
             ],
             "severity": "warning",
@@ -655,38 +356,15 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
                 },
                 {
-                    "description": "F.Cu 上 U1 的焊盘 23 [EPD_DIN]",
-                    "pos": {
-                        "x": 52.05,
-                        "y": 16.05
-                    },
-                    "uuid": "a02d74d3-51c7-4e4d-b1f6-659e7fa307ee"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "U1 的 矩形, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 53.3,
-                        "y": 11.1
-                    },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
-                },
-                {
-                    "description": "F.Cu 上 U1 的焊盘 24 [EPD_SCK]",
+                    "description": "F.Cu 上 U1 的焊盘 1 [RF_ANT]",
                     "pos": {
                         "x": 52.55,
-                        "y": 16.05
+                        "y": 11.15
                     },
-                    "uuid": "63bdab30-ecf6-47a2-a6da-b6705a172118"
+                    "uuid": "8943e4f3-5d13-441c-a0bd-96f50c36ec9f"
                 }
             ],
             "severity": "warning",
@@ -701,7 +379,122 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
+                },
+                {
+                    "description": "F.Cu 上 U1 的焊盘 2 [VCC_3V3]",
+                    "pos": {
+                        "x": 52.05,
+                        "y": 11.15
+                    },
+                    "uuid": "e8033875-4647-4280-aac4-3c621496e764"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "U1 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 53.3,
+                        "y": 11.1
+                    },
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
+                },
+                {
+                    "description": "F.Cu 上 U1 的焊盘 3 [VCC_3V3]",
+                    "pos": {
+                        "x": 51.55,
+                        "y": 11.15
+                    },
+                    "uuid": "ae0fd680-0423-475b-8869-8c9e5feb7845"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "U1 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 53.3,
+                        "y": 11.1
+                    },
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
+                },
+                {
+                    "description": "F.Cu 上 U1 的焊盘 4 [CHIP_PU]",
+                    "pos": {
+                        "x": 51.05,
+                        "y": 11.15
+                    },
+                    "uuid": "2fa3e639-a431-4cf5-a8a1-d9931a7a43b4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "U1 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 53.3,
+                        "y": 11.1
+                    },
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
+                },
+                {
+                    "description": "F.Cu 上 U1 的焊盘 5 [VCC_3V3]",
+                    "pos": {
+                        "x": 50.55,
+                        "y": 11.15
+                    },
+                    "uuid": "90ed19fb-f5f6-4e93-bcb8-eed1328fccec"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "U1 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 53.3,
+                        "y": 11.1
+                    },
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
+                },
+                {
+                    "description": "F.Cu 上 U1 的焊盘 6 [XTAL_32K_P]",
+                    "pos": {
+                        "x": 50.05,
+                        "y": 11.15
+                    },
+                    "uuid": "f9921ae5-9bb5-40a6-be5c-fdd797e94347"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "U1 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 53.3,
+                        "y": 11.1
+                    },
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 18 [I2C_SCL]",
@@ -709,7 +502,7 @@
                         "x": 49.55,
                         "y": 16.05
                     },
-                    "uuid": "7cb89de3-bfab-46b1-89b0-1a97b78a0e56"
+                    "uuid": "0c8ead56-316f-430a-9c9c-26ceb4bd4148"
                 }
             ],
             "severity": "warning",
@@ -724,7 +517,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 19 [FG_ALRT]",
@@ -732,7 +525,7 @@
                         "x": 50.05,
                         "y": 16.05
                     },
-                    "uuid": "7fe91e68-d2fb-440b-99cc-87c56ce03cc6"
+                    "uuid": "81464fb8-5204-4488-a76e-d20813f5e920"
                 }
             ],
             "severity": "warning",
@@ -747,7 +540,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 20 [VCC_3V3]",
@@ -755,7 +548,7 @@
                         "x": 50.55,
                         "y": 16.05
                     },
-                    "uuid": "f708c76f-33e3-41d9-acb5-34eaf465e920"
+                    "uuid": "c84dd8f9-fe95-4333-839b-82ed4916fccb"
                 }
             ],
             "severity": "warning",
@@ -770,7 +563,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 21 [RGB_DIN]",
@@ -778,7 +571,7 @@
                         "x": 51.05,
                         "y": 16.05
                     },
-                    "uuid": "79023379-53a2-4434-bdfd-58081259e097"
+                    "uuid": "e04c32f9-1080-461b-bdf7-8f33f55d1565"
                 }
             ],
             "severity": "warning",
@@ -793,7 +586,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 22 [RGB_PWR_EN]",
@@ -801,7 +594,7 @@
                         "x": 51.55,
                         "y": 16.05
                     },
-                    "uuid": "44638ada-3e26-4f89-bcb2-e6239d2c6f69"
+                    "uuid": "640a290d-8cdd-4367-bbb3-b148a09d628e"
                 }
             ],
             "severity": "warning",
@@ -816,7 +609,168 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
+                },
+                {
+                    "description": "F.Cu 上 U1 的焊盘 23 [EPD_DIN]",
+                    "pos": {
+                        "x": 52.05,
+                        "y": 16.05
+                    },
+                    "uuid": "5503a3d5-632a-40cf-a44d-8b37a70e35da"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "U1 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 53.3,
+                        "y": 11.1
+                    },
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
+                },
+                {
+                    "description": "F.Cu 上 U1 的焊盘 24 [EPD_SCK]",
+                    "pos": {
+                        "x": 52.55,
+                        "y": 16.05
+                    },
+                    "uuid": "ca266ab0-d548-4415-a6ed-5e9b1c9fbbb9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "U1 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 53.3,
+                        "y": 11.1
+                    },
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
+                },
+                {
+                    "description": "F.Cu 上 U1 的焊盘 17 [USB_D+]",
+                    "pos": {
+                        "x": 49.05,
+                        "y": 16.05
+                    },
+                    "uuid": "b7a2690c-5cbf-4edb-80e9-72fbab767a5c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Y_MAIN 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 57.15,
+                        "y": 15.2
+                    },
+                    "uuid": "22904a7f-bfa7-4264-8768-89dbc78ac518"
+                },
+                {
+                    "description": "F.Cu 上 Y_MAIN 的焊盘 1 [XTAL_P]",
+                    "pos": {
+                        "x": 59.25,
+                        "y": 14.7
+                    },
+                    "uuid": "ce1c2c73-d63f-4d4b-b617-6590fa39d8ac"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Y_MAIN 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 57.15,
+                        "y": 15.2
+                    },
+                    "uuid": "22904a7f-bfa7-4264-8768-89dbc78ac518"
+                },
+                {
+                    "description": "F.Cu 上 Y_MAIN 的焊盘 4 [GND]",
+                    "pos": {
+                        "x": 57.55,
+                        "y": 14.7
+                    },
+                    "uuid": "bb557b1f-9d35-4f5b-b567-f49df6f5b734"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Y_MAIN 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 57.15,
+                        "y": 15.2
+                    },
+                    "uuid": "22904a7f-bfa7-4264-8768-89dbc78ac518"
+                },
+                {
+                    "description": "F.Cu 上 Y_MAIN 的焊盘 2 [GND]",
+                    "pos": {
+                        "x": 59.25,
+                        "y": 12.5
+                    },
+                    "uuid": "aaef19e1-c38a-4c89-b16e-6c4462bd743d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Y_MAIN 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 57.15,
+                        "y": 15.2
+                    },
+                    "uuid": "22904a7f-bfa7-4264-8768-89dbc78ac518"
+                },
+                {
+                    "description": "F.Cu 上 Y_MAIN 的焊盘 3 [XTAL_N]",
+                    "pos": {
+                        "x": 57.55,
+                        "y": 12.5
+                    },
+                    "uuid": "fc497ff1-4a82-45f0-b498-04648045b3b1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "U1 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 53.3,
+                        "y": 11.1
+                    },
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 25 [EPD_CS]",
@@ -824,7 +778,7 @@
                         "x": 53.25,
                         "y": 15.35
                     },
-                    "uuid": "2b11e09c-e3da-44bf-ad99-6679f636964d"
+                    "uuid": "23f899e4-8911-41b0-82f8-12ace4ebe242"
                 }
             ],
             "severity": "warning",
@@ -839,7 +793,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 26 [EPD_DC]",
@@ -847,7 +801,7 @@
                         "x": 53.25,
                         "y": 14.85
                     },
-                    "uuid": "7a68e3f3-f4c0-41a2-9af5-07ada0dd2b2a"
+                    "uuid": "400d5458-1d07-480b-9392-07db012eb265"
                 }
             ],
             "severity": "warning",
@@ -862,7 +816,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 27 [EPD_RST]",
@@ -870,7 +824,7 @@
                         "x": 53.25,
                         "y": 14.35
                     },
-                    "uuid": "58eee6bd-1fef-4284-9d6b-14ee1fa77f0a"
+                    "uuid": "e42a198f-7323-46cd-853f-400b99a54448"
                 }
             ],
             "severity": "warning",
@@ -885,7 +839,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 28 [EPD_BUSY]",
@@ -893,7 +847,7 @@
                         "x": 53.25,
                         "y": 13.85
                     },
-                    "uuid": "a35f2110-3758-41aa-9b00-b4b0d9d8d834"
+                    "uuid": "60231ac9-5bc8-4132-a2ff-3c9655ac2eb8"
                 }
             ],
             "severity": "warning",
@@ -908,7 +862,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 29 [VCC_3V3]",
@@ -916,7 +870,7 @@
                         "x": 53.25,
                         "y": 13.35
                     },
-                    "uuid": "b7e8dc56-2f2c-4321-9bda-6f91d7e4dac7"
+                    "uuid": "1a4b1089-035a-4f3f-8e04-4b68a7d53c7f"
                 }
             ],
             "severity": "warning",
@@ -931,7 +885,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 30 [XTAL_N]",
@@ -939,7 +893,7 @@
                         "x": 53.25,
                         "y": 12.85
                     },
-                    "uuid": "16fb6cba-2fc2-4256-931e-1b58faec7404"
+                    "uuid": "3f90f872-2171-4080-9037-0922631e88d7"
                 }
             ],
             "severity": "warning",
@@ -954,7 +908,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 31 [XTAL_P_RAW]",
@@ -962,7 +916,7 @@
                         "x": 53.25,
                         "y": 12.35
                     },
-                    "uuid": "a9675f93-0676-4310-bef9-d365d37274f8"
+                    "uuid": "4641dafc-6309-4055-a355-225e7a0a8c63"
                 }
             ],
             "severity": "warning",
@@ -977,7 +931,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
+                    "uuid": "557f3ea1-6ba3-4ab5-ade3-c46cec130be2"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 32 [VCC_3V3]",
@@ -985,7 +939,53 @@
                         "x": 53.25,
                         "y": 11.85
                     },
-                    "uuid": "b5868ab3-7a9f-4692-afe3-255e5733cda5"
+                    "uuid": "2575e07b-be60-4dc4-80ce-9cdfb04ef362"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "ANT1 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 60.0,
+                        "y": 3.2
+                    },
+                    "uuid": "44d92658-d53f-415e-885d-d14c9cc0a108"
+                },
+                {
+                    "description": "F.Cu 上 ANT1 的焊盘 1 [RF_NODE1]",
+                    "pos": {
+                        "x": 60.15,
+                        "y": 4.0
+                    },
+                    "uuid": "f622ea19-c416-4689-967e-ed15add8c90d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "ANT1 的 矩形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 60.0,
+                        "y": 3.2
+                    },
+                    "uuid": "44d92658-d53f-415e-885d-d14c9cc0a108"
+                },
+                {
+                    "description": "F.Cu 上 ANT1 的焊盘 2 [ANT_TERM]",
+                    "pos": {
+                        "x": 63.05,
+                        "y": 4.0
+                    },
+                    "uuid": "059fd1d5-e134-4595-bc32-4db79948eb7a"
                 }
             ],
             "severity": "warning",
