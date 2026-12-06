@@ -10,9 +10,10 @@ Generates 6 watertight binary STL models + STEP assemblies in hardware/3d_models
   2 Back Covers (interchangeable snap-fit onto either Front Housing = 4 configurations):
     - case_back_standard.stl (303040 400mAh LiPo, 10.85mm total stacked thickness)
     - case_back_longlife.stl (603040 800mAh LiPo, 13.85mm total stacked thickness, <14mm ESL ref)
-  Captive Side Controls:
+  Captive Side Controls & Lanyard Pin:
     - switch_cap_slim.stl    (SW1 power slider cap)
     - button_cap_func.stl    (SW2 / SW3 tactile caps - print x2)
+    - lanyard_pin.stl        (Flush captive hourglass spool pin for top-left lanyard slot)
 
 Run with: "C:\\Program Files\\FreeCAD 1.1\\bin\\freecadcmd.exe" build_213_enclosure_freecad.py
 """
@@ -122,6 +123,28 @@ def stadium_y_loft(xc: float, y1: float, y2: float, zc: float, w1: float, h1: fl
     return Part.makeLoft([stadium_xz_wire(xc, y1, zc, w1, h1), stadium_xz_wire(xc, y2, zc, w2, h2)], True)
 
 
+def stadium_yz_wire(x: float, yc: float, zc: float, dy: float, dz: float) -> Part.Wire:
+    """Create a closed rounded-pill/octagon-free stadium wire in the YZ plane at X=x."""
+    r = min(dy, dz) * 0.48
+    hy = dy * 0.5 - r
+    hz = dz * 0.5 - r
+    # Rounded rectangle in YZ using 4 corner arcs
+    if abs(hy) < 1e-4 and abs(hz) < 1e-4:
+        return Part.Wire(Part.makeCircle(r, FreeCAD.Vector(x, yc, zc), FreeCAD.Vector(1, 0, 0)))
+    k = r * (1.0 - math.sqrt(0.5))
+    pts_edges = [
+        Part.makeLine(FreeCAD.Vector(x, yc - hy, zc - r - hz), FreeCAD.Vector(x, yc + hy, zc - r - hz)),
+        Part.Arc(FreeCAD.Vector(x, yc + hy, zc - r - hz), FreeCAD.Vector(x, yc + hy + r - k, zc - hz - r + k), FreeCAD.Vector(x, yc + hy + r, zc - hz)).toShape(),
+        Part.makeLine(FreeCAD.Vector(x, yc + hy + r, zc - hz), FreeCAD.Vector(x, yc + hy + r, zc + hz)),
+        Part.Arc(FreeCAD.Vector(x, yc + hy + r, zc + hz), FreeCAD.Vector(x, yc + hy + r - k, zc + hz + r - k), FreeCAD.Vector(x, yc + hy, zc + hz + r)).toShape(),
+        Part.makeLine(FreeCAD.Vector(x, yc + hy, zc + hz + r), FreeCAD.Vector(x, yc - hy, zc + hz + r)),
+        Part.Arc(FreeCAD.Vector(x, yc - hy, zc + hz + r), FreeCAD.Vector(x, yc - hy - r + k, zc + hz + r - k), FreeCAD.Vector(x, yc - hy - r, zc + hz)).toShape(),
+        Part.makeLine(FreeCAD.Vector(x, yc - hy - r, zc + hz), FreeCAD.Vector(x, yc - hy - r, zc - hz)),
+        Part.Arc(FreeCAD.Vector(x, yc - hy - r, zc - hz), FreeCAD.Vector(x, yc - hy - r + k, zc - hz - r + k), FreeCAD.Vector(x, yc - hy, zc - r - hz)).toShape(),
+    ]
+    return Part.Wire(pts_edges)
+
+
 def export_stl(shape: Part.Shape, name: str):
     stl_path = os.path.join(OUT_DIR, f"{name}.stl")
     step_path = os.path.join(OUT_DIR, f"{name}.step")
@@ -133,14 +156,15 @@ def export_stl(shape: Part.Shape, name: str):
 
 
 # Snap-fit placement specs: (axis='H' top/bot | 'V' left/right, center_along, side_sign, span_len)
-# Carefully avoid Top switches (X in [-17.8..+16.9]), Bottom J_NFC (X in [-6..0]), Left ANT1/lanyard/optics, Right FPC slot!
+# Carefully avoid Top switches (X in [-17.2..+16.9]), Flush Lanyard (X in [-30.0..-22.5]), Bottom J_NFC (X in [-6..0]), Left ANT1/optics, Right FPC slot!
+LANYARD_X = -26.20
 SNAP_SPECS = [
-    ("H", -24.5, +1, 6.5),   # Top-Left
+    ("H", -20.0, +1, 3.8),   # Top-Left (between SW3 and flush top-left lanyard cradle)
     ("H", +24.5, +1, 6.5),   # Top-Right
     ("H", -20.0, -1, 7.0),   # Bottom-Left
     ("H", +19.5, -1, 7.0),   # Bottom-Right
-    ("V", -9.5,  -1, 5.5),   # Left-Lower (below OPT3001, opposite ANT1 lanyard)
-    ("V", +12.5, +1, 3.0),   # Right-Top corner (strictly above 21.4mm FPC channel [-10.7..+10.7])
+    ("V", -9.5,  -1, 5.5),   # Left-Lower (below OPT3001)
+    ("V", +12.5, +1, 3.0),   # Right-Top corner (strictly above FPC slot & on solid PCB corner lug)
 ]
 
 
@@ -207,7 +231,13 @@ def build_front_housing(variant: str) -> Part.Shape:
             cuts.append(rrect_prism(32.15, pos - hl, 32.85, pos + hl, 0.15, Z_SPLIT - 0.05, 0.80))
             cuts.append(rrect_prism(32.70, pos - hl, 33.15, pos + hl, 0.10, 0.05, 0.78))
 
-    return body.cut(Part.makeCompound(cuts))
+    body = body.cut(Part.makeCompound(cuts))
+    # Anti-rattle downward clamping ribs pressing on twin flanges of lanyard_pin in outer wall margin (outside PCB_Y2=+15.55)
+    clamp_ribs = Part.makeCompound([
+        rrect_prism(LANYARD_X - 3.26, 15.58, LANYARD_X - 2.02, 15.90, 0.10, -1.00, Z_SPLIT + 0.10),
+        rrect_prism(LANYARD_X + 2.02, 15.58, LANYARD_X + 3.26, 15.90, 0.10, -1.00, Z_SPLIT + 0.10),
+    ])
+    return body.fuse(clamp_ribs)
 
 
 def build_back_cover(tier: str) -> Part.Shape:
@@ -233,7 +263,12 @@ def build_back_cover(tier: str) -> Part.Shape:
     cav_wire_trench = rrect_prism(25.20, PCB_Y1 + 0.20, 32.00, PCB_Y2 - 0.55, 0.65, z_back_in - 0.50, z_back_in + 0.15)
     shell = shell.cut(Part.makeCompound([cav_comp, cav_full_floor, cav_wire_trench]))
 
-    # 3. Top Wall Snug Control Slots, True Pill Type-C Port & Side Lanyard in Left ANT1 Keepout Zone!
+    # 2b. Integral Flush Top-Edge Lanyard Anchor Cradle (strictly above z_bat_floor=-4.15, zero intrusion on battery!)
+    # Fuse solid cradle boss first at Y_c=[12.50..17.20], X_c=[-30.10..-22.35], Z=[-4.05..-0.90] (0.80mm thick rear pocket walls!)
+    cradle_boss = rrect_prism(LANYARD_X - 3.90, 12.50, LANYARD_X + 3.85, 17.20, 0.30, -4.05, -0.90)
+    shell = shell.fuse(cradle_boss)
+
+    # 3. Top Wall Snug Control Slots, True Pill Type-C Port & Flush Top-Left Lanyard Port + Captive Pin Cradle
     ctrl_cuts = [
         # SW1 MSK12C02 snug slide slot (center +13.20, travel 2.0mm + 2.55mm neck = 4.80mm window, 1.35mm Z height)
         rrect_prism(SW1_X - 2.40, 15.30, SW1_X + 2.40, 17.75, 0.25, -2.15, Z_SPLIT + 0.1),
@@ -247,17 +282,25 @@ def build_back_cover(tier: str) -> Part.Shape:
         # SW3 Snug Pill Button Cutout (center -14.80, 3.50 x 1.30mm window)
         rrect_prism(SW3_X - 1.75, 15.30, SW3_X + 1.75, 17.75, 0.35, -2.10, Z_SPLIT + 0.1),
         rrect_prism(SW3_X - 2.40, 15.30, SW3_X + 2.40, 16.30, 0.20, -2.25, Z_SPLIT + 0.1),
-        # Left Side Lanyard Anchor Bar in empty ANT1 keepout side (Y_c = +7.8 .. +12.4)
-        rrect_prism(-34.50, 7.8, -33.30, 12.4, 0.45, z_back_out - 0.1, z_back_out + 4.0),
-        rrect_prism(-35.95, 7.8, -33.30, 12.4, 0.45, z_back_out + 1.80, z_back_out + 4.0),
+        # Flush Top-Edge Lanyard Stadium Aperture (centered X_c=-26.20, Z_c=-2.40 aligned w/ Type-C, zero external protrusion!)
+        stadium_y_prism(LANYARD_X, 15.65, 17.65, -2.40, 3.80, 2.10),
+        stadium_y_loft(LANYARD_X, 17.15, 17.65, -2.40, 3.80, 2.10, 4.30, 2.60),
+        # Twin flange seats (0.07mm fit in X/Y around lanyard_pin 6.56x2.48x2.68mm flanges; Z=-3.70 floor)
+        rrect_prism(LANYARD_X - 3.35, 13.30, LANYARD_X - 1.93, 15.96, 0.22, -3.70, Z_SPLIT + 0.1),
+        rrect_prism(LANYARD_X + 1.93, 13.30, LANYARD_X + 3.35, 15.96, 0.22, -3.70, Z_SPLIT + 0.1),
+        # Center cord-wrap clearance well between flanges (gives >=0.95mm clearance around spool waist)
+        rrect_prism(LANYARD_X - 2.02, 12.35, LANYARD_X + 2.02, 16.05, 0.35, -3.95, Z_SPLIT + 0.1),
         # Fingernail pry notch on Bottom Center-Right seam edge (17.55)
         rrect_prism(7.5, -17.70, 12.5, -16.55, 0.3, -1.65, Z_SPLIT + 0.1),
     ]
     shell = shell.cut(Part.makeCompound(ctrl_cuts))
 
-    # 4. Subtle 0.40mm L-Shaped Antenna Keepout Tactile Marker + EPD-Side Wire-Channel Guide Rib + 6 Snap Beams
+    # 4. Snap Retention Nibs (pre-clicks lanyard_pin firmly during assembly), ANT1 Ridge, Wire Guide Rib & 6 Snap Beams
     additions = [
-        rrect_prism(-25.80, 5.4, -25.00, 15.30, 0.25, z_back_in - 0.1, z_back_in + 0.40),
+        # Pre-assembly snap retention nibs on flange outer seat walls (0.18mm interference hold at Z=-1.85..-1.45)
+        rrect_prism(LANYARD_X - 3.38, 14.15, LANYARD_X - 3.17, 15.10, 0.08, -1.85, -1.45),
+        rrect_prism(LANYARD_X + 3.17, 14.15, LANYARD_X + 3.38, 15.10, 0.08, -1.85, -1.45),
+        rrect_prism(-25.80, 5.4, -25.00, 12.40, 0.25, z_back_in - 0.1, z_back_in + 0.40),
         rrect_prism(-33.50, 5.4, -25.00, 6.20, 0.25, z_back_in - 0.1, z_back_in + 0.40),
         rrect_prism(24.40, -8.50, 25.10, 14.80, 0.25, z_back_in - 0.1, z_back_in + 0.40),
     ]
@@ -301,6 +344,25 @@ def build_button_cap_func() -> Part.Shape:
     return cap.cut(recess)
 
 
+def build_lanyard_pin() -> Part.Shape:
+    """Captive anti-rattle hourglass spool pin for the flush top-left lanyard slot.
+
+    Install flow: thread lanyard loop through flush top opening, hook onto central waist,
+    press pin into back-cover snap cradle until it clicks, then close front housing to lock Z.
+    """
+    flange_l = rrect_prism(-3.28, -1.24, -1.98, 1.24, 0.24, 0.00, 2.68)
+    flange_r = rrect_prism(1.98, -1.24, 3.28, 1.24, 0.24, 0.00, 2.68)
+    zc = 1.30
+    beam = Part.makeLoft([
+        stadium_yz_wire(-2.02, 0.0, zc, 1.48, 1.48),
+        stadium_yz_wire(-1.15, 0.0, zc, 1.36, 1.36),
+        stadium_yz_wire(0.00, 0.0, zc, 1.12, 1.12),
+        stadium_yz_wire(1.15, 0.0, zc, 1.36, 1.36),
+        stadium_yz_wire(2.02, 0.0, zc, 1.48, 1.48),
+    ], True, True)
+    return Part.makeCompound([flange_l, flange_r, beam]).fuse(flange_l).fuse(flange_r).fuse(beam)
+
+
 def main():
     for v in ("zif", "solder"):
         export_stl(build_front_housing(v), f"case_front_{v}")
@@ -308,6 +370,7 @@ def main():
         export_stl(build_back_cover(t), f"case_back_{t}")
     export_stl(build_switch_cap_slim(), "switch_cap_slim")
     export_stl(build_button_cap_func(), "button_cap_func")
+    export_stl(build_lanyard_pin(), "lanyard_pin")
 
 
 if __name__ in ("__main__", "build_213_enclosure_freecad"):

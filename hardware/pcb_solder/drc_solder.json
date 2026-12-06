@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-06T12:44:38",
+    "date": "2026-12-06T13:39:56",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -51,7 +51,7 @@
                         "x": 0.35,
                         "y": 0.35
                     },
-                    "uuid": "f531da07-7dd0-4e15-8c03-950516357509"
+                    "uuid": "acc6955c-b89d-4c00-b364-55b1610658aa"
                 }
             ],
             "severity": "warning",
@@ -66,7 +66,7 @@
                         "x": 0.35,
                         "y": 0.35
                     },
-                    "uuid": "f531da07-7dd0-4e15-8c03-950516357509"
+                    "uuid": "acc6955c-b89d-4c00-b364-55b1610658aa"
                 }
             ],
             "severity": "warning",
@@ -81,7 +81,7 @@
                         "x": 0.35,
                         "y": 0.35
                     },
-                    "uuid": "f531da07-7dd0-4e15-8c03-950516357509"
+                    "uuid": "acc6955c-b89d-4c00-b364-55b1610658aa"
                 }
             ],
             "severity": "warning",
@@ -96,7 +96,7 @@
                         "x": 0.35,
                         "y": 0.35
                     },
-                    "uuid": "f531da07-7dd0-4e15-8c03-950516357509"
+                    "uuid": "acc6955c-b89d-4c00-b364-55b1610658aa"
                 }
             ],
             "severity": "warning",
@@ -111,7 +111,7 @@
                         "x": 0.35,
                         "y": 0.35
                     },
-                    "uuid": "f531da07-7dd0-4e15-8c03-950516357509"
+                    "uuid": "acc6955c-b89d-4c00-b364-55b1610658aa"
                 }
             ],
             "severity": "warning",
@@ -126,7 +126,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 1 [RF_ANT]",
@@ -134,7 +134,7 @@
                         "x": 52.55,
                         "y": 11.15
                     },
-                    "uuid": "80fb003e-5325-488d-b0fc-275d308b3158"
+                    "uuid": "e478ac07-bdd5-43c9-9bc9-e9263047f54a"
                 }
             ],
             "severity": "warning",
@@ -149,7 +149,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 2 [VCC_3V3]",
@@ -157,7 +157,7 @@
                         "x": 52.05,
                         "y": 11.15
                     },
-                    "uuid": "5510fe64-39bd-4b62-b5b5-7896ece1cc84"
+                    "uuid": "aef49ccc-ac97-4f2c-975d-de0a1aab06da"
                 }
             ],
             "severity": "warning",
@@ -172,7 +172,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 3 [VCC_3V3]",
@@ -180,7 +180,7 @@
                         "x": 51.55,
                         "y": 11.15
                     },
-                    "uuid": "f865af7d-3d8d-4b95-82d7-6f2b6e463f33"
+                    "uuid": "35dcd4a1-877b-4669-8c88-10b2a41a3423"
                 }
             ],
             "severity": "warning",
@@ -195,7 +195,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 4 [CHIP_PU]",
@@ -203,7 +203,7 @@
                         "x": 51.05,
                         "y": 11.15
                     },
-                    "uuid": "47cb14bf-8d61-4204-a8eb-8e98dea58d25"
+                    "uuid": "e215e2b7-3bfe-4ae8-a117-5f966b06f8ea"
                 }
             ],
             "severity": "warning",
@@ -218,7 +218,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 5 [VCC_3V3]",
@@ -226,7 +226,7 @@
                         "x": 50.55,
                         "y": 11.15
                     },
-                    "uuid": "d0c5e0a4-1cf2-49b5-85e3-5a9fba9ea3e7"
+                    "uuid": "5eb9dc60-d761-49f6-9fe9-900b46ff3ff8"
                 }
             ],
             "severity": "warning",
@@ -241,7 +241,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 6 [XTAL_32K_P]",
@@ -249,7 +249,7 @@
                         "x": 50.05,
                         "y": 11.15
                     },
-                    "uuid": "42bc37cc-d329-456c-ac9a-8f1990f007a6"
+                    "uuid": "5fcf8cbf-cef9-418c-88fb-3269fcc10511"
                 }
             ],
             "severity": "warning",
@@ -264,7 +264,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 7 [XTAL_32K_N]",
@@ -272,7 +272,7 @@
                         "x": 49.55,
                         "y": 11.15
                     },
-                    "uuid": "6be5fa56-500f-4f89-9a50-764e8df47df7"
+                    "uuid": "1bcc06fa-bb88-4a31-81e8-c45042f778f7"
                 }
             ],
             "severity": "warning",
@@ -287,7 +287,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 8 [SW2_WAKE]",
@@ -295,7 +295,7 @@
                         "x": 49.05,
                         "y": 11.15
                     },
-                    "uuid": "875930b6-ea2d-44ba-a37a-4d72ad8e7888"
+                    "uuid": "36e6da94-8acf-4361-9711-65a0b10dd696"
                 }
             ],
             "severity": "warning",
@@ -310,7 +310,7 @@
                         "x": 60.0,
                         "y": 3.2
                     },
-                    "uuid": "b7110006-2bd6-44a2-8ff1-925990544310"
+                    "uuid": "a5072c46-88e3-4550-b690-050aaddc8823"
                 },
                 {
                     "description": "F.Cu 上 ANT1 的焊盘 1 [RF_NODE1]",
@@ -318,7 +318,7 @@
                         "x": 60.15,
                         "y": 4.0
                     },
-                    "uuid": "fb1737e9-56e9-4361-bb65-c3d9e6fb9a74"
+                    "uuid": "7f48da74-0485-4546-8532-ffe01a1b2273"
                 }
             ],
             "severity": "warning",
@@ -333,7 +333,7 @@
                         "x": 60.0,
                         "y": 3.2
                     },
-                    "uuid": "b7110006-2bd6-44a2-8ff1-925990544310"
+                    "uuid": "a5072c46-88e3-4550-b690-050aaddc8823"
                 },
                 {
                     "description": "F.Cu 上 ANT1 的焊盘 2 [ANT_TERM]",
@@ -341,7 +341,7 @@
                         "x": 63.05,
                         "y": 4.0
                     },
-                    "uuid": "4a117b18-fb58-40e7-b94f-d22e13e53f1c"
+                    "uuid": "ef6dd92a-022c-491f-bbc0-305fc4aa6b30"
                 }
             ],
             "severity": "warning",
@@ -356,7 +356,7 @@
                         "x": 57.15,
                         "y": 15.2
                     },
-                    "uuid": "98a4f685-8568-4f56-bf17-a592b083849b"
+                    "uuid": "c75d2574-2a88-4eee-93e5-8409f9e1818a"
                 },
                 {
                     "description": "F.Cu 上 Y_MAIN 的焊盘 1 [XTAL_P]",
@@ -364,7 +364,7 @@
                         "x": 59.25,
                         "y": 14.7
                     },
-                    "uuid": "08b1c403-2df9-4809-ad1e-046ef2604b9f"
+                    "uuid": "2659e659-7111-4c07-8d3d-589719ddfb2f"
                 }
             ],
             "severity": "warning",
@@ -379,7 +379,7 @@
                         "x": 57.15,
                         "y": 15.2
                     },
-                    "uuid": "98a4f685-8568-4f56-bf17-a592b083849b"
+                    "uuid": "c75d2574-2a88-4eee-93e5-8409f9e1818a"
                 },
                 {
                     "description": "F.Cu 上 Y_MAIN 的焊盘 4 [GND]",
@@ -387,7 +387,7 @@
                         "x": 57.55,
                         "y": 14.7
                     },
-                    "uuid": "cec94985-5353-4e74-85bb-e5c421035484"
+                    "uuid": "3570737e-f5ec-449f-9072-ec4b9f5ee59c"
                 }
             ],
             "severity": "warning",
@@ -402,7 +402,7 @@
                         "x": 57.15,
                         "y": 15.2
                     },
-                    "uuid": "98a4f685-8568-4f56-bf17-a592b083849b"
+                    "uuid": "c75d2574-2a88-4eee-93e5-8409f9e1818a"
                 },
                 {
                     "description": "F.Cu 上 Y_MAIN 的焊盘 2 [GND]",
@@ -410,7 +410,7 @@
                         "x": 59.25,
                         "y": 12.5
                     },
-                    "uuid": "7dcf1f7c-68b2-4ecb-810a-4c04135c1d92"
+                    "uuid": "82a379ff-482e-47c5-9c6a-36dd7c69b231"
                 }
             ],
             "severity": "warning",
@@ -425,7 +425,7 @@
                         "x": 57.15,
                         "y": 15.2
                     },
-                    "uuid": "98a4f685-8568-4f56-bf17-a592b083849b"
+                    "uuid": "c75d2574-2a88-4eee-93e5-8409f9e1818a"
                 },
                 {
                     "description": "F.Cu 上 Y_MAIN 的焊盘 3 [XTAL_N]",
@@ -433,7 +433,7 @@
                         "x": 57.55,
                         "y": 12.5
                     },
-                    "uuid": "1af5e43c-840b-4a41-874f-b965ff8364af"
+                    "uuid": "29185b03-26ae-469f-a2f6-68386440f299"
                 }
             ],
             "severity": "warning",
@@ -448,7 +448,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 9 [SW3_BTN]",
@@ -456,7 +456,7 @@
                         "x": 48.35,
                         "y": 11.85
                     },
-                    "uuid": "99790907-a031-42ae-bffd-09ebba3bfc04"
+                    "uuid": "ef210e7b-78e0-4f27-b0ce-3900e81234d7"
                 }
             ],
             "severity": "warning",
@@ -471,7 +471,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 10 [VBAT_ADC]",
@@ -479,7 +479,7 @@
                         "x": 48.35,
                         "y": 12.35
                     },
-                    "uuid": "20043b82-db41-4437-805a-f68fe260e5cc"
+                    "uuid": "dec52676-237e-441d-8f67-290dca528fec"
                 }
             ],
             "severity": "warning",
@@ -494,7 +494,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 11 [IMU_INT]",
@@ -502,7 +502,7 @@
                         "x": 48.35,
                         "y": 12.85
                     },
-                    "uuid": "45723d95-0f9b-4852-87d8-a47e35066ca6"
+                    "uuid": "d3ce6e05-6369-40c8-976b-d8e0d2daa06a"
                 }
             ],
             "severity": "warning",
@@ -517,7 +517,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 12 [NFC_GPO]",
@@ -525,7 +525,7 @@
                         "x": 48.35,
                         "y": 13.35
                     },
-                    "uuid": "661a3578-39ad-4b5e-af93-ef775fac43c4"
+                    "uuid": "5c0a299c-a39d-4c71-97ef-7cb6648b217f"
                 }
             ],
             "severity": "warning",
@@ -540,7 +540,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 13 [RTC_INT]",
@@ -548,7 +548,7 @@
                         "x": 48.35,
                         "y": 13.85
                     },
-                    "uuid": "733917ea-d7ae-4a72-b42e-a4a0b153d1d7"
+                    "uuid": "4a14fc3f-9a99-4141-b4eb-d9c32ed55fe8"
                 }
             ],
             "severity": "warning",
@@ -563,7 +563,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 14 [I2C_SDA]",
@@ -571,7 +571,7 @@
                         "x": 48.35,
                         "y": 14.35
                     },
-                    "uuid": "c45551b7-98d5-405f-829f-39e064fb0fb4"
+                    "uuid": "da69cc75-11da-4fd2-86ee-6e8d759c4856"
                 }
             ],
             "severity": "warning",
@@ -586,7 +586,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 15 [SW2_BOOT]",
@@ -594,7 +594,7 @@
                         "x": 48.35,
                         "y": 14.85
                     },
-                    "uuid": "e60c2953-2a32-4338-abec-0bde4cb733ef"
+                    "uuid": "50642d11-8f3f-4f2a-a800-4cba7ea9a88e"
                 }
             ],
             "severity": "warning",
@@ -609,7 +609,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 16 [USB_D-]",
@@ -617,7 +617,7 @@
                         "x": 48.35,
                         "y": 15.35
                     },
-                    "uuid": "298accf5-6893-4f3f-9b4c-9ea4e591fdab"
+                    "uuid": "20a8f7b9-c59b-4b32-a735-160b403136df"
                 }
             ],
             "severity": "warning",
@@ -632,7 +632,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 17 [USB_D+]",
@@ -640,7 +640,7 @@
                         "x": 49.05,
                         "y": 16.05
                     },
-                    "uuid": "bd828fd4-59d7-450f-afec-495567c63d55"
+                    "uuid": "b7121e9e-edcc-4881-947f-c9674ab681f8"
                 }
             ],
             "severity": "warning",
@@ -655,7 +655,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 23 [EPD_DIN]",
@@ -663,7 +663,7 @@
                         "x": 52.05,
                         "y": 16.05
                     },
-                    "uuid": "27139cd8-e2c8-48b6-b543-84b7a09ad296"
+                    "uuid": "a02d74d3-51c7-4e4d-b1f6-659e7fa307ee"
                 }
             ],
             "severity": "warning",
@@ -678,7 +678,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 24 [EPD_SCK]",
@@ -686,7 +686,7 @@
                         "x": 52.55,
                         "y": 16.05
                     },
-                    "uuid": "03a17411-3521-42a6-b785-86f263a4a2b1"
+                    "uuid": "63bdab30-ecf6-47a2-a6da-b6705a172118"
                 }
             ],
             "severity": "warning",
@@ -701,7 +701,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 18 [I2C_SCL]",
@@ -709,7 +709,7 @@
                         "x": 49.55,
                         "y": 16.05
                     },
-                    "uuid": "eb7f63ba-137b-4be3-bb23-7f81dd89d45b"
+                    "uuid": "7cb89de3-bfab-46b1-89b0-1a97b78a0e56"
                 }
             ],
             "severity": "warning",
@@ -724,7 +724,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 19 [FG_ALRT]",
@@ -732,7 +732,7 @@
                         "x": 50.05,
                         "y": 16.05
                     },
-                    "uuid": "cd043706-cd94-4674-93e5-b8dbceb8bede"
+                    "uuid": "7fe91e68-d2fb-440b-99cc-87c56ce03cc6"
                 }
             ],
             "severity": "warning",
@@ -747,7 +747,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 20 [VCC_3V3]",
@@ -755,7 +755,7 @@
                         "x": 50.55,
                         "y": 16.05
                     },
-                    "uuid": "5e015fb3-77ac-40b8-aa77-b97ecf7f190c"
+                    "uuid": "f708c76f-33e3-41d9-acb5-34eaf465e920"
                 }
             ],
             "severity": "warning",
@@ -770,7 +770,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 21 [RGB_DIN]",
@@ -778,7 +778,7 @@
                         "x": 51.05,
                         "y": 16.05
                     },
-                    "uuid": "8062eadc-e215-4bfb-a795-1534a1c3abbc"
+                    "uuid": "79023379-53a2-4434-bdfd-58081259e097"
                 }
             ],
             "severity": "warning",
@@ -793,7 +793,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 22 [RGB_PWR_EN]",
@@ -801,7 +801,7 @@
                         "x": 51.55,
                         "y": 16.05
                     },
-                    "uuid": "3ecf6099-a9ee-4218-93d4-37d8aad953ac"
+                    "uuid": "44638ada-3e26-4f89-bcb2-e6239d2c6f69"
                 }
             ],
             "severity": "warning",
@@ -816,7 +816,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 25 [EPD_CS]",
@@ -824,7 +824,7 @@
                         "x": 53.25,
                         "y": 15.35
                     },
-                    "uuid": "ae410bfa-6fe8-451d-a29f-562b49a9102f"
+                    "uuid": "2b11e09c-e3da-44bf-ad99-6679f636964d"
                 }
             ],
             "severity": "warning",
@@ -839,7 +839,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 26 [EPD_DC]",
@@ -847,7 +847,7 @@
                         "x": 53.25,
                         "y": 14.85
                     },
-                    "uuid": "23098cfa-73fd-4e6b-814d-207506848b34"
+                    "uuid": "7a68e3f3-f4c0-41a2-9af5-07ada0dd2b2a"
                 }
             ],
             "severity": "warning",
@@ -862,7 +862,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 27 [EPD_RST]",
@@ -870,7 +870,7 @@
                         "x": 53.25,
                         "y": 14.35
                     },
-                    "uuid": "2cc1ce6f-5134-4d58-8121-548d312333af"
+                    "uuid": "58eee6bd-1fef-4284-9d6b-14ee1fa77f0a"
                 }
             ],
             "severity": "warning",
@@ -885,7 +885,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 28 [EPD_BUSY]",
@@ -893,7 +893,7 @@
                         "x": 53.25,
                         "y": 13.85
                     },
-                    "uuid": "d0a12245-271a-40d6-b321-82726032392a"
+                    "uuid": "a35f2110-3758-41aa-9b00-b4b0d9d8d834"
                 }
             ],
             "severity": "warning",
@@ -908,7 +908,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 29 [VCC_3V3]",
@@ -916,7 +916,7 @@
                         "x": 53.25,
                         "y": 13.35
                     },
-                    "uuid": "f3c2ea9a-9c1a-4241-9879-fe2f2748111d"
+                    "uuid": "b7e8dc56-2f2c-4321-9bda-6f91d7e4dac7"
                 }
             ],
             "severity": "warning",
@@ -931,7 +931,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 30 [XTAL_N]",
@@ -939,7 +939,7 @@
                         "x": 53.25,
                         "y": 12.85
                     },
-                    "uuid": "8192cf7f-3d68-4e6b-ba14-ae1a7da6d78c"
+                    "uuid": "16fb6cba-2fc2-4256-931e-1b58faec7404"
                 }
             ],
             "severity": "warning",
@@ -954,7 +954,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 31 [XTAL_P_RAW]",
@@ -962,7 +962,7 @@
                         "x": 53.25,
                         "y": 12.35
                     },
-                    "uuid": "2d198006-c663-4ae3-b9e9-fc3aece1e8c9"
+                    "uuid": "a9675f93-0676-4310-bef9-d365d37274f8"
                 }
             ],
             "severity": "warning",
@@ -977,7 +977,7 @@
                         "x": 53.3,
                         "y": 11.1
                     },
-                    "uuid": "2df29c77-08f6-4195-ae18-6cc8a38b1ede"
+                    "uuid": "0737565b-ca4f-4509-9847-0d87c562921f"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 32 [VCC_3V3]",
@@ -985,7 +985,7 @@
                         "x": 53.25,
                         "y": 11.85
                     },
-                    "uuid": "cf5c6687-e156-40bd-8fcf-690ff68184c9"
+                    "uuid": "b5868ab3-7a9f-4692-afe3-255e5733cda5"
                 }
             ],
             "severity": "warning",

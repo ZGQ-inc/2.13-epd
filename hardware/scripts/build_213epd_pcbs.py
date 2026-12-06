@@ -854,6 +854,12 @@ class MultiLayerRouter:
                 self._paint_copper_box(li, npx - 0.68, 5.00 - 0.68, npx + 0.68, 5.00 + 0.68, -1, 0.0)
             # ANT1 Keepout: strictly block non-RF routing across (58.6..65.0, 0..8.6)
             self._paint_copper_box(li, 58.6, 0.0, BOARD_W, 8.6, -1, 0.0)
+            # EPD-FPC + J_BAT side PCB cutout slot keepout (keep 0.42mm copper clearance)
+            if self.variant == "zif":
+                self._paint_copper_box(li, 0.0, 5.38, 3.62, BOARD_H, -1, 0.0)
+            else:
+                self._paint_copper_box(li, 0.0, 4.38, 5.22, 24.30, -1, 0.0)
+                self._paint_copper_box(li, 0.0, 23.80, 3.62, BOARD_H, -1, 0.0)
         # Keep traces out of U10 package interior on F.Cu so GND/signals don't pinch pins 4 or 7
         self._paint_copper_box(0, 52.5, 20.4, 54.3, 22.3, -1, 0.0)
 
@@ -1634,7 +1640,7 @@ def _silk_boxes_overlap(a: tuple[float, float, float, float], b: tuple[float, fl
     return not (a[2] <= b[0] or a[0] >= b[2] or a[3] <= b[1] or a[1] >= b[3])
 
 
-def _silk_in_board(box: tuple[float, float, float, float], allow_ant: bool = False) -> bool:
+def _silk_in_board(box: tuple[float, float, float, float], variant: str = "zif", allow_ant: bool = False) -> bool:
     x1, y1, x2, y2 = box
     margin = 0.55
     if x1 < margin or x2 > BOARD_W - margin or y1 < margin or y2 > BOARD_H - margin:
@@ -1649,6 +1655,13 @@ def _silk_in_board(box: tuple[float, float, float, float], allow_ant: bool = Fal
         dx = max(0.0, (cx0 - kx) if cx0 < BOARD_W * 0.5 else (kx - cx0))
         dy = max(0.0, (cy0 - ky) if cy0 < BOARD_H * 0.5 else (ky - cy0))
         if dx > 0.0 and dy > 0.0 and math.hypot(dx, dy) > r - margin:
+            return False
+    # EPD-FPC + J_BAT side recessed PCB slot clearance
+    if variant == "zif":
+        if _silk_boxes_overlap(box, (0.0, 5.25, 3.75, BOARD_H)):
+            return False
+    else:
+        if _silk_boxes_overlap(box, (0.0, 4.25, 5.35, 25.80)) or _silk_boxes_overlap(box, (0.0, 24.80, 3.75, BOARD_H)):
             return False
     # J_NFC bottom edge notch clearance
     if _silk_boxes_overlap(box, (31.90, 28.00, 38.10, 31.0)):
@@ -1695,44 +1708,44 @@ def _generate_silkscreen_entries(builder: BoardBuilder) -> list[str]:
         (51.0, 2.0, 0, "F.SilkS", "SW3", 0.76, 0.13),
         (13.4, 27.0, 0, "F.SilkS", "B+", 0.78, 0.14),
         (13.4, 28.4, 0, "F.SilkS", "B-", 0.78, 0.14),
-        (3.8, 27.0, 90, "F.SilkS", "J_BAT SH1", 0.72, 0.13),
+        (4.65, 27.7, 90, "F.SilkS", "J_BAT", 0.72, 0.13),
         (35.0, 24.7, 0, "F.SilkS", "J_NFC", 0.72, 0.13),
         (61.6, 1.4, 0, "F.SilkS", "ANT1", 0.78, 0.14),
     ]
     if var == "zif":
         static_texts.extend([
-            (2.2, 15.3, 90, "F.SilkS", "PORT: 24P 0.5mm ZIF", 0.74, 0.13),
+            (7.8, 5.5, 0, "F.SilkS", "PORT:24P ZIF", 0.72, 0.13),
             (11.8, 7.5, 0, "F.SilkS", "1", 0.72, 0.13),
             (11.8, 23.2, 0, "F.SilkS", "24", 0.72, 0.13),
         ])
     else:
         static_texts.extend([
-            (2.2, 15.3, 90, "F.SilkS", "FPC FLAT ZONE (0.8mm)", 0.74, 0.13),
-            (9.1, 6.1, 0, "F.SilkS", "1", 0.72, 0.13),
-            (9.1, 24.5, 0, "F.SilkS", "24", 0.72, 0.13),
+            (7.6, 15.3, 90, "F.SilkS", "FPC FLAT ZONE (0.8mm)", 0.74, 0.13),
+            (9.4, 6.1, 0, "F.SilkS", "1", 0.72, 0.13),
+            (9.4, 24.5, 0, "F.SilkS", "24", 0.72, 0.13),
         ])
 
     # Back silkscreen: SlimBadge-style attribution, variant checkboxes, PRO/LITE BOM key, and full IC directory
     static_texts.extend([
-        (17.2, 2.0, 0, "B.SilkS", "Project 2.13-EPD C6 | Designed by ZGQ Inc.", 0.74, 0.13),
-        (17.2, 4.0, 0, "B.SilkS", f"[{'X' if var == 'zif' else ' '}] ZIF 0.5mm (A07)  [{'X' if var == 'solder' else ' '}] SOLDER 0.8mm (A41)", 0.70, 0.12),
-        (17.2, 5.9, 0, "B.SilkS", "BOM: [ ] PRO (FULL SENSORS)   [ ] LITE (BASIC)", 0.70, 0.12),
+        (18.4, 2.0, 0, "B.SilkS", "Project 2.13-EPD C6 | Designed by ZGQ Inc.", 0.74, 0.13),
+        (18.4, 4.0, 0, "B.SilkS", f"[{'X' if var == 'zif' else ' '}] ZIF 0.5mm (A07)  [{'X' if var == 'solder' else ' '}] SOLDER 0.8mm (A41)", 0.70, 0.12),
+        (18.4, 5.9, 0, "B.SilkS", "BOM: [ ] PRO (FULL SENSORS)   [ ] LITE (BASIC)", 0.70, 0.12),
         (50.8, 2.3, 0, "B.SilkS", "4L 0.8mm ENIG", 0.74, 0.13),
         (50.8, 4.3, 0, "B.SilkS", f"{var.upper()} EDITION", 0.74, 0.13),
-        (43.5, 9.0, 0, "B.SilkS", "U1: ESP32-C6FH8 [BLE5.3/8MB]", 0.74, 0.13),
-        (43.5, 11.2, 0, "B.SilkS", "U2: USBLC6-2SC6 [USB2 ESD]", 0.74, 0.13),
-        (43.5, 13.4, 0, "B.SilkS", "U3: TP4054 [300mA CHG]", 0.74, 0.13),
-        (43.5, 15.6, 0, "B.SilkS", "U4: MAX17048G [FG PRO]", 0.74, 0.13),
-        (43.5, 17.8, 0, "B.SilkS", "U5: ME6211 [3.3V 500mA LDO]", 0.74, 0.13),
-        (17.0, 9.0, 0, "B.SilkS", "U6: QMI8658C [6-AXIS IMU PRO]", 0.74, 0.13),
-        (17.0, 11.2, 0, "B.SilkS", "U7: SHT40 [TEMP / RH PRO]", 0.74, 0.13),
-        (17.0, 13.4, 0, "B.SilkS", "U8: OPT3001 [LUX SENSOR PRO]", 0.74, 0.13),
-        (17.0, 15.6, 0, "B.SilkS", "U9: PCF8563T [EXT RTC PRO]", 0.74, 0.13),
-        (17.0, 17.8, 0, "B.SilkS", "U10: ST25DV04KC [NFC PRO]", 0.74, 0.13),
-        (29.8, 20.6, 0, "B.SilkS", "J1:USB-C | J_BAT:SH1.0 | J_NFC:4P | L1:68uH | Q1-3:MOS", 0.72, 0.13),
-        (29.8, 22.9, 0, "B.SilkS", "LITE: R_ADC1/2 (1M) VBAT | DNP: U4,U6-U10,J_NFC,Y_RTC", 0.72, 0.13),
-        (16.2, 25.5, 0, "B.SilkS", "USB-C J1 | 3.7V SH1.0 J_BAT | 4L ENIG ZERO-DRC", 0.72, 0.13),
-        (2.3, 15.3, 90, "B.SilkS", f"PORT EPD: 24P {'0.5mm ZIF' if var == 'zif' else '0.8mm SOLDER'}", 0.74, 0.13),
+        (44.2, 9.0, 0, "B.SilkS", "U1: ESP32-C6FH8 [BLE5.3/8MB]", 0.74, 0.13),
+        (44.2, 11.2, 0, "B.SilkS", "U2: USBLC6-2SC6 [USB2 ESD]", 0.74, 0.13),
+        (44.2, 13.4, 0, "B.SilkS", "U3: TP4054 [300mA CHG]", 0.74, 0.13),
+        (44.2, 15.6, 0, "B.SilkS", "U4: MAX17048G [FG PRO]", 0.74, 0.13),
+        (44.2, 17.8, 0, "B.SilkS", "U5: ME6211 [3.3V 500mA LDO]", 0.74, 0.13),
+        (18.5, 9.0, 0, "B.SilkS", "U6: QMI8658C [6-AXIS IMU PRO]", 0.74, 0.13),
+        (18.5, 11.2, 0, "B.SilkS", "U7: SHT40 [TEMP / RH PRO]", 0.74, 0.13),
+        (18.5, 13.4, 0, "B.SilkS", "U8: OPT3001 [LUX SENSOR PRO]", 0.74, 0.13),
+        (18.5, 15.6, 0, "B.SilkS", "U9: PCF8563T [EXT RTC PRO]", 0.74, 0.13),
+        (18.5, 17.8, 0, "B.SilkS", "U10: ST25DV04KC [NFC PRO]", 0.74, 0.13),
+        (30.6, 20.6, 0, "B.SilkS", "J1:USB-C | J_BAT:SH1.0 | J_NFC:4P | L1:68uH | Q1-3:MOS", 0.72, 0.13),
+        (30.6, 22.9, 0, "B.SilkS", "LITE: R_ADC1/2 (1M) VBAT | DNP: U4,U6-U10,J_NFC,Y_RTC", 0.72, 0.13),
+        (18.6, 25.5, 0, "B.SilkS", "USB-C J1 | 3.7V SH1.0 J_BAT | 4L ENIG ZERO-DRC", 0.72, 0.13),
+        (4.8 if var == "zif" else 6.1, 15.3, 90, "B.SilkS", f"PORT EPD: 24P {'0.5mm ZIF' if var == 'zif' else '0.8mm SOLDER'}", 0.74, 0.13),
         (60.3, 10.1, 0, "B.SilkS", "LED1:SK6805", 0.72, 0.13),
         (60.5, 16.0, 0, "B.SilkS", "U8:OPT3001", 0.72, 0.13),
         (61.0, 26.0, 0, "B.SilkS", "U7:SHT40", 0.72, 0.13),
@@ -1788,7 +1801,7 @@ def _generate_silkscreen_entries(builder: BoardBuilder) -> list[str]:
         for sz in sz_choices:
             for tx, ty, rot in cands:
                 box = _silk_text_bbox(ref, tx, ty, sz, rot)
-                if not _silk_in_board(box):
+                if not _silk_in_board(box, variant=var):
                     continue
                 if any(_silk_boxes_overlap(box, po) for po in pad_obs[lyr]):
                     continue
@@ -1865,9 +1878,11 @@ def write_kicad_pcb(pcb_path: str, builder: BoardBuilder, router: MultiLayerRout
 
     lines.extend(builder.footprints)
 
-    # Edge.Cuts: straight flush top edge for C165948 top-mount Type-C, rounded corners R1.5, bottom NFC notch
+    # Edge.Cuts: straight top for C165948 Type-C, rounded corners, bottom J_NFC notch, and EPD-FPC / J_BAT side cutout slot
     r = CORNER_R
     d45 = r * (1.0 - math.sin(math.pi / 4.0))
+    r_in = 0.80
+    d_in = r_in * (1.0 - math.sin(math.pi / 4.0))
     def eline(x1, y1, x2, y2):
         lines.append(f'\t(gr_line (start {x1:.3f} {y1:.3f}) (end {x2:.3f} {y2:.3f}) (stroke (width 0.15) (type solid)) (layer "Edge.Cuts") (uuid "{u()}"))')
     def earc(sx, sy, mx, my, ex, ey):
@@ -1881,9 +1896,20 @@ def write_kicad_pcb(pcb_path: str, builder: BoardBuilder, router: MultiLayerRout
     eline(37.5, BOARD_H, 37.5, 28.6)
     eline(37.5, 28.6, 32.5, 28.6)
     eline(32.5, 28.6, 32.5, BOARD_H)
-    eline(32.5, BOARD_H, r, BOARD_H)
-    earc(r, BOARD_H, d45, BOARD_H - d45, 0.0, BOARD_H - r)
-    eline(0.0, BOARD_H - r, 0.0, r)
+    eline(32.5, BOARD_H, 3.20 + r, BOARD_H)
+    earc(3.20 + r, BOARD_H, 3.20 + d45, BOARD_H - d45, 3.20, BOARD_H - r)
+    if builder.variant == "zif":
+        eline(3.20, BOARD_H - r, 3.20, 5.80 + r_in)
+        earc(3.20, 5.80 + r_in, 3.20 - d_in, 5.80 + d_in, 3.20 - r_in, 5.80)
+        eline(3.20 - r_in, 5.80, 0.0, 5.80)
+        eline(0.0, 5.80, 0.0, r)
+    else:
+        eline(3.20, BOARD_H - r, 3.20, 25.40)
+        eline(3.20, 25.40, 4.80, 23.80)
+        eline(4.80, 23.80, 4.80, 4.80 + r_in)
+        earc(4.80, 4.80 + r_in, 4.80 - d_in, 4.80 + d_in, 4.80 - r_in, 4.80)
+        eline(4.80 - r_in, 4.80, 0.0, 4.80)
+        eline(0.0, 4.80, 0.0, r)
     earc(0.0, r, d45, d45, r, 0.0)
 
     # Silkscreen markings: attribution, edition differentiation, back IC directory, and collision-free refs
@@ -1935,12 +1961,20 @@ def write_kicad_pcb(pcb_path: str, builder: BoardBuilder, router: MultiLayerRout
         nid = NET_MAP.get(net, 0)
         lines.append(f'\t(via (at {vx:.3f} {vy:.3f}) (size 0.55) (drill 0.30) (layers "F.Cu" "B.Cu") (net {nid}) (uuid "{u()}"))')
 
-    # 4-Layer Planes: Solid GND (In1.Cu) + Solid VCC_3V3 (In2.Cu), zero fragmented outer pours!
-    zone_poly = (
-        "(xy 0.35 0.35) (xy 58.3 0.35) (xy 58.3 8.8) (xy 64.65 8.8) "
-        "(xy 64.65 30.25) (xy 37.85 30.25) (xy 37.85 28.25) (xy 32.15 28.25) "
-        "(xy 32.15 30.25) (xy 0.35 30.25) (xy 0.35 0.35)"
-    )
+    # 4-Layer Planes: Solid GND (In1.Cu) + Solid VCC_3V3 (In2.Cu), notched >=0.35mm inside EPD-side PCB slot
+    if builder.variant == "zif":
+        zone_poly = (
+            "(xy 0.35 0.35) (xy 58.3 0.35) (xy 58.3 8.8) (xy 64.65 8.8) "
+            "(xy 64.65 30.25) (xy 37.85 30.25) (xy 37.85 28.25) (xy 32.15 28.25) "
+            "(xy 32.15 30.25) (xy 3.55 30.25) (xy 3.55 5.45) (xy 0.35 5.45) (xy 0.35 0.35)"
+        )
+    else:
+        zone_poly = (
+            "(xy 0.35 0.35) (xy 58.3 0.35) (xy 58.3 8.8) (xy 64.65 8.8) "
+            "(xy 64.65 30.25) (xy 37.85 30.25) (xy 37.85 28.25) (xy 32.15 28.25) "
+            "(xy 32.15 30.25) (xy 3.55 30.25) (xy 3.55 25.60) (xy 5.15 24.00) "
+            "(xy 5.15 4.45) (xy 0.35 4.45) (xy 0.35 0.35)"
+        )
     nid_gnd = NET_MAP["GND"]
     nid_3v3 = NET_MAP["VCC_3V3"]
 
