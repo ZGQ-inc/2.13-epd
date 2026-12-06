@@ -224,3 +224,7 @@ __marimo__/
 
 # local
 local/
+
+# Generator / build scripts (excluded from Git; preserved locally)
+scripts/
+hardware/scripts/

@@ -39,7 +39,7 @@
 5. **极致窄边框、圆角 Type-C、顶边齐平防晃挂绳与免螺丝卡扣 3D 打印外壳**:
    - 外轮廓收窄至 **`69.80 × 35.10 mm`**，取消独立亚克力罩与 M2 热熔铜螺母，通过 6 组悬臂卡扣实现前框与后盖直接咔哒咬合；前盖左侧边框竖向对齐安排 `RGB 导光窗 + 光感窗 + SHT40 感温透气窗`。
    - Type-C 口改为**贴合金属壳体的 XZ 圆角跑道形精密开口**（前沿壳壁精准收紧至 **`1.00 mm`**），并与左侧 `SW1/SW2/SW3` 以及**顶边齐平跑道形挂绳孔 (`3.80 × 2.10 mm`, `Z_c = -2.40 mm`)** 成排对齐，外部零凸出挂耳。
-   - 挂绳采用**分体式「工字哑铃锁销」[`lanyard_pin.stl`](hardware/3d_models/lanyard_pin.stl)**：组装时先将挂绳穿过齐平挂绳孔、绕扣于销钉中心凹腰，压入背壳带预卡爪的哑铃沉槽，再合上前壳双压肋正交顶紧，`X/Y/Z` 三向锁死零晃动、抗拉不滑脱。
+   - 挂绳采用**分体式「工字哑铃锁销」[`lanyard_pin.stl`](hardware/stl/lanyard_pin.stl)**：组装时先将挂绳穿过齐平挂绳孔、绕扣于销钉中心凹腰，压入背壳带预卡爪的哑铃沉槽，再合上前壳双压肋正交顶紧，`X/Y/Z` 三向锁死零晃动、抗拉不滑脱。
 
 ---
 
@@ -74,20 +74,18 @@
 ├── LICENSE                            # MIT 开源授权协议
 ├── .gitignore                         # Git 忽略规则
 │
-├── hardware/                          # 全部硬件 PCB、NFC 天线、3D 打印外壳与自动化构建脚手架
+├── hardware/                          # 全部硬件设计、3D 打印 STL、嘉立创打样与 EDA Pro 导入工程包
 │   ├── BOM.md                         # 详尽硬件 BOM、LCSC 编号、C6 全引脚分配与电池选型对照
+│   ├── stl/                           # 🎯 独立 3D 打印 STL 目录 (2 前盖 × 2 后盖 × 3 附件，共 7 个水密 STL)
+│   ├── eda_pro/                       # 🧩 嘉立创 EDA 专业版 (EasyEDA Pro) 一键导入工程压缩包与打样指南
+│   │   ├── epd213_c6_zif_EasyEDA_Pro_Import.zip
+│   │   ├── epd213_c6_solder_EasyEDA_Pro_Import.zip
+│   │   └── nfc_antenna_213_EasyEDA_Pro_Import.zip
 │   ├── pcb_zif/                       # 0.5mm 插接版 KiCad 工程、原理图、Pro/Lite BOM、CPL 与 Gerber 包
 │   ├── pcb_solder/                    # 0.8mm 焊接版 KiCad 工程、原理图、Pro/Lite BOM、CPL 与 Gerber 包
 │   ├── nfc_fpc/                       # 贴于屏幕背面的 0.12mm NFC 线圈 FPC KiCad 工程与 Gerber 包
-│   ├── 3d_models/                     # 2 前盖 × 2 后盖 × 3 附件 (键帽+防脱挂绳销) 水密 STL/STEP 模型
-│   │   └── components/                # HRO Type-C、4P FPC、RFANT、OPT3001、SK6805 自建 3D 模型
-│   ├── renders/                       # KiCad 全器件 & 空板 3D 实物渲染图 + 外壳空间堆叠验证图
-│   └── scripts/                       # KiCad / FreeCAD 自动化脚本 (主板 / NFC FPC / 3D 壳 / 校验)
-│       ├── build_213epd_pcbs.py       # ZIF / SOLDER 四层板全自动生成、布线、DRC、Gerber 与渲染导出
-│       ├── build_213_nfc_fpc.py       # NFC 双层线圈 FPC 自动布线、DRC 与 Gerber 导出
-│       ├── build_213_enclosure_freecad.py # FreeCAD 参数化极窄外壳与按键帽 STL/STEP 生成
-│       ├── build_3d_components.py     # 多材质封装 3D STEP / WRL 生成器
-│       └── verify_213epd_all.py       # 全套 STL 水密/包络校验与空间堆叠渲染审计
+│   ├── 3d_models/                     # 可编辑参数化 .step 结构文件与自建器件 3D 模型 (components/)
+│   └── renders/                       # KiCad 全器件 & 空板 3D 实物渲染图 + 外壳空间堆叠验证图
 │
 └── demo/                              # 临时硬件点屏验证用的历史 MicroPython 测试脚本 (非最终固件)
     ├── epd2in13.py                    # HINK-E0213A07-A1 基础驱动参考
@@ -108,7 +106,7 @@
 
 ## 🖨️ 3D 打印外壳、焊接与组装指南 (Hardware & Enclosure Guide)
 
-### 1. 3D 打印参数推荐 (`hardware/3d_models/`)
+### 1. 3D 打印参数推荐 ([`hardware/stl/`](hardware/stl/) · 可编辑 STEP 位于 [`hardware/3d_models/`](hardware/3d_models/))
 
 <p align="center">
   <img src="hardware/renders/enclosure_3d_preview.png" width="560" alt="2.13英寸 全套 3D 打印外壳组件预览">
@@ -125,8 +123,9 @@
 
 ### 2. 打样下单与焊接工艺建议 (PCB + FPC + SMT)
 
-1. **推荐首选嘉立创 (JLC) SMT 贴片加工**：
-   - 主板含 `0402` 阻容、QFN 封装的 `ESP32-C6FH8` / `QMI8658C` / `ST25DV04KC` / `USON-6 OPT3001`，手工焊接极易虚焊或连锡。打样时可直接上传对应版本的 `Gerber_PCB_*.zip`、`BOM_JLCSMT_*.csv` 与 `CPL_JLCSMT.csv`，并注意勾选 **4 层 0.8 mm 沉金工艺**（`pcb_zif` / `pcb_solder` 均满足免费券尺寸规范）。
+1. **推荐首选嘉立创 EDA 专业版 (EasyEDA Pro) + 嘉立创 SMT 贴片加工**：
+   - **导入嘉立创 EDA 专业版查看/二次编辑或一键下单**：直接使用 [`hardware/eda_pro/`](hardware/eda_pro/README.md) 中已降维适配 KiCad 8 (`20240108`) 并通过零错误 DRC 校验的 `*_EasyEDA_Pro_Import.zip`（支持 网页端 `https://pro.lceda.cn/editor` 与桌面端「文件 → 导入 → KiCad」）。
+   - **免打开 EDA 直接上传嘉立创下单**：主板含 `0402` 阻容、QFN 封装的 `ESP32-C6FH8` / `QMI8658C` / `ST25DV04KC` / `USON-6 OPT3001`，可直接上传对应目录的 `Gerber_PCB_*.zip`、`BOM_JLCSMT_*.csv` 与 `CPL_JLCSMT.csv`，下单勾选 **4 层 0.8 mm 沉金工艺**（`pcb_zif` / `pcb_solder` 均满足免费券尺寸规范）。
 2. **2.13" 裸排线焊接款 (`pcb_solder` + `HINK-E0213A41-FPC`) 工艺警告**：
    - `0.8 mm 24-Pin` 排线必须采用**低温/中温锡膏回流焊（恒温加热台 `200~230°C` 或热风枪小风速均匀扫吹）**；严禁用普通大功率电烙铁长时间硬拖焊，避免聚酰亚胺 FPC 起泡脱铜。
    - 若直接选用 `pcb_zif` 版本配 `AFC24-S24FIC-00` 连接器，插入屏幕排线锁紧即可免焊。
@@ -141,7 +140,8 @@
 
 - **`pcb_zif` / `pcb_solder`**：KiCad 10 DRC 实测通过（**`Unconnected: 0 | Errors: 0`**，仅余丝印压焊盘/局部孤立敷铜提示；异网络铜皮最小间距 `0.1515 mm`、过孔最小间距 `0.1474 mm`，无 `< 0.127 mm` 违规），已输出 Gerber + Excellon 钻孔包、`BOM_JLCSMT_Pro.csv`、`BOM_JLCSMT_Lite.csv`、`CPL_JLCSMT.csv` 以及全套带元件/空板 3D 渲染图。
 - **`nfc_fpc`**：KiCad 10 DRC 全绿零违规（**`Unconnected: 0 | Errors: 0 | Violations: 0`**），已生成 [`Gerber_NFC_FPC.zip`](hardware/nfc_fpc/Gerber_NFC_FPC.zip)。
-- **`3d_models`**：7 组 `.stl` / `.step` 实体（含 `lanyard_pin`）全部通过水密检验（`watertight=True`），完整尺寸、体积与空间对齐均通过 [`verify_213epd_all.py`](hardware/scripts/verify_213epd_all.py) 审计。
+- **`hardware/stl` & `3d_models`**：7 组 `.stl` / `.step` 实体（含 `lanyard_pin`）全部通过 `trimesh` 水密检验（`watertight=True`）及空间对齐审计。
+- **`hardware/eda_pro`**：3 份 `*_EasyEDA_Pro_Import.zip` 工程包在降维清理 KiCad 10 专有字段并移除预填充缓存后，均通过 KiCad CLI 重铺铜 DRC 复检（`Unconnected: 0 | Errors: 0`）。
 
 ---
 
