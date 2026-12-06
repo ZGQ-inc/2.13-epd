@@ -68,6 +68,8 @@ class BoardBuilder:
         self.variant = variant
         self.footprints: list[str] = []
         self.pads_info: list[dict] = []
+        self.components: list[tuple[str, str, float, float]] = []
+        self.silk_boxes: dict[str, list[tuple[float, float, float, float]]] = {"F.Cu": [], "B.Cu": []}
         self.fanout_stubs: list[tuple[str, float, float, float, float, float, str]] = []  # net, x1, y1, x2, y2, w, layer
         self.rf_segments: list[tuple[str, str, float, float, float, float, float]] = []
         self.bom_rows: list[dict] = []
@@ -117,9 +119,29 @@ class BoardBuilder:
             f'\t\t(property "LCSC" "{lcsc}" (at 0 0 {rot}) (hide yes) (layer "{fab_l}") (uuid "{u()}") (effects (font (size 0.5 0.5) (thickness 0.12)){mir}))',
             '\t\t(duplicate_pad_numbers_are_jumpers no)',
         ]
+        self.components.append((ref, layer, x, y))
+
+        def _add_silk_obs(sx: float, sy: float, ex: float, ey: float) -> None:
+            rx1, ry1 = rot_pt(sx, sy, rot)
+            rx2, ry2 = rot_pt(ex, ey, rot)
+            pad_m = 0.20
+            self.silk_boxes[layer].append((
+                x + min(rx1, rx2) - pad_m, y + min(ry1, ry2) - pad_m,
+                x + max(rx1, rx2) + pad_m, y + max(ry1, ry2) + pad_m,
+            ))
+            if is_b:
+                mx1, my1 = rot_pt(-sx, sy, rot)
+                mx2, my2 = rot_pt(-ex, ey, rot)
+                self.silk_boxes[layer].append((
+                    x + min(mx1, mx2) - pad_m, y + min(my1, my2) - pad_m,
+                    x + max(mx1, mx2) + pad_m, y + max(my1, my2) + pad_m,
+                ))
+
         for sr in (silk_rects or []):
+            _add_silk_obs(sr[0], sr[1], sr[2], sr[3])
             lines.append(f'\t\t(fp_rect (start {sr[0]:.3f} {sr[1]:.3f}) (end {sr[2]:.3f} {sr[3]:.3f}) (stroke (width 0.12) (type solid)) (fill no) (layer "{silk_l}") (uuid "{u()}"))')
         for sl in (silk_lines or []):
+            _add_silk_obs(sl[0], sl[1], sl[2], sl[3])
             lines.append(f'\t\t(fp_line (start {sl[0]:.3f} {sl[1]:.3f}) (end {sl[2]:.3f} {sl[3]:.3f}) (stroke (width 0.12) (type solid)) (layer "{silk_l}") (uuid "{u()}"))')
         for fl in (fab_lines or []):
             lines.append(f'\t\t(fp_line (start {fl[0]:.3f} {fl[1]:.3f}) (end {fl[2]:.3f} {fl[3]:.3f}) (stroke (width 0.10) (type solid)) (layer "{fab_l}") (uuid "{u()}"))')
@@ -1594,6 +1616,197 @@ def write_kicad_sch(sch_path: str, variant: str, bom_rows: list[dict]):
         f.write("\n".join(lines) + "\n")
 
 
+def _silk_text_bbox(txt: str, cx: float, cy: float, sz: float, rot: float) -> tuple[float, float, float, float]:
+    """Estimate conservative world-space bounding box for KiCad stroke silkscreen text.
+
+    >>> b = _silk_text_bbox("U1", 10.0, 5.0, 0.72, 0)
+    >>> b[0] < 10.0 < b[2] and b[1] < 5.0 < b[3]
+    True
+    """
+    w = max(0.86, len(txt) * sz * 0.77 + 0.36)
+    h = sz * 1.15 + 0.26
+    if int(round(rot)) % 180 != 0:
+        w, h = h, w
+    return (cx - w * 0.5, cy - h * 0.5, cx + w * 0.5, cy + h * 0.5)
+
+
+def _silk_boxes_overlap(a: tuple[float, float, float, float], b: tuple[float, float, float, float]) -> bool:
+    return not (a[2] <= b[0] or a[0] >= b[2] or a[3] <= b[1] or a[1] >= b[3])
+
+
+def _silk_in_board(box: tuple[float, float, float, float], allow_ant: bool = False) -> bool:
+    x1, y1, x2, y2 = box
+    margin = 0.55
+    if x1 < margin or x2 > BOARD_W - margin or y1 < margin or y2 > BOARD_H - margin:
+        return False
+    r = CORNER_R
+    for kx, ky, cx0, cy0 in (
+        (x1, y1, r, r),
+        (x2, y1, BOARD_W - r, r),
+        (x1, y2, r, BOARD_H - r),
+        (x2, y2, BOARD_W - r, BOARD_H - r),
+    ):
+        dx = max(0.0, (cx0 - kx) if cx0 < BOARD_W * 0.5 else (kx - cx0))
+        dy = max(0.0, (cy0 - ky) if cy0 < BOARD_H * 0.5 else (ky - cy0))
+        if dx > 0.0 and dy > 0.0 and math.hypot(dx, dy) > r - margin:
+            return False
+    # J_NFC bottom edge notch clearance
+    if _silk_boxes_overlap(box, (31.90, 28.00, 38.10, 31.0)):
+        return False
+    if not allow_ant and _silk_boxes_overlap(box, (58.6, 0.0, 65.0, 8.6)):
+        return False
+    return True
+
+
+def _generate_silkscreen_entries(builder: BoardBuilder) -> list[str]:
+    """Generate variant-specific legends, component directory, and collision-free reference designators."""
+    var = builder.variant
+    pad_obs: dict[str, list[tuple[float, float, float, float]]] = {"F.Cu": [], "B.Cu": []}
+    comp_pads: dict[str, list[dict]] = defaultdict(list)
+    for p in builder.pads_info:
+        comp_pads[p["ref"]].append(p)
+        pm = 0.42 if p["pad_type"] == "th" else 0.23
+        box = (
+            p["x"] - p["w"] * 0.5 - pm,
+            p["y"] - p["h"] * 0.5 - pm,
+            p["x"] + p["w"] * 0.5 + pm,
+            p["y"] + p["h"] * 0.5 + pm,
+        )
+        if p["pad_type"] == "th":
+            pad_obs["F.Cu"].append(box)
+            pad_obs["B.Cu"].append(box)
+        else:
+            pad_obs[p["layer"]].append(box)
+    for npx in (37.0 - 2.89, 37.0 + 2.89):
+        for lyr in ("F.Cu", "B.Cu"):
+            pad_obs[lyr].append((npx - 0.62, 5.00 - 0.62, npx + 0.62, 5.00 + 0.62))
+
+    placed_boxes: dict[str, list[tuple[float, float, float, float]]] = {
+        "F.Cu": list(builder.silk_boxes["F.Cu"]),
+        "B.Cu": list(builder.silk_boxes["B.Cu"]),
+    }
+
+    static_texts: list[tuple[float, float, float, str, str, float, float]] = [
+        (6.8, 1.8, 0, "F.SilkS", "Designed by ZGQ Inc.", 0.70, 0.12),
+        (6.8, 3.5, 0, "F.SilkS", f"2.13-EPD C6 [{'ZIF' if var == 'zif' else 'SLD'}]", 0.72, 0.13),
+        (23.5, 29.3, 0, "F.SilkS", f"{'ZIF 0.5mm (A07)' if var == 'zif' else 'SOLDER 0.8mm (A41)'}  V1.0", 0.72, 0.13),
+        (14.6, 3.9, 0, "F.SilkS", "OFF/ON", 0.72, 0.13),
+        (23.9, 2.0, 90, "F.SilkS", "SW2", 0.74, 0.13),
+        (51.0, 2.0, 0, "F.SilkS", "SW3", 0.76, 0.13),
+        (13.4, 27.0, 0, "F.SilkS", "B+", 0.78, 0.14),
+        (13.4, 28.4, 0, "F.SilkS", "B-", 0.78, 0.14),
+        (3.8, 27.0, 90, "F.SilkS", "J_BAT SH1", 0.72, 0.13),
+        (35.0, 24.7, 0, "F.SilkS", "J_NFC", 0.72, 0.13),
+        (61.6, 1.4, 0, "F.SilkS", "ANT1", 0.78, 0.14),
+    ]
+    if var == "zif":
+        static_texts.extend([
+            (2.2, 15.3, 90, "F.SilkS", "PORT: 24P 0.5mm ZIF", 0.74, 0.13),
+            (11.8, 7.5, 0, "F.SilkS", "1", 0.72, 0.13),
+            (11.8, 23.2, 0, "F.SilkS", "24", 0.72, 0.13),
+        ])
+    else:
+        static_texts.extend([
+            (2.2, 15.3, 90, "F.SilkS", "FPC FLAT ZONE (0.8mm)", 0.74, 0.13),
+            (9.1, 6.1, 0, "F.SilkS", "1", 0.72, 0.13),
+            (9.1, 24.5, 0, "F.SilkS", "24", 0.72, 0.13),
+        ])
+
+    # Back silkscreen: SlimBadge-style attribution, variant checkboxes, PRO/LITE BOM key, and full IC directory
+    static_texts.extend([
+        (17.2, 2.0, 0, "B.SilkS", "Project 2.13-EPD C6 | Designed by ZGQ Inc.", 0.74, 0.13),
+        (17.2, 4.0, 0, "B.SilkS", f"[{'X' if var == 'zif' else ' '}] ZIF 0.5mm (A07)  [{'X' if var == 'solder' else ' '}] SOLDER 0.8mm (A41)", 0.70, 0.12),
+        (17.2, 5.9, 0, "B.SilkS", "BOM: [ ] PRO (FULL SENSORS)   [ ] LITE (BASIC)", 0.70, 0.12),
+        (50.8, 2.3, 0, "B.SilkS", "4L 0.8mm ENIG", 0.74, 0.13),
+        (50.8, 4.3, 0, "B.SilkS", f"{var.upper()} EDITION", 0.74, 0.13),
+        (43.5, 9.0, 0, "B.SilkS", "U1: ESP32-C6FH8 [BLE5.3/8MB]", 0.74, 0.13),
+        (43.5, 11.2, 0, "B.SilkS", "U2: USBLC6-2SC6 [USB2 ESD]", 0.74, 0.13),
+        (43.5, 13.4, 0, "B.SilkS", "U3: TP4054 [300mA CHG]", 0.74, 0.13),
+        (43.5, 15.6, 0, "B.SilkS", "U4: MAX17048G [FG PRO]", 0.74, 0.13),
+        (43.5, 17.8, 0, "B.SilkS", "U5: ME6211 [3.3V 500mA LDO]", 0.74, 0.13),
+        (17.0, 9.0, 0, "B.SilkS", "U6: QMI8658C [6-AXIS IMU PRO]", 0.74, 0.13),
+        (17.0, 11.2, 0, "B.SilkS", "U7: SHT40 [TEMP / RH PRO]", 0.74, 0.13),
+        (17.0, 13.4, 0, "B.SilkS", "U8: OPT3001 [LUX SENSOR PRO]", 0.74, 0.13),
+        (17.0, 15.6, 0, "B.SilkS", "U9: PCF8563T [EXT RTC PRO]", 0.74, 0.13),
+        (17.0, 17.8, 0, "B.SilkS", "U10: ST25DV04KC [NFC PRO]", 0.74, 0.13),
+        (29.8, 20.6, 0, "B.SilkS", "J1:USB-C | J_BAT:SH1.0 | J_NFC:4P | L1:68uH | Q1-3:MOS", 0.72, 0.13),
+        (29.8, 22.9, 0, "B.SilkS", "LITE: R_ADC1/2 (1M) VBAT | DNP: U4,U6-U10,J_NFC,Y_RTC", 0.72, 0.13),
+        (16.2, 25.5, 0, "B.SilkS", "USB-C J1 | 3.7V SH1.0 J_BAT | 4L ENIG ZERO-DRC", 0.72, 0.13),
+        (2.3, 15.3, 90, "B.SilkS", f"PORT EPD: 24P {'0.5mm ZIF' if var == 'zif' else '0.8mm SOLDER'}", 0.74, 0.13),
+        (60.3, 10.1, 0, "B.SilkS", "LED1:SK6805", 0.72, 0.13),
+        (60.5, 16.0, 0, "B.SilkS", "U8:OPT3001", 0.72, 0.13),
+        (61.0, 26.0, 0, "B.SilkS", "U7:SHT40", 0.72, 0.13),
+    ])
+
+    out: list[str] = []
+    for tx, ty, rot, lyr, txt, sz, th in static_texts:
+        cu_l = "F.Cu" if lyr == "F.SilkS" else "B.Cu"
+        placed_boxes[cu_l].append(_silk_text_bbox(txt, tx, ty, sz, rot))
+        mir = " (justify mirror)" if lyr == "B.SilkS" else ""
+        out.append(f'\t(gr_text "{txt}" (at {tx:.3f} {ty:.3f} {rot}) (layer "{lyr}") (uuid "{u()}") (effects (font (size {sz:.2f} {sz:.2f}) (thickness {th:.2f})){mir}))')
+
+    def _ref_prio(item: tuple[str, str, float, float]) -> int:
+        ref = item[0]
+        if ref.startswith(("U", "J", "Y", "L", "Q", "SW")):
+            return 0
+        if ref.startswith("D"):
+            return 1
+        return 2
+
+    skip_refs = {"SW2", "SW3", "ANT1", "J_BAT", "J_NFC", "J_EPD_B", "J_EPD_A", "LED1", "U8", "U7"}
+    for ref, lyr, cx, cy in sorted(builder.components, key=_ref_prio):
+        if ref in skip_refs:
+            continue
+        ps = comp_pads[ref]
+        minx = min(p["x"] - p["w"] * 0.5 for p in ps) if ps else cx - 0.6
+        maxx = max(p["x"] + p["w"] * 0.5 for p in ps) if ps else cx + 0.6
+        miny = min(p["y"] - p["h"] * 0.5 for p in ps) if ps else cy - 0.6
+        maxy = max(p["y"] + p["h"] * 0.5 for p in ps) if ps else cy + 0.6
+        cands = [
+            (cx, miny - 0.72, 0), (cx, maxy + 0.72, 0),
+            (minx - 1.15, cy, 0), (maxx + 1.15, cy, 0),
+            (cx, miny - 1.18, 0), (cx, maxy + 1.18, 0),
+            (minx - 0.78, cy, 90), (maxx + 0.78, cy, 90),
+            (minx - 1.50, miny - 0.75, 0), (maxx + 1.50, miny - 0.75, 0),
+            (minx - 1.50, maxy + 0.75, 0), (maxx + 1.50, maxy + 0.75, 0),
+            (cx, miny - 1.75, 0), (cx, maxy + 1.75, 0),
+            (minx - 2.00, cy, 0), (maxx + 2.00, cy, 0),
+            (minx - 1.40, cy, 90), (maxx + 1.40, cy, 90),
+            (cx - 1.3, miny - 1.4, 0), (cx + 1.3, miny - 1.4, 0),
+            (cx - 1.3, maxy + 1.4, 0), (cx + 1.3, maxy + 1.4, 0),
+            (cx - 2.4, miny - 1.5, 0), (cx + 2.4, miny - 1.5, 0),
+            (cx - 2.4, maxy + 1.5, 0), (cx + 2.4, maxy + 1.5, 0),
+            (cx, miny - 2.5, 0), (cx, maxy + 2.5, 0),
+            (minx - 2.8, cy, 0), (maxx + 2.8, cy, 0),
+            (cx - 2.6, cy - 1.8, 90), (cx + 2.6, cy - 1.8, 90),
+            (cx - 2.6, cy + 1.8, 90), (cx + 2.6, cy + 1.8, 90),
+            (cx - 3.2, cy, 0), (cx + 3.2, cy, 0),
+            (cx, cy - 3.2, 0), (cx, cy + 3.2, 0),
+        ]
+        sz_choices = (0.72,) if _ref_prio((ref, lyr, cx, cy)) < 2 else (0.72, 0.70)
+        placed = None
+        for sz in sz_choices:
+            for tx, ty, rot in cands:
+                box = _silk_text_bbox(ref, tx, ty, sz, rot)
+                if not _silk_in_board(box):
+                    continue
+                if any(_silk_boxes_overlap(box, po) for po in pad_obs[lyr]):
+                    continue
+                if any(_silk_boxes_overlap(box, pb) for pb in placed_boxes[lyr]):
+                    continue
+                placed = (tx, ty, rot, sz, box)
+                break
+            if placed is not None:
+                break
+        if placed is not None:
+            tx, ty, rot, sz, box = placed
+            placed_boxes[lyr].append(box)
+            sl = "B.SilkS" if lyr == "B.Cu" else "F.SilkS"
+            mir = " (justify mirror)" if lyr == "B.Cu" else ""
+            out.append(f'\t(gr_text "{ref}" (at {tx:.3f} {ty:.3f} {rot}) (layer "{sl}") (uuid "{u()}") (effects (font (size {sz:.2f} {sz:.2f}) (thickness 0.13)){mir}))')
+    return out
+
+
 def write_kicad_pcb(pcb_path: str, builder: BoardBuilder, router: MultiLayerRouter):
     lines = [
         '(kicad_pcb',
@@ -1673,19 +1886,8 @@ def write_kicad_pcb(pcb_path: str, builder: BoardBuilder, router: MultiLayerRout
     eline(0.0, BOARD_H - r, 0.0, r)
     earc(0.0, r, d45, d45, r, 0.0)
 
-    # Silkscreen markings (>=0.80mm height, strictly clear of solder mask openings & Edge.Cuts!)
-    lines.append(f'\t(gr_text "2.13 EPD C6 {builder.variant.upper()} V1.0" (at 22.0 29.4 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.75 0.75) (thickness 0.13))))')
-    lines.append(f'\t(gr_text "ON/OFF" (at 14.0 4.2 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
-    lines.append(f'\t(gr_text "SW2" (at 30.6 2.0 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
-    lines.append(f'\t(gr_text "SW3" (at 51.0 2.0 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
-    lines.append(f'\t(gr_text "B+" (at 13.4 27.0 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
-    lines.append(f'\t(gr_text "B-" (at 13.4 28.4 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
-    lines.append(f'\t(gr_text "SH1.0" (at 6.7 24.4 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.75 0.75) (thickness 0.13))))')
-    lines.append(f'\t(gr_text "ANT" (at 61.6 1.5 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
-    lines.append(f'\t(gr_text "OPT3001" (at 62.2 16.2 0) (layer "B.SilkS") (uuid "{u()}") (effects (font (size 0.75 0.75) (thickness 0.13)) (justify mirror)))')
-    lines.append(f'\t(gr_text "SHT40" (at 62.2 25.7 0) (layer "B.SilkS") (uuid "{u()}") (effects (font (size 0.75 0.75) (thickness 0.13)) (justify mirror)))')
-    if builder.variant == "solder":
-        lines.append(f'\t(gr_text "FPC FLAT ZONE" (at 5.2 15.3 90) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.8 0.8) (thickness 0.14))))')
+    # Silkscreen markings: attribution, edition differentiation, back IC directory, and collision-free refs
+    lines.extend(_generate_silkscreen_entries(builder))
 
     # Split any T-junction segments at shared track/via points so KiCad DRC never flags track_dangling!
     pts_by_layer: dict[str, set[tuple[float, float]]] = defaultdict(set)
@@ -1908,15 +2110,21 @@ def _build_and_route_variant(variant: str) -> tuple[str, str, str, int, int]:
     return variant, out_dir, pcb_path, len(router.segments), len(router.vias_pos)
 
 
+def _build_full_variant(variant: str) -> tuple[str, int, int]:
+    """Build, route, DRC-check, and export production/render outputs for one variant."""
+    _, out_dir, pcb_path, _, _ = _build_and_route_variant(variant)
+    unconn, errs, _ = run_drc_and_production(out_dir, variant, pcb_path)
+    return variant, unconn, errs
+
+
 def main():
     from concurrent.futures import ProcessPoolExecutor
 
     variants = ("zif", "solder")
     with ProcessPoolExecutor(max_workers=len(variants)) as ex:
-        built = list(ex.map(_build_and_route_variant, variants))
+        results = list(ex.map(_build_full_variant, variants))
 
-    for variant, out_dir, pcb_path, _, _ in built:
-        unconn, errs, _ = run_drc_and_production(out_dir, variant, pcb_path)
+    for variant, unconn, errs in results:
         print(f"  [{variant.upper()}] Production files + renders generated. Unconn={unconn}, Errors={errs}")
 
 

@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.1"
     },
-    "CreationDate": "2026-12-06T03:31:06+08:00"
+    "CreationDate": "2026-12-06T12:25:34+08:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -47,6 +47,11 @@
       "FilePolarity": "Positive"
     },
     {
+      "Path": "nfc_antenna_213-B_Silkscreen.gbo",
+      "FileFunction": "Legend,Bot",
+      "FilePolarity": "Positive"
+    },
+    {
       "Path": "nfc_antenna_213-F_Mask.gts",
       "FileFunction": "SolderMask,Top",
       "FilePolarity": "Negative"
@@ -70,6 +75,7 @@
   "MaterialStackup": [
     {
       "Type": "Legend",
+      "Color": "White",
       "Name": "Top Silk Screen"
     },
     {
@@ -103,6 +109,7 @@
     },
     {
       "Type": "Legend",
+      "Color": "White",
       "Name": "Bottom Silk Screen"
     }
   ]

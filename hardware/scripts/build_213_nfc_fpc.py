@@ -114,13 +114,13 @@ def build_nfc_fpc():
         '\t\t(pad_to_mask_clearance 0.04)',
         '\t\t(allow_soldermask_bridges_in_footprints no)',
         '\t\t(stackup',
-        '\t\t\t(layer "F.SilkS" (type "Top Silk Screen"))',
+        '\t\t\t(layer "F.SilkS" (type "Top Silk Screen") (color "White"))',
         '\t\t\t(layer "F.Mask" (type "Top Solder Mask") (thickness 0.015) (color "Amber"))',
         '\t\t\t(layer "F.Cu" (type "copper") (thickness 0.018))',
         '\t\t\t(layer "dielectric 1" (type "core") (thickness 0.084) (material "Polyimide") (epsilon_r 3.5))',
         '\t\t\t(layer "B.Cu" (type "copper") (thickness 0.018))',
         '\t\t\t(layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.015) (color "Amber"))',
-        '\t\t\t(layer "B.SilkS" (type "Bottom Silk Screen"))',
+        '\t\t\t(layer "B.SilkS" (type "Bottom Silk Screen") (color "White"))',
         '\t\t\t(copper_finish "ENIG")',
         '\t\t)',
         '\t\t(pcbplotparams (layerselection 0x00000000_00000000_55555555_5757f5ff) (usegerberextensions yes) (creategerberjobfile yes))',
@@ -267,10 +267,26 @@ def build_nfc_fpc():
     stiff_y1 = tail_end_y - 3.2
     lines.append(f'\t(gr_rect (start {tx_l:.3f} {stiff_y1:.3f}) (end {tx_r:.3f} {tail_end_y:.3f}) (stroke (width 0.1) (type solid)) (fill no) (layer "User.1") (uuid "{u()}"))')
 
-    # Silkscreen notes (inside central window free of copper!)
-    lines.append(f'\t(gr_text "2.13 EPD NFC 13.56MHz" (at 24.0 10.5 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 1.0 1.0) (thickness 0.15))))')
-    lines.append(f'\t(gr_text "0.12mm FPC + 0.10mm Ferrite on Back" (at 24.0 13.5 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.85 0.85) (thickness 0.14))))')
-    lines.append(f'\t(gr_text "L~={l_est_nh/1000:.2f}uH (4P: 1-2 AC0 / 3-4 AC1)" (at 24.0 16.0 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 0.80 0.80) (thickness 0.13))))')
+    # Silkscreen notes (inside central window free of copper, matching slimbadge_c6 style!)
+    def add_silk(text: str, tx: float, ty: float, sz: float = 0.78, layer: str = "F.SilkS"):
+        th = round(max(0.12, sz * 0.17), 2)
+        mir = " (justify mirror)" if layer == "B.SilkS" else ""
+        lines.append(
+            f'\t(gr_text "{text}" (at {tx:.2f} {ty:.2f} 0) (layer "{layer}") (uuid "{u()}") '
+            f'(effects (font (size {sz:.2f} {sz:.2f}) (thickness {th:.2f})){mir}))'
+        )
+
+    add_silk("2.13-EPD C6 NFC COIL FPC (REV 1.0)", 23.5, 6.8, 0.95, "F.SilkS")
+    add_silk("Designed by ZGQ Inc.  |  ISO 15693 / ST25DV04KC", 23.5, 9.3, 0.78, "F.SilkS")
+    add_silk(f"SIZE: {body_w:.1f}x{body_h:.1f}mm  2x{n_turns}T  L~={l_est_nh/1000:.2f}uH  f0~={f_res_mhz:.2f}MHz", 23.5, 11.8, 0.72, "F.SilkS")
+    add_silk("PINOUT: P1.1-2 AC0  |  P1.3-4 AC1  |  5.0mm TAIL", 23.5, 14.3, 0.72, "F.SilkS")
+    add_silk("ZIF & SOLDER COMPATIBLE  |  R0.8 ANTI-TEAR NECK", 23.5, 16.8, 0.70, "F.SilkS")
+
+    add_silk("BACK (FERRITE): 2.13-EPD C6 NFC COIL", 23.5, 7.5, 0.85, "B.SilkS")
+    add_silk("[ ATTACH 0.10mm FERRITE SHIELD OVER COIL ]", 23.5, 10.5, 0.78, "B.SilkS")
+    add_silk("MATING: J_NFC (C510961 0.5mm 4P HORIZONTAL)", 23.5, 13.2, 0.72, "B.SilkS")
+    add_silk("0.12mm POLYIMIDE + 0.20mm PI STIFFENER TIP", 23.5, 15.8, 0.72, "B.SilkS")
+    add_silk("Project 2.13-EPD C6  |  Designed by ZGQ Inc.", 23.5, 18.2, 0.76, "B.SilkS")
 
     lines.append(')')
     with open(pcb_path, "w", encoding="utf-8") as f:
@@ -298,7 +314,7 @@ def build_nfc_fpc():
 
     gerb_dir = os.path.join(OUT_DIR, "gerber")
     os.makedirs(gerb_dir, exist_ok=True)
-    subprocess.run([KICAD_CLI, "pcb", "export", "gerbers", "--layers", "F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,Edge.Cuts,User.1", "--output", gerb_dir + os.sep, pcb_path],
+    subprocess.run([KICAD_CLI, "pcb", "export", "gerbers", "--layers", "F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts,User.1", "--output", gerb_dir + os.sep, pcb_path],
                    env=env, capture_output=True, text=True, check=True)
     subprocess.run([KICAD_CLI, "pcb", "export", "drill", "--format", "excellon", "--drill-origin", "absolute", "--output", gerb_dir + os.sep, pcb_path],
                    env=env, capture_output=True, text=True, check=True)
@@ -308,7 +324,7 @@ def build_nfc_fpc():
 
     for side in ("top", "bottom"):
         subprocess.run([KICAD_CLI, "pcb", "render", "--side", side, "--width", "1600", "--height", "900",
-                        "--background", "opaque", "--quality", "high",
+                        "--preset", "follow_pcb_editor", "--background", "opaque", "--quality", "high",
                         "--output", os.path.join(RENDER_DIR, f"nfc_fpc_{side}.png"), pcb_path],
                        env=env, capture_output=True, text=True)
 
