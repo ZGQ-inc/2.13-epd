@@ -76,15 +76,17 @@
 ├── .gitignore                         # Git 忽略规则
 │
 ├── hardware/                          # 全部硬件设计、3D 打印 STL、嘉立创打样与 EDA Pro 导入工程包
+│   ├── README.md                      # 硬件总览、3D 打印参数推荐与无螺丝卡扣组装指南
 │   ├── BOM.md                         # 详尽硬件 BOM、LCSC 编号、C6 全引脚分配与电池选型对照
-│   ├── stl/                           # 🎯 独立 3D 打印 STL 目录 (2 前盖 × 2 后盖 × 4 附件，共 8 个水密 STL)
-│   ├── eda_pro/                       # 🧩 嘉立创 EDA 专业版 (EasyEDA Pro) 一键导入工程压缩包与打样指南
+│   ├── eda_pro/                       # 🧩 嘉立创 EDA 专业版 (EasyEDA Pro) 一键导入工程包与指南
+│   │   ├── README.md
 │   │   ├── epd213_c6_zif_EasyEDA_Pro_Import.zip
 │   │   ├── epd213_c6_solder_EasyEDA_Pro_Import.zip
 │   │   └── nfc_antenna_213_EasyEDA_Pro_Import.zip
-│   ├── pcb_zif/                       # 0.5mm 插接版 KiCad 工程、原理图、Pro/Lite BOM、CPL 与 Gerber 包
-│   ├── pcb_solder/                    # 0.8mm 焊接版 KiCad 工程、原理图、Pro/Lite BOM、CPL 与 Gerber 包
-│   ├── nfc_fpc/                       # 贴于屏幕背面的 0.12mm NFC 线圈 FPC KiCad 工程与 Gerber 包
+│   ├── pcb_zif/                       # 0.5mm 插接版 KiCad 工程、BOM/CPL、Gerber 包与 README.md
+│   ├── pcb_solder/                    # 0.8mm 焊接版 KiCad 工程、BOM/CPL、Gerber 包与 README.md
+│   ├── nfc_fpc/                       # 贴于屏幕背面的 0.12mm NFC 线圈 FPC KiCad 工程、Gerber 包与 README.md
+│   ├── stl/                           # 🎯 独立 3D 打印 STL 目录 (2 前盖 × 2 后盖 × 4 附件，共 8 个水密 STL)
 │   ├── 3d_models/                     # 可编辑参数化 .step 结构文件与自建器件 3D 模型 (components/)
 │   └── renders/                       # KiCad 全器件 & 空板 3D 实物渲染图 + 外壳空间堆叠验证图
 │

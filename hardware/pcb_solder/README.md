@@ -1,0 +1,29 @@
+# 2.13-EPD 主控板 (0.8mm 排线直焊版 · `pcb_solder`)
+
+本目录包含 **2.13-EPD Solder 直焊版** 4 层主控板工程及生产文件。相比 ZIF 版省略了 24P 翻盖连接器，改为在主板侧缘布置 **0.8mm 间距 24-Pin 沉金焊接金手指**，原生适配 `HINK-E0213A41-FPC` 等 0.8mm 排线拆机屏，无需额外转接板即可平顺弯折入壳。
+
+---
+
+## 📐 硬件规格与关键特性
+
+- **板卡尺寸**：`65.15 × 30.75 mm`（4 层板 `0.8 mm` 厚，ENIG 沉金工艺，受控阻抗）
+- **核心主控与时钟**：`ESP32-C6FH8` + `40 MHz` (`Y_MAIN`) + 独立双 `32.768 kHz` 晶振（`Y_C6` 与 `Y_RTC`）+ 陶瓷天线 `RFANT3216120A5T` (`ANT1`)
+- **屏幕接口**：板边 24-Pin 0.8mm 间距 ENIG 加长助焊指（比 ZIF 版省去 `AFC24-S24FIC-00` 连接器与物料成本）
+- **背面测试点**：`B.Cu` 左上角避开 `ANT1` 净空区的 2×3 沉金测试点（`TP1..TP6`：`GND` / `3V3` / `EN` / `BOOT` / `5V` / `BAT`）
+- **配置共用一版 PCB**：
+  - **Pro 完整版** ([`BOM_JLCSMT_Pro.csv`](BOM_JLCSMT_Pro.csv))：含 `ST25DV04KC` NFC、`MAX17048` 电量计、`QMI8658C` 6 轴、`SHT40` 温湿度、`OPT3001` 光照、`PCF8563T` RTC 与 `Y_RTC`。
+  - **Lite 精简版** ([`BOM_JLCSMT_Lite.csv`](BOM_JLCSMT_Lite.csv))：同板裁去传感器/RTC/NFC 芯片，采用低成本分压采样。
+- **DRC 状态**：[`drc_solder.json`](drc_solder.json) 已通过 `kicad-cli pcb drc --refill-zones` 检查，**`Unconn=0, Errors=0`**。
+
+---
+
+## 📁 文件清单
+
+| 文件 / 目录 | 说明 |
+| :--- | :--- |
+| [`epd213_c6_solder.kicad_pcb`](epd213_c6_solder.kicad_pcb) / [`.kicad_pro`](epd213_c6_solder.kicad_pro) / [`.kicad_sch`](epd213_c6_solder.kicad_sch) | KiCad 工程源码 |
+| [`BOM_JLCSMT_Pro.csv`](BOM_JLCSMT_Pro.csv) / [`BOM_JLCSMT_Lite.csv`](BOM_JLCSMT_Lite.csv) | 嘉立创 SMT 物料清单（Pro 全功能 / Lite 精简） |
+| [`CPL_JLCSMT.csv`](CPL_JLCSMT.csv) | 嘉立创 SMT 贴片坐标 |
+| [`Gerber_PCB_solder.zip`](Gerber_PCB_solder.zip) / [`gerber/`](gerber/) | 一键下单 4 层 Gerber + 钻孔文件 |
+| [`../eda_pro/epd213_c6_solder_EasyEDA_Pro_Import.zip`](../eda_pro/epd213_c6_solder_EasyEDA_Pro_Import.zip) | 嘉立创 EDA 专业版一键导入压缩包 |
+| [`../stl/case_front_solder.stl`](../stl/case_front_solder.stl) | 配套 21.4mm 宽直焊排线折弯槽专用前壳 |
