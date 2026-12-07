@@ -10,7 +10,6 @@
 hardware/
 ├── README.md                  # 本指南（硬件版本、打印参数、卡扣外壳组装与结构说明）
 ├── BOM.md                     # 核心物料选型与立创元器件清单
-├── eda_pro/                   # 嘉立创 EDA 专业版一键导入工程包 (*_EasyEDA_Pro_Import.zip)
 ├── pcb_zif/                   # ZIF 翻盖座主控板工程 (0.5mm 24P ZIF，适配 HINK-E0213A07-A1 等)
 │   ├── README.md
 │   ├── epd213_c6_zif.kicad_{pcb,pro,sch,prl}
