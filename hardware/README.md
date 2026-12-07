@@ -51,7 +51,7 @@ hardware/
    - [`pcb_zif/`](pcb_zif/README.md)：板载 0.5mm 间距 24-Pin 双面接触 ZIF 翻盖座（`AFC24-S24FIC-00`），适合直接插拔常见 0.5mm 排线 2.13" 墨水屏。
    - [`pcb_solder/`](pcb_solder/README.md)：顶部边缘提供 0.8mm 间距 24-Pin 沉金焊接金手指，适配 `HINK-E0213A41-FPC` 等 0.8mm 排线拆机屏，无需转接板。
    - **Pro / Lite 双 BOM 共板**：两个版本均支持完整 43 位号 **Pro**（`ST25DV04KC` NFC + `MAX17048` 电量计 + `QMI8658C` + `SHT40` + `OPT3001` + `PCF8563`）与精简 **Lite** 贴片方案；全部三块板已通过 `kicad-cli pcb drc --refill-zones` 验证 **`Unconn=0, Errors=0`**。
-2. **独立双 32.768kHz 晶振设计**：板载主晶振 `Y_MAIN` (40MHz) 与两颗 32.768kHz 晶振 **`Y_C6`（ESP32-C6RTC 低功耗时钟）+ `Y_RTC`（`PCF8563T` 外置精准 RTC）**。
+2. **独立双 32.768kHz 晶振设计**：板载主晶振 `Y1` (40MHz) 与两颗 32.768kHz 晶振 **`Y_C6`（ESP32-C6RTC 低功耗时钟）+ `Y2`（`PCF8563T` 外置精准 RTC）**。
 3. **B.Cu 背面测试点阵**：主板背面左上角（远离右上角 `ANT1` 陶瓷天线净空区）预留 2×3 沉金测试焊盘 `TP1..TP6`（`GND`, `3V3`, `EN`, `BOOT`, `5V`, `BAT`）。
 4. **结构与光学细节**：
    - **无亚克力裸屏沉台 + 前壳直出屏框**：`69.80 × 35.10 mm` 紧凑卡扣壳体（`65.15 × 30.75 × 0.8 mm` 4 层板）。

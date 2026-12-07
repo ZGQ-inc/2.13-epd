@@ -28,13 +28,13 @@
    - 配齐 **Standard (`10.95 mm`)** 与 **Long-Life (`13.95 mm`)** 两款卡扣后盖，兼容 `303040/303048` 至 `603040/603048` 锂电，整机依然薄于原装电子价签（`14.00 mm`）。
 2. **ESP32-C6FH8 裸芯片 + 2.4 GHz 陶瓷天线极简 4 层板 (`65.0 × 30.6 × 0.8 mm`)**:
    - 采用 `QFN-32 (5×5×0.85 mm)` `ESP32-C6FH8` 裸芯片直驱（内置 8MB Flash，省去外置 Flash 占用与布线），严格按照 **嘉立创 4 层 0.8 mm 沉金券规范** 设计（`< 100×100 mm`、最小线宽/间距 `0.127 mm / 5 mil`、最小信号孔 `0.30 mm`）。
-   - 主频 `40 MHz ±10ppm` 晶振串接 `24 nH` 谐波抑制电感，配合 `CLCCL` 射频匹配与左上角 `RFANT3216120A5T` 全层禁铜净空区；同时将 `Y_C6` 与 `PCF8563T` (`Y_RTC`) 两颗 `32.768 kHz` 晶振物理隔离解耦，避免共振停振风险。
+   - 主频 `40 MHz ±10ppm` 晶振串接 `24 nH` 谐波抑制电感，配合 `CLCCL` 射频匹配与左上角 `RFANT3216120A5T` 全层禁铜净空区；同时将 `Y_C6` 与 `PCF8563T` (`Y2`) 两颗 `32.768 kHz` 晶振物理隔离解耦，避免共振停振风险。
 3. **屏幕背面超薄 `0.12 mm` NFC 天线 FPC（正面刷卡）**:
    - 配套独立设计双层 `47.0 × 25.0 mm`、4 匝/层 NFC 线圈 FPC，可连同 `0.10 mm` 抗金属铁氧体磁片直接贴合在墨水屏背面。
-   - 尾部弯折引线精准优化至 `5.0 mm`，**4 根 `0.50 mm` 独立镀金手指**直插主板底部 `J_NFC` 卧贴座，与 `ST25DV04KC` 及 `NFC_GPO` 中断联动实现无线触碰唤醒。
+   - 尾部弯折引线精准优化至 `5.0 mm`，**4 根 `0.50 mm` 独立镀金手指**直插主板底部 `J4` 卧贴座，与 `ST25DV04KC` 及 `NFC_GPO` 中断联动实现无线触碰唤醒。
 4. **物理零漏电供电架构 + 真 `JST SH 1.0mm` 电池座 + PCB 排线侧走线铣槽**:
    - 电源链路包含 `USBLC6-2SC6` ESD 保护、`TP4054`（`~300 mA`）锂电充电、`AO3401A` 电源路径切换与 `ME6211C33M5G` 500 mA LDO。
-   - 电池接入采用 **JST `SM02B-SRSS-TB` (`SH 1.0mm 2P`, LCSC `C160402`)**，位于主板正面左下角（朝向外侧 `-X_k`）；**PCB 在墨水屏 FPC 同侧（`X_k = 0`）直接内凹铣出阶梯缺口槽**（`ZIF` 退让 `3.20 mm`、`SOLDER` 排线段退让 `4.80 mm` / `J_BAT` 段 `3.20 mm`，保留顶部完整板角定位耳），让屏幕 24P FPC 与电池引线直接在 PCB 轮廓槽内平顺折入背盖 `-0.50 mm` 走线槽，彻底免除硬边挤压。
+   - 电池接入采用 **JST `SM02B-SRSS-TB` (`J2`, `SH 1.0mm 2P`, LCSC `C160402`)**，位于主板正面左下角（朝向外侧 `-X_k`）；**PCB 在墨水屏 FPC 同侧（`X_k = 0`）直接内凹铣出阶梯缺口槽**（`ZIF` 退让 `3.20 mm`、`SOLDER` 排线段退让 `4.80 mm` / `J2` 段 `3.20 mm`，保留顶部完整板角定位耳），让屏幕 24P FPC 与电池引线直接在 PCB 轮廓槽内平顺折入背盖 `-0.50 mm` 走线槽，彻底免除硬边挤压。
    - 拨动开关 `SW1` 可物理硬切断电池供电实现 **0 μA** 关断；底面（朝向正面前盖 `B.Cu`）同列集成 `SK6805-EC15`（`Q2` P-MOS 高端断电）、`OPT3001DNPR` 环境光传感器与 **`SHT40-AD1B-R2` 温湿度传感器**，配合前盖独立传感开窗与 FR4 基板隔离彻底远离背面 ESP32-C6 / 电源芯片发热区；`SW2` 通过 `BAT54WS` 与 `SW3` 共用深睡唤醒并支持独立/组合多手势输入。
    - **背面免拆机测试点位 (`B.Cu`)**：背面左上角天线净空区外侧排布 1 组 `2×3`（`2.54 mm` 间距，`Ø 1.00 mm` 沉金焊盘）测试点，引出 `GND`、`VCC_3V3 (3V3)`、`CHIP_PU (EN)`、`SW2_BOOT (BOOT)`、`VBUS (5V)` 与 `BAT_RAW (BAT)`，方便探针量测、夹具烧录与串口/电源排查。
 5. **极致窄边框、圆角 Type-C、顶边齐平防晃挂绳与免螺丝卡扣 3D 打印外壳**:
@@ -129,7 +129,7 @@
    - `0.8 mm 24-Pin` 排线必须采用**低温/中温锡膏回流焊（恒温加热台 `200~230°C` 或热风枪小风速均匀扫吹）**；严禁用普通大功率电烙铁长时间硬拖焊，避免聚酰亚胺 FPC 起泡脱铜。
    - 若直接选用 `pcb_zif` 版本配 `AFC24-S24FIC-00` 连接器，插入屏幕排线锁紧即可免焊。
 3. **屏幕背面 NFC 组装与电池安全检查清单**：
-   - 在 `2.13"` 墨水屏金属/塑料背板上居中贴好 `0.10 mm` 铁氧体抗金属吸波片，再贴上 [`Gerber_NFC_FPC.zip`](hardware/nfc_fpc/Gerber_NFC_FPC.zip)（0.12 mm 聚酰亚胺柔性线路板打样，无补强区弯曲半径留足 `1.8 mm`），尾端 4P 金手指插入主板 `J_NFC` 即可。
+   - 在 `2.13"` 墨水屏金属/塑料背板上居中贴好 `0.10 mm` 铁氧体抗金属吸波片，再贴上 [`Gerber_NFC_FPC.zip`](hardware/nfc_fpc/Gerber_NFC_FPC.zip)（0.12 mm 聚酰亚胺柔性线路板打样，无补强区弯曲半径留足 `1.8 mm`），尾端 4P 金手指插入主板 `J4` 即可。
    - **锂电池与极性核对**：务必确认自带保护板的 `3.7V` 锂电池所配 **JST SH 1.0mm 2P 公头**线序与主板丝印一致（**`Pin 1 = B+ (BAT_RAW 红线)`**，**`Pin 2 = B- (GND 黑线)`**），且电池铝塑壳与主板芯片/天线区域之间建议隔垫一条耐高温 Kapton 绝缘胶带。
    - 拨至 `ON` 上电前，请用万用表蜂鸣档抽测 `3V3-GND`、`VBUS-GND`、`B+/B-` 确认无短路。
 
@@ -137,7 +137,7 @@
 
 ## ✅ 自动化验证与生产文件状态
 
-- **`pcb_zif` / `pcb_solder`**：KiCad 10 DRC 实测通过（**`Unconnected: 0 | Errors: 0`**，仅余丝印压焊盘/局部孤立敷铜提示；异网络铜皮最小间距 `0.1515 mm`、过孔最小间距 `0.1474 mm`，无 `< 0.127 mm` 违规），已输出 Gerber + Excellon 钻孔包、`BOM_JLCSMT_Pro.csv`、`BOM_JLCSMT_Lite.csv`、`CPL_JLCSMT.csv` 以及全套带元件/空板 3D 渲染图。
+- **`pcb_zif` / `pcb_solder`**：KiCad 10 DRC 与原理图一致性全绿零违规通过（**`Violations: 0 | Unconnected: 0 | Errors: 0 | Schematic Parity: 0`**），已输出 Gerber + Excellon 钻孔包、`BOM_JLCSMT_Pro.csv`、`BOM_JLCSMT_Lite.csv`、`CPL_JLCSMT.csv` 以及全套带元件/空板 3D 渲染图。
 - **`nfc_fpc`**：KiCad 10 DRC 全绿零违规（**`Unconnected: 0 | Errors: 0 | Violations: 0`**），已生成 [`Gerber_NFC_FPC.zip`](hardware/nfc_fpc/Gerber_NFC_FPC.zip)。
 - **`hardware/stl` & `3d_models`**：7 组 `.stl` / `.step` 实体（含 `lanyard_pin`）全部通过 `trimesh` 水密检验（`watertight=True`）及空间对齐审计。
 - **`hardware/eda_pro`**：3 份 `*_EasyEDA_Pro_Import.zip` 工程包在降维清理 KiCad 10 专有字段并移除预填充缓存后，均通过 KiCad CLI 重铺铜 DRC 复检（`Unconnected: 0 | Errors: 0`）。

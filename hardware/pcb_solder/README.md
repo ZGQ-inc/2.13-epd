@@ -7,13 +7,13 @@
 ## 📐 硬件规格与关键特性
 
 - **板卡尺寸**：`65.15 × 30.75 mm`（4 层板 `0.8 mm` 厚，ENIG 沉金工艺，受控阻抗）
-- **核心主控与时钟**：`ESP32-C6FH8` + `40 MHz` (`Y_MAIN`) + 独立双 `32.768 kHz` 晶振（`Y_C6` 与 `Y_RTC`）+ 陶瓷天线 `RFANT3216120A5T` (`ANT1`)
-- **屏幕接口**：板边 24-Pin 0.8mm 间距 ENIG 加长助焊指（比 ZIF 版省去 `AFC24-S24FIC-00` 连接器与物料成本）
+- **核心主控与时钟**：`ESP32-C6FH8` + `40 MHz` (`Y1`) + 独立双 `32.768 kHz` 晶振（`Y_C6` 与 `Y2`）+ 陶瓷天线 `RFANT3216120A5T` (`ANT1`)
+- **屏幕接口**：板边 24-Pin 0.8mm 间距 ENIG 加长助焊指 (`J3`)（比 ZIF 版省去 `AFC24-S24FIC-00` 连接器与物料成本）
 - **背面测试点**：`B.Cu` 左上角避开 `ANT1` 净空区的 2×3 沉金测试点（`TP1..TP6`：`GND` / `3V3` / `EN` / `BOOT` / `5V` / `BAT`）
 - **配置共用一版 PCB**：
-  - **Pro 完整版** ([`BOM_JLCSMT_Pro.csv`](BOM_JLCSMT_Pro.csv))：含 `ST25DV04KC` NFC、`MAX17048` 电量计、`QMI8658C` 6 轴、`SHT40` 温湿度、`OPT3001` 光照、`PCF8563T` RTC 与 `Y_RTC`。
+  - **Pro 完整版** ([`BOM_JLCSMT_Pro.csv`](BOM_JLCSMT_Pro.csv))：含 `ST25DV04KC` NFC、`MAX17048` 电量计、`QMI8658C` 6 轴、`SHT40` 温湿度、`OPT3001` 光照、`PCF8563T` RTC 与 `Y2`。
   - **Lite 精简版** ([`BOM_JLCSMT_Lite.csv`](BOM_JLCSMT_Lite.csv))：同板裁去传感器/RTC/NFC 芯片，采用低成本分压采样。
-- **DRC 状态**：[`drc_solder.json`](drc_solder.json) 已通过 `kicad-cli pcb drc --refill-zones` 检查，**`Unconn=0, Errors=0`**。
+- **DRC 状态**：[`drc_solder.json`](drc_solder.json) 已通过 `kicad-cli pcb drc --refill-zones --schematic-parity` 检查，**`Violations=0, Unconn=0, Errors=0, Parity=0`**。
 
 ---
 

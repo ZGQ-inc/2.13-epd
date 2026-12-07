@@ -1,6 +1,6 @@
 # 2.13-EPD NFC 天线柔性软板 (`hardware/nfc_fpc`)
 
-本目录存放 **2.13-EPD** 使用的独立 2 层聚酰亚胺（Polyimide）13.56MHz NFC 螺旋天线 FPC 软板工程与打板文件，连接主板（`pcb_zif` / `pcb_solder` Pro 版）的 `J_NFC` 4P 接口与板载 `U10` (`ST25DV04KC`) 动态 NFC 标签芯片。
+本目录存放 **2.13-EPD** 使用的独立 2 层聚酰亚胺（Polyimide）13.56MHz NFC 螺旋天线 FPC 软板工程与打板文件，连接主板（`pcb_zif` / `pcb_solder` Pro 版）的 `J4` 4P 接口与板载 `U10` (`ST25DV04KC`) 动态 NFC 标签芯片。
 
 ---
 
@@ -8,7 +8,7 @@
 
 - **尺寸**：`47.0 × 30.0 mm`
 - **层数与厚度**：2 层纯铜天线 FPC（`F.Cu` / `B.Cu` 双面螺旋 + 桥接过孔），基材厚 **`0.12 mm`**，排线尾端带 **`0.20 mm`** PI 补强（`PI_Stiffener_0_20mm`）
-- **接口**：`P1` — `0.5 mm` 间距 4-Pin 金手指尾端，插入主板 `J_NFC`
+- **接口**：`P1` — `0.5 mm` 间距 4-Pin 金手指尾端，插入主板 `J4`
 - **BOM**：纯无源天线软板（无需 SMT 贴片，主控芯片 `ST25DV04KC` 已位于主板 `U10`）
 - **DRC 状态**：[`drc_nfc_fpc.json`](drc_nfc_fpc.json) 已通过 `kicad-cli pcb drc --refill-zones` 检查，**`Unconn=0, Errors=0`**。
 
