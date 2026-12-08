@@ -20,7 +20,7 @@
 | :--- | :--- |
 | [`nfc_antenna_213.kicad_pcb`](nfc_antenna_213.kicad_pcb) / [`.kicad_pro`](nfc_antenna_213.kicad_pro) | KiCad 8 (`20240108`) 原生工程文件 |
 | [`Gerber_NFC_FPC.zip`](Gerber_NFC_FPC.zip) / [`gerber/`](gerber/) | 一键下单 2 层 FPC Gerber、PI 补强与钻孔文件 |
-| [`../eda_pro/nfc_antenna_213_EasyEDA_Pro_Import.zip`](../eda_pro/nfc_antenna_213_EasyEDA_Pro_Import.zip) | 嘉立创 EDA 专业版一键导入压缩包 |
+| [`nfc_antenna_213.zip`](nfc_antenna_213.zip) | KiCad / 嘉立创 EDA 专业版完整工程打包 |
 
 ---
 

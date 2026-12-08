@@ -66,8 +66,8 @@ hardware/
 | STL 文件名 | 尺寸 (`X × Y × Z mm`) | 层高 | 填充 / 支撑 | 建议材料与摆放 |
 | :--- | :---: | :---: | :---: | :--- |
 | [`case_front_zif.stl`](stl/case_front_zif.stl) / [`case_front_solder.stl`](stl/case_front_solder.stl) | `69.80 × 35.10 × 3.00` (外观包络厚 `2.80`) | `0.12 mm` | `100%` / 无需支撑 | PETG / PLA+ / 树脂；正面屏幕框朝下贴紧纹理 PEI 板 |
-| [`case_back_standard.stl`](stl/case_back_standard.stl) | `69.80 × 35.10 × 9.60` | `0.12 - 0.16 mm` | `100%` / 局部轻支撑 | PETG / PLA+；仅 `Type-C` 圆角窗与侧键窗需局部树状支撑（适配 303040 400mAh） |
-| [`case_back_longlife.stl`](stl/case_back_longlife.stl) | `69.80 × 35.10 × 12.60` | `0.12 - 0.16 mm` | `100%` / 局部轻支撑 | PETG / PLA+；同上，对应加厚电池仓（适配 603040 800mAh） |
+| [`case_back_standard.stl`](stl/case_back_standard.stl) | `69.80 × 35.10 × 9.60` | `0.12 - 0.16 mm` | `100%` / 局部轻支撑 | PETG / PLA+；仅 `Type-C` 圆角窗与侧键窗需局部树状支撑（适配 303040 400mAh，外底居中带 `27×27×0.45mm` NFC 贴纸下沉槽） |
+| [`case_back_longlife.stl`](stl/case_back_longlife.stl) | `69.80 × 35.10 × 12.60` | `0.12 - 0.16 mm` | `100%` / 局部轻支撑 | PETG / PLA+；同上，对应加厚电池仓（适配 603040 800mAh），外底带 `27×27×0.45mm` NFC 贴纸下沉槽 |
 | [`button_cap_func.stl`](stl/button_cap_func.stl) (**×2**) | `4.50 × 3.05 × 1.24` | `0.08 - 0.10 mm` | `100%` / 无需支撑 | 高韧性树脂或细喷嘴 PETG；圆润卵石弧顶侧键帽，打印 2 枚 (`SW2`/`SW3`) |
 | [`switch_cap_slim.stl`](stl/switch_cap_slim.stl) | `6.30 × 3.30 × 1.24` | `0.08 - 0.10 mm` | `100%` / 无需支撑 | PETG / 树脂；`SW1` 圆顶胶囊电源拨动键帽 |
 | [`lanyard_pin.stl`](stl/lanyard_pin.stl) | `6.56 × 2.48 × 2.68` | `0.08 - 0.10 mm` | `100%` / 无需支撑 | PETG；工字哑铃防脱挂绳锁销，建议多壁环打印增强抗拉 |
@@ -86,5 +86,5 @@ hardware/
 
 ## 🚀 嘉立创 EDA / 打板入口
 
-- 需要二次修改版图：请至 [`eda_pro/README.md`](eda_pro/README.md) 获取已验证 **DRC `Unconn=0, Errors=0`** 的 **EasyEDA Pro 一键导入压缩包**。
+- 需要二次修改版图：请直接使用各目录下打包好的 KiCad 完整工程 ZIP（[`epd213_c6_zif.zip`](pcb_zif/epd213_c6_zif.zip)、[`epd213_c6_solder.zip`](pcb_solder/epd213_c6_solder.zip)、[`nfc_antenna_213.zip`](nfc_fpc/nfc_antenna_213.zip)），可在 KiCad 或嘉立创 EDA 专业版中直接导入。
 - 无需修改直接打样：各版本目录下的 `Gerber_PCB_*.zip` 与 `Gerber_NFC_FPC.zip` 可直接上传嘉立创下单，并搭配同目录 `BOM_*.csv` + `CPL_JLCSMT.csv` 一站 SMT 贴片。

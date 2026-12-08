@@ -113,8 +113,8 @@
 | 打印部件 | 外观实测包络 (mm) | 推荐层高 | 填充率 | 支撑设置 | 打印朝向与配合提示 |
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **`case_front_zif.stl`** / **`solder`** | `69.80 × 35.10 × 2.80` | 0.12 mm | 100% | 无需支撑 | 正面屏幕框朝下贴紧热床（配纹理 PEI 板可获磨砂面板质感；含对称 `R=0.54mm` 曲面下沉露芯片 `OPT3001` 窗与 `LED1` 圆形导光柱沉孔） |
-| **`case_back_standard.stl`** | `69.80 × 35.10 × 9.60` | 0.12 - 0.16 mm | 100% | 局部轻支撑 | 仅顶部 `Type-C` 圆角窗与侧键窗需局部树状支撑；内底含 `0.40 mm` 天线禁区棱与右侧排线面 `0.50 mm` 电池走线槽 |
-| **`case_back_longlife.stl`** | `69.80 × 35.10 × 12.60` | 0.12 - 0.16 mm | 100% | 局部轻支撑 | 同上，对应加厚电池仓，适合 `603040 / 603048` 锂电 |
+| [`case_back_standard.stl`](hardware/stl/case_back_standard.stl) | `69.80 × 35.10 × 9.60` | 0.12 - 0.16 mm | 100% | 局部轻支撑 | 仅顶部 `Type-C` 圆角窗与侧键窗需局部树状支撑；内底含 `0.40 mm` 天线禁区棱与右侧排线面 `0.50 mm` 电池走线槽；外底居中集成 **`27.0 × 27.0 × 0.45 mm`（R2.0 mm / 0.25 mm 倒角）NFC 贴纸下沉槽**（兼配 Ø25 mm 圆贴与 25×25 mm 方贴） |
+| [`case_back_longlife.stl`](hardware/stl/case_back_longlife.stl) | `69.80 × 35.10 × 12.60` | 0.12 - 0.16 mm | 100% | 局部轻支撑 | 同上，对应加厚电池仓（适配 `603040 / 603048` 锂电），外底同样包含 `27.0 × 27.0 × 0.45 mm` NFC 贴纸下沉槽 |
 | **`switch_cap_slim.stl`** | `6.30 × 3.30 × 1.24` | 0.08 - 0.10 mm | 100% | 无需支撑 | `SW1` 圆顶胶囊拨动键帽（探出 `+0.90 mm` 带曲面过渡，滑动顺手）；若 FDM 存在 XY 溢料可微调 `-0.03~-0.05 mm` 水平扩展 |
 | **`button_cap_func.stl`** *(×2)* | `4.50 × 3.05 × 1.24` | 0.08 - 0.10 mm | 100% | 无需支撑 | `SW2 / SW3` 圆润卵石弧顶侧按键帽（打印 2 枚，探出 `+0.75 mm` 曲面按键面）；建议高韧性树脂或细喷嘴 PETG/PLA+ |
 | **`lanyard_pin.stl`** | `6.56 × 2.48 × 2.68` | 0.08 - 0.10 mm | 100% | 无需支撑 | 工字哑铃防脱挂绳锁销；先将挂绳穿过顶边齐平孔并绕入中心凹腰，压入背壳卡座再合盖锁死零晃动 |
@@ -122,8 +122,8 @@
 
 ### 2. 打样下单与焊接工艺建议 (PCB + FPC + SMT)
 
-1. **推荐首选嘉立创 EDA 专业版 (EasyEDA Pro) + 嘉立创 SMT 贴片加工**：
-   - **导入嘉立创 EDA 专业版查看/二次编辑或一键下单**：直接使用 [`hardware/eda_pro/`](hardware/eda_pro/README.md) 中已降维适配 KiCad 8 (`20240108`) 并通过零错误 DRC 校验的 `*_EasyEDA_Pro_Import.zip`（支持 网页端 `https://pro.lceda.cn/editor` 与桌面端「文件 → 导入 → KiCad」）。
+1. **推荐首选嘉立创 EDA 专业版 / KiCad 原生工程与嘉立创 SMT 贴片加工**：
+   - **导入嘉立创 EDA 专业版查看/二次编辑**：直接使用各板卡目录内打包好的原生 KiCad 工程归档（[`epd213_c6_zif.zip`](hardware/pcb_zif/epd213_c6_zif.zip)、[`epd213_c6_solder.zip`](hardware/pcb_solder/epd213_c6_solder.zip) 与 [`nfc_antenna_213.zip`](hardware/nfc_fpc/nfc_antenna_213.zip)），在嘉立创 EDA 专业版中通过「文件 → 导入 → KiCad」导入即可，内含全套 `.kicad_pcb`/`.kicad_sch`/`.kicad_pro` 与 BOM/CPL/Gerber。
    - **免打开 EDA 直接上传嘉立创下单**：主板含 `0402` 阻容、QFN 封装的 `ESP32-C6FH8` / `QMI8658C` / `ST25DV04KC` / `USON-6 OPT3001`，可直接上传对应目录的 `Gerber_PCB_*.zip`、`BOM_JLCSMT_*.csv` 与 `CPL_JLCSMT.csv`，下单勾选 **4 层 0.8 mm 沉金工艺**（`pcb_zif` / `pcb_solder` 均满足免费券尺寸规范）。
 2. **2.13" 裸排线焊接款 (`pcb_solder` + `HINK-E0213A41-FPC`) 工艺警告**：
    - `0.8 mm 24-Pin` 排线必须采用**低温/中温锡膏回流焊（恒温加热台 `200~230°C` 或热风枪小风速均匀扫吹）**；严禁用普通大功率电烙铁长时间硬拖焊，避免聚酰亚胺 FPC 起泡脱铜。
@@ -139,8 +139,8 @@
 
 - **`pcb_zif` / `pcb_solder`**：KiCad 10 DRC 与原理图一致性全绿零违规通过（**`Violations: 0 | Unconnected: 0 | Errors: 0 | Schematic Parity: 0`**），已输出 Gerber + Excellon 钻孔包、`BOM_JLCSMT_Pro.csv`、`BOM_JLCSMT_Lite.csv`、`CPL_JLCSMT.csv` 以及全套带元件/空板 3D 渲染图。
 - **`nfc_fpc`**：KiCad 10 DRC 全绿零违规（**`Unconnected: 0 | Errors: 0 | Violations: 0`**），已生成 [`Gerber_NFC_FPC.zip`](hardware/nfc_fpc/Gerber_NFC_FPC.zip)。
-- **`hardware/stl` & `3d_models`**：7 组 `.stl` / `.step` 实体（含 `lanyard_pin`）全部通过 `trimesh` 水密检验（`watertight=True`）及空间对齐审计。
-- **`hardware/eda_pro`**：3 份 `*_EasyEDA_Pro_Import.zip` 工程包在降维清理 KiCad 10 专有字段并移除预填充缓存后，均通过 KiCad CLI 重铺铜 DRC 复检（`Unconnected: 0 | Errors: 0`）。
+- **`hardware/stl` & `3d_models`**：8 个 `.stl` / `.step` 实体（含 `lanyard_pin`、`light_pipe_rgb` 及双款带 `27×27×0.45 mm` 后盖 NFC 贴纸下沉槽的背壳）全部通过 `trimesh` 水密检验（`watertight=True`）及空间对齐审计。
+- **工程与 EDA 导入包**：[`epd213_c6_zif.zip`](hardware/pcb_zif/epd213_c6_zif.zip)、[`epd213_c6_solder.zip`](hardware/pcb_solder/epd213_c6_solder.zip) 与 [`nfc_antenna_213.zip`](hardware/nfc_fpc/nfc_antenna_213.zip) 均随最新板卡实时同步打包，可直接导入 KiCad / 嘉立创 EDA 专业版使用。
 
 ---
 

@@ -25,5 +25,5 @@
 | [`BOM_JLCSMT_Pro.csv`](BOM_JLCSMT_Pro.csv) / [`BOM_JLCSMT_Lite.csv`](BOM_JLCSMT_Lite.csv) | 嘉立创 SMT 物料清单（Pro 全功能 / Lite 精简） |
 | [`CPL_JLCSMT.csv`](CPL_JLCSMT.csv) | 嘉立创 SMT 贴片坐标 |
 | [`Gerber_PCB_zif.zip`](Gerber_PCB_zif.zip) / [`gerber/`](gerber/) | 一键下单 4 层 Gerber + 钻孔文件 |
-| [`../eda_pro/epd213_c6_zif_EasyEDA_Pro_Import.zip`](../eda_pro/epd213_c6_zif_EasyEDA_Pro_Import.zip) | 嘉立创 EDA 专业版一键导入压缩包 |
+| [`epd213_c6_zif.zip`](epd213_c6_zif.zip) | KiCad / 嘉立创 EDA 专业版完整工程打包（含源码 + Gerber + BOM/CPL） |
 | [`../stl/case_front_zif.stl`](../stl/case_front_zif.stl) | 配套 14.4mm 宽排线槽 ZIF 专用前壳 |
