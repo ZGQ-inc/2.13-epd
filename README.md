@@ -24,7 +24,7 @@
 
 1. **2 × 2 × 2 全兼容模块化硬件矩阵**:
    - 一套机械边界与核心电路同时支持 **0.5 mm 24P 双面触点 ZIF 插接屏**（`HINK-E0213A07-A1` / `E213A18`）与 **0.8 mm 24P 裸排线焊接屏**（`HINK-E0213A41-FPC`）。
-   - 同板支持 **Pro（全传感 + 温湿度 + RTC + 库仑计 + 动态 NFC）** 与 **Lite（极简显示 + 分压低电监测）** 两种 BOM 配置，通过嘉立创 SMT 一键区分贴片。
+   - 同板支持 **Pro（全传感 + 温湿度 + RTC + 库仑计 + 动态 NFC）**、**Std（全功能 Pin-to-Pin 国产平替高性价比版）** 与 **Lite（极简显示 + 分压低电监测）** 三套 BOM 配置（同步附带 `BOM_JLCSMT_*.csv` 贴片单与 `BOM_SZLCSC_*.csv` 立创采买配单表）。
    - 配齐 **Standard (`10.95 mm`)** 与 **Long-Life (`13.95 mm`)** 两款卡扣后盖，兼容 `303040/303048` 至 `603040/603048` 锂电，整机依然薄于原装电子价签（`14.00 mm`）。
 2. **ESP32-C6FH8 裸芯片 + 2.4 GHz 陶瓷天线极简 4 层板 (`65.0 × 30.6 × 0.8 mm`)**:
    - 采用 `QFN-32 (5×5×0.85 mm)` `ESP32-C6FH8` 裸芯片直驱（内置 8MB Flash，省去外置 Flash 占用与布线），严格按照 **嘉立创 4 层 0.8 mm 沉金券规范** 设计（`< 100×100 mm`、最小线宽/间距 `0.127 mm / 5 mil`、最小信号孔 `0.30 mm`）。
@@ -49,7 +49,7 @@
 | 维度 | 选项 1 | 选项 2 | 说明 |
 | :--- | :--- | :--- | :--- |
 | **屏幕接口 PCB** | **`pcb_zif`** (0.5mm 上下双接座) | **`pcb_solder`** (0.8mm 沉金焊盘) | 4 层 0.8mm 沉金，65.0×30.6 mm，已完整生成工程/Gerber/BOM/CPL |
-| **功能等级 BOM** | **`Pro`** (`43 / 42` 项物料) | **`Lite`** (`37 / 36` 项物料) | 同板布局，通过 `BOM_JLCSMT_Pro.csv` 与 `BOM_JLCSMT_Lite.csv` 一键区分 |
+| **功能等级 BOM** | **`Pro`** (`43 / 42` 项) · **`Std` 国产平替** (`43 / 42` 项) | **`Lite`** (`37 / 36` 项) | 同板布局，通过 `BOM_JLCSMT_{Pro,Std,Lite}.csv` 与 `BOM_SZLCSC_{Pro,Std,Lite}.csv` 一键区分 |
 | **前盖 (`Front`)** | **`case_front_zif.stl`** | **`case_front_solder.stl`** | `69.80 × 35.10 × 2.80 mm`，针对 ZIF 座与裸 FPC 弯折区分别建模让位 |
 | **后盖 (`Back`)** | **`case_back_standard.stl`** (整机 **10.95 mm**) | **`case_back_longlife.stl`** (整机 **13.95 mm**) | 适配 `303040/303048` (`350–600 mAh`) 与 `603040/603048` (`750–1000 mAh`)，排线侧含电池走线槽 |
 
@@ -96,7 +96,7 @@
 
 ## 📋 硬件物料清单 (BOM)
 
-关于全部 **Pro / Lite** 版本贴片器件的型号、封装、嘉立创 LCSC 物料编号（含左下角 `SM02B-SRSS-TB` / `C160402` 电池座、双 `32.768 kHz` 晶振及 RF 匹配网络）、**ESP32-C6FH8 QFN-32 全部 22 路 GPIO 无冲突分配表**以及电池尺寸选型对照，请直接参阅单一事实来源文档：
+关于全部 **Pro / Std (国产平替) / Lite** 版本贴片器件的型号、封装、嘉立创 LCSC 物料编号（含左下角 `SM02B-SRSS-TB` / `GT-A1002WRS` 电池座、双 `32.768 kHz` 晶振及 RF 匹配网络）、**ESP32-C6FH4 / FH8 QFN-32 全部 22 路 GPIO 无冲突分配表**以及电池尺寸选型对照，请直接参阅单一事实来源文档：
 
 👉 **[硬件物料清单与 ESP32-C6 引脚分配总表 (`hardware/BOM.md`)](hardware/BOM.md)**
 
@@ -128,7 +128,7 @@
    - **免打开 EDA 直接上传 Gerber 下单**（注意 Gerber 无法使用仅限 EDA 文件的优惠券）：直接上传对应目录 `Gerber_PCB_*.zip`、`BOM_JLCSMT_*.csv` 与 `CPL_JLCSMT.csv`，最小过孔选 **`0.3mm(免费)`**、板厚 **`0.8 mm`**（详见 [`hardware/README.md`](hardware/README.md)）。
 2. **2.13" 裸排线焊接款 (`pcb_solder` + `HINK-E0213A41-FPC`) 工艺警告**：
    - `0.8 mm 24-Pin` 排线必须采用**低温/中温锡膏回流焊（恒温加热台 `200~230°C` 或热风枪小风速均匀扫吹）**；严禁用普通大功率电烙铁长时间硬拖焊，避免聚酰亚胺 FPC 起泡脱铜。
-   - 若直接选用 `pcb_zif` 版本配 `AFC24-S24FIC-00` 连接器，插入屏幕排线锁紧即可免焊。
+   - 若直接选用 `pcb_zif` 版本配 `AFC24-S24FIA-00` 连接器（`C262683`, MOQ=5 编带），插入屏幕排线锁紧即可免焊。
 3. **屏幕背面 NFC 组装与电池安全检查清单**：
    - 在 `2.13"` 墨水屏金属/塑料背板上居中贴好 `0.10 mm` 铁氧体抗金属吸波片，再贴上 [`Gerber_NFC_FPC.zip`](hardware/nfc_fpc/Gerber_NFC_FPC.zip)（0.12 mm 聚酰亚胺柔性线路板打样，无补强区弯曲半径留足 `1.8 mm`），尾端 4P 金手指插入主板 `J4` 即可。
    - **锂电池与极性核对**：务必确认自带保护板的 `3.7V` 锂电池所配 **JST SH 1.0mm 2P 公头**线序与主板丝印一致（**`Pin 1 = B+ (BAT_RAW 红线)`**，**`Pin 2 = B- (GND 黑线)`**），且电池铝塑壳与主板芯片/天线区域之间建议隔垫一条耐高温 Kapton 绝缘胶带。
@@ -138,7 +138,7 @@
 
 ## ✅ 自动化验证与生产文件状态
 
-- **`pcb_zif` / `pcb_solder`**：KiCad 10 DRC 与原理图一致性全绿零违规通过（**`Violations: 0 | Unconnected: 0 | Errors: 0 | Schematic Parity: 0`**），已输出 Gerber + Excellon 钻孔包、`BOM_JLCSMT_Pro.csv`、`BOM_JLCSMT_Lite.csv`、`CPL_JLCSMT.csv` 以及全套带元件/空板 3D 渲染图。
+- **`pcb_zif` / `pcb_solder`**：KiCad 10 DRC 与原理图一致性全绿零违规通过（**`Violations: 0 | Unconnected: 0 | Errors: 0 | Schematic Parity: 0`**），已输出 Gerber + Excellon 钻孔包、`BOM_JLCSMT_{Pro,Std,Lite}.csv`、`BOM_SZLCSC_{Pro,Std,Lite}.csv`、`CPL_JLCSMT.csv` 以及全套带元件/空板 3D 渲染图。
 - **`nfc_fpc`**：KiCad 10 DRC 全绿零违规（**`Unconnected: 0 | Errors: 0 | Violations: 0`**），已生成 [`Gerber_NFC_FPC.zip`](hardware/nfc_fpc/Gerber_NFC_FPC.zip)。
 - **`hardware/stl` & `3d_models`**：8 个 `.stl` / `.step` 实体（含 `lanyard_pin`、`light_pipe_rgb` 及双款带 `27×27×0.45 mm` 后盖 NFC 贴纸下沉槽的背壳）全部通过 `trimesh` 水密检验（`watertight=True`）及空间对齐审计。
 - **工程与 EDA 直开工程包**：各板卡均提供可直接打开领券下单的嘉立创 EDA 专业版工程（[`epd213_c6_zif.epro2`](hardware/pcb_zif/epd213_c6_zif.epro2)、[`epd213_c6_solder.epro2`](hardware/pcb_solder/epd213_c6_solder.epro2)、[`nfc_antenna_213.epro2`](hardware/nfc_fpc/nfc_antenna_213.epro2)），以及包含源码与生产包在内的 KiCad 工程 ZIP（[`epd213_c6_zif.zip`](hardware/pcb_zif/epd213_c6_zif.zip)、[`epd213_c6_solder.zip`](hardware/pcb_solder/epd213_c6_solder.zip)、[`nfc_antenna_213.zip`](hardware/nfc_fpc/nfc_antenna_213.zip)）。

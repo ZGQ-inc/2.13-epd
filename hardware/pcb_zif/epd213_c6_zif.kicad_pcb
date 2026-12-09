@@ -986,7 +986,7 @@
 				)
 			)
 		)
-		(property "Value" "ESP32-C6FH8"
+		(property "Value" "ESP32-C6FH4"
 			(at 0 1.6 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -1020,7 +1020,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C41459370"
+		(property "LCSC" "C6908287"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -2773,7 +2773,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2889345"
+		(property "LCSC" "C25741"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -3440,7 +3440,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22939"
+		(property "LCSC" "C2907006"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8812,7 +8812,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5380316"
+		(property "LCSC" "C18214314"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -9235,7 +9235,7 @@
 				)
 			)
 		)
-		(property "Value" "AFC24-S24FIC-00"
+		(property "Value" "AFC24-S24FIA-00"
 			(at 0 1.6 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9269,7 +9269,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C262292"
+		(property "LCSC" "C262683"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9679,7 +9679,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2889345"
+		(property "LCSC" "C25741"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11917,7 +11917,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C20613007"
+		(property "LCSC" "C74301"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12505,7 +12505,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "SHT40-AD1B-R2"
+		(property "Value" "SHT40-AD1B-R3"
 			(at 0 1.6 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -12540,7 +12540,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2909890"
+		(property "LCSC" "C2848306"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
