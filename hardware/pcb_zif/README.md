@@ -11,7 +11,7 @@
 - **屏幕连接器**：`J3` — `AFC24-S24FIA-00`（LCSC: `C262683`，MOQ=5 编带，与原 `C262292` 同封装），24P 0.5mm 双接触下翻盖 ZIF 座
 - **背面测试点**：`B.Cu` 左上角避开 `ANT1` 净空区的 2×3 沉金测试点（`TP1..TP6`：`GND` / `3V3` / `EN` / `BOOT` / `5V` / `BAT`）
 - **配置共用一版 PCB**：
-  - **Pro 完整版** ([`BOM_JLCSMT_Pro.csv`](BOM_JLCSMT_Pro.csv) / [`BOM_SZLCSC_Pro.csv`](BOM_SZLCSC_Pro.csv))：含 `ST25DV04KC` NFC、`MAX17048` 电量计、`QMI8658A` 6 轴、`SHT40-AD1B-R3` (`C2848306`)、`OPT3001` 光照、`PCF8563TS` RTC 与 `Y2`。
+  - **Pro 完整版** ([`BOM_JLCSMT_Pro.csv`](BOM_JLCSMT_Pro.csv) / [`BOM_SZLCSC_Pro.csv`](BOM_SZLCSC_Pro.csv))：含 `ST25DV04KC` NFC、`MAX17048` 电量计、`QMI8658A` 6 轴、`SHT40-AD1B-R3` (`C2848306`)、`LTR-303ALS-01` 光照 (`C364577`, I2C `0x29`)、`PCF8563TS` RTC 与 `Y2`。
   - **Std 国产平替版** ([`BOM_JLCSMT_Std.csv`](BOM_JLCSMT_Std.csv) / [`BOM_SZLCSC_Std.csv`](BOM_SZLCSC_Std.csv))：功能与 Pro 完整一致，核心传感器与分立器件切换 Pin-to-Pin 在售国产件（`GXHT40AD` `C48887140`、`BM8563EHA` `C21390375`、`USBLC6-2SC6 UMW` `C2687116`、`BAT54WS 长电` `C22629`、`SH1.0-2P 品赞` `C41431902`），性价比最高。
   - **Lite 精简版** ([`BOM_JLCSMT_Lite.csv`](BOM_JLCSMT_Lite.csv) / [`BOM_SZLCSC_Lite.csv`](BOM_SZLCSC_Lite.csv))：同板不贴上述传感器/RTC/NFC 芯片，切换 `R_ADC1/R_ADC2` 分压采样。
 - **DRC 状态**：[`drc_zif.json`](drc_zif.json) 已通过 `kicad-cli pcb drc --refill-zones --schematic-parity` 检查，**`Violations=0, Unconn=0, Errors=0, Parity=0`**。

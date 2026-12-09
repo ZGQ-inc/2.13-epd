@@ -34,7 +34,7 @@ hardware/
 │   ├── Gerber_NFC_FPC.zip     # 一键下单 Gerber 压缩包
 │   └── gerber/                # 完整 Gerber + Stiffener + 钻孔文件
 ├── stl/                       # 8 个直接切片打印的水密 STL (watertight=True)
-│   ├── case_front_zif.stl     # ZIF 版前壳 (14.4mm FPC 弯折槽，对称圆弧下沉 OPT3001 光窗)
+│   ├── case_front_zif.stl     # ZIF 版前壳 (14.4mm FPC 弯折槽，对称圆弧下沉 LTR-303ALS-01 光窗)
 │   ├── case_front_solder.stl  # 直焊版前壳 (21.4mm FPC 弯折槽，其余结构同 ZIF)
 │   ├── case_back_standard.stl # 标准超薄后盖 (适配 303040 400mAh 电池，整机 10.85mm)
 │   ├── case_back_longlife.stl # 长续航加厚后盖 (适配 603040 800mAh 电池，整机 13.85mm)
@@ -53,12 +53,12 @@ hardware/
 1. **双主控接口可选**：
    - [`pcb_zif/`](pcb_zif/README.md)：板载 0.5mm 间距 24-Pin 双面接触 ZIF 翻盖座（`AFC24-S24FIC-00`），适合直接插拔常见 0.5mm 排线 2.13" 墨水屏。
    - [`pcb_solder/`](pcb_solder/README.md)：顶部边缘提供 0.8mm 间距 24-Pin 沉金焊接金手指，适配 `HINK-E0213A41-FPC` 等 0.8mm 排线拆机屏，无需转接板。
-   - **Pro / Std / Lite 三配置共板**：两个版本均支持完整 43 位号 **Pro**（`ST25DV04KC` NFC + `MAX17048` 电量计 + `QMI8658A` + `SHT40-AD1B-R3` + `OPT3001` + `PCF8563T`）、性价比最高的全功能 **Std 国产平替**（`GXHT40AD` + `BM8563EHA` + `UMW USBLC6` + `CJ BAT54WS` + `GT-A1002WRS`）与精简 **Lite** 方案；全部三块板已通过 `kicad-cli pcb drc --refill-zones` 验证 **`Unconn=0, Errors=0`**。
+   - **Pro / Std / Lite 三配置共板**：两个版本均支持完整 43 位号 **Pro**（`ST25DV04KC` NFC + `MAX17048` 电量计 + `QMI8658A` + `SHT40-AD1B-R3` + `LTR-303ALS-01` + `PCF8563T`）、性价比最高的全功能 **Std 国产平替**（`GXHT40AD` + `BM8563EHA` + `UMW USBLC6` + `CJ BAT54WS` + `GT-A1002WRS`）与精简 **Lite** 方案；全部三块板已通过 `kicad-cli pcb drc --refill-zones` 验证 **`Unconn=0, Errors=0`**。
 2. **独立双 32.768kHz 晶振设计**：板载主晶振 `Y1` (40MHz) 与两颗 32.768kHz 晶振 **`Y_C6`（ESP32-C6RTC 低功耗时钟）+ `Y2`（`PCF8563T` 外置精准 RTC）**。
 3. **B.Cu 背面测试点阵**：主板背面左上角（远离右上角 `ANT1` 陶瓷天线净空区）预留 2×3 沉金测试焊盘 `TP1..TP6`（`GND`, `3V3`, `EN`, `BOOT`, `5V`, `BAT`）。
 4. **结构与光学细节**：
    - **无亚克力裸屏沉台 + 前壳直出屏框**：`69.80 × 35.10 mm` 紧凑卡扣壳体（`65.15 × 30.75 × 0.8 mm` 4 层板）。
-   - **OPT3001 下沉斜坡视窗**：前壳在 `U8 OPT3001` 位置采用对称 `R=0.54mm` 圆弧下沉斜坡（约 `50°` 广角视场），直接露出 `2.0 × 2.0 mm` 感光芯片，**不遮挡进光也不需导光柱**。
+   - **LTR-303ALS-01 下沉斜坡视窗**：前壳在 `U8 LTR-303ALS-01` 位置采用对称 `R=0.54mm` 圆弧下沉斜坡（约 `50°` 广角视场），直接露出 `2.0 × 2.0 mm` 感光芯片，**不遮挡进光也不需导光柱**。
    - **LED1 透明 PETG 导光柱**：仅 `LED1 SK6805` 处设计圆柱台阶导光柱 [`light_pipe_rgb.stl`](stl/light_pipe_rgb.stl)，印后卡入前壳导光孔。
    - **工字哑铃防滑挂绳销**：挂绳穿过背壳顶边齐平开孔并绕入 [`lanyard_pin.stl`](stl/lanyard_pin.stl) 中心凹腰，压入背壳卡座合盖后锁死零晃动。
 
