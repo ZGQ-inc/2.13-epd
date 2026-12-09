@@ -10,18 +10,19 @@
 hardware/
 ├── README.md                  # 本指南（硬件版本、打印参数、卡扣外壳组装与结构说明）
 ├── BOM.md                     # 核心物料选型与立创元器件清单
+├── PCB_TODO.md                # 下周 PCB 封装/原理图/外壳同步改版精确尺寸清单
 ├── pcb_zif/                   # ZIF 翻盖座主控板工程 (0.5mm 24P ZIF，适配 HINK-E0213A07-A1 等)
 │   ├── README.md
 │   ├── epd213_c6_zif.kicad_{pcb,pro,sch,prl}
-│   ├── BOM_JLCSMT_{Pro,Std,Lite}.csv / BOM_SZLCSC_{Pro,Std,Lite}.csv / CPL_JLCSMT.csv
-│   ├── drc_zif.json           # KiCad DRC 验证报告 (Unconn=0, Errors=0)
-│   ├── epd213_c6_zif.epro2    # 嘉立创 EDA 专业版直开工程 (已修复 NPTH/板框/BOM，可领 EDA 优惠券)
+│   ├── BOM_JLCSMT_{Pro,Lite}.csv / BOM_SZLCSC_{Pro,Lite}.csv / CPL_JLCSMT.csv
+│   ├── drc_zif.json           # KiCad DRC 验证报告
+│   ├── epd213_c6_zif.epro2    # 嘉立创 EDA 专业版直开工程 (下周重编后同步导出)
 │   ├── Gerber_PCB_zif.zip     # 一键下单 Gerber 压缩包
 │   └── gerber/                # 完整 Gerber + 钻孔文件
 ├── pcb_solder/                # 直焊金手指主控板工程 (0.8mm 24P ENIG，适配 HINK-E0213A41-FPC 等)
 │   ├── README.md
 │   ├── epd213_c6_solder.kicad_{pcb,pro,sch,prl}
-│   ├── BOM_JLCSMT_{Pro,Std,Lite}.csv / BOM_SZLCSC_{Pro,Std,Lite}.csv / CPL_JLCSMT.csv
+│   ├── BOM_JLCSMT_{Pro,Lite}.csv / BOM_SZLCSC_{Pro,Lite}.csv / CPL_JLCSMT.csv
 │   ├── drc_solder.json        # KiCad DRC 验证报告 (Unconn=0, Errors=0)
 │   ├── epd213_c6_solder.epro2 # 嘉立创 EDA 专业版直开工程 (已修复 NPTH/板框/BOM，可领 EDA 优惠券)
 │   ├── Gerber_PCB_solder.zip  # 一键下单 Gerber 压缩包
@@ -53,7 +54,7 @@ hardware/
 1. **双主控接口可选**：
    - [`pcb_zif/`](pcb_zif/README.md)：板载 0.5mm 间距 24-Pin 双面接触 ZIF 翻盖座（`AFC24-S24FIC-00`），适合直接插拔常见 0.5mm 排线 2.13" 墨水屏。
    - [`pcb_solder/`](pcb_solder/README.md)：顶部边缘提供 0.8mm 间距 24-Pin 沉金焊接金手指，适配 `HINK-E0213A41-FPC` 等 0.8mm 排线拆机屏，无需转接板。
-   - **Pro / Std / Lite 三配置共板**：两个版本均支持完整 43 位号 **Pro**（`ST25DV04KC` NFC + `MAX17048` 电量计 + `QMI8658A` + `SHT40-AD1B-R3` + `LTR-303ALS-01` + `PCF8563T`）、性价比最高的全功能 **Std 国产平替**（`GXHT40AD` + `BM8563EHA` + `UMW USBLC6` + `CJ BAT54WS` + `GT-A1002WRS`）与精简 **Lite** 方案；全部三块板已通过 `kicad-cli pcb drc --refill-zones` 验证 **`Unconn=0, Errors=0`**。
+   - **Pro / Lite 双配置共板（已取消 `Std`）**：两个版本支持全新纯国产降本 **Pro**（`FSV8023` NFC + `CW2015CHBD` 电量计 + `QMI8658A` + `CHT40MEMS` + `LTR-303ALS-01` + `BM8563EHA` + `TSC4A` + 顺络天线 + 首韩 Type-C）与精简 **Lite** 方案；**BOM CSV 已更新，下周按 [`PCB_TODO.md`](PCB_TODO.md) 同步更新 KiCad PCB/原理图/外壳与 `.epro2` 后方可下单打板**。
 2. **独立双 32.768kHz 晶振设计**：板载主晶振 `Y1` (40MHz) 与两颗 32.768kHz 晶振 **`Y_C6`（ESP32-C6RTC 低功耗时钟）+ `Y2`（`PCF8563T` 外置精准 RTC）**。
 3. **B.Cu 背面测试点阵**：主板背面左上角（远离右上角 `ANT1` 陶瓷天线净空区）预留 2×3 沉金测试焊盘 `TP1..TP6`（`GND`, `3V3`, `EN`, `BOOT`, `5V`, `BAT`）。
 4. **结构与光学细节**：
@@ -105,7 +106,7 @@ hardware/
 | **成品板厚** | **`0.8 mm`** | ⚠️ 必须选 `0.8 mm` 以适配超薄卡扣外壳及 USB-C 开孔高度 |
 | **最小孔径 / 外径** | **`0.3mm (免费) (外径 0.4/0.45)`** | 全板所有过孔均已规范为 `0.30 mm` 钻孔（`0.55 mm` 外径）；⚠️ **切勿误选 `0.25mm`**，否则将额外触发高难度工艺费及强制「四线低阻全部测试」收费 |
 | **焊盘喷镀** | **`pcb_zif`**：`无铅 OSP (免费)` / `有铅喷锡 (免费)`<br>**`pcb_solder`**：推荐 `沉金 (ENIG)` | ZIF 版选免费 `OSP` 即可零附加费打样；直焊版有 `J3` 0.8mm 24P 裸焊指，推荐配合 `.epro2` + 沉金券下单（手工涂低温锡膏亦可兼容 OSP） |
-| **SMT / 采购 BOM** | `BOM_JLCSMT_{Pro,Std,Lite}.csv`（SMT 贴片） / `BOM_SZLCSC_{Pro,Std,Lite}.csv`（立创配单） + `CPL_JLCSMT.csv` | Pro 旗舰 / Std 国产平替 / Lite 精简共板，按需上传对应版本 BOM |
+| **SMT / 采购 BOM** | `BOM_JLCSMT_{Pro,Lite}.csv`（SMT 贴片） / `BOM_SZLCSC_{Pro,Lite}.csv`（立创配单） + `CPL_JLCSMT.csv` | Pro 纯国产旗舰 / Lite 精简共板（注：PCB 版图待下周按 [`PCB_TODO.md`](PCB_TODO.md) 同步重编） |
 
 ### 2. 2 层 NFC 天线 FPC 下单参数（`nfc_fpc/nfc_antenna_213.epro2`）
 

@@ -24,7 +24,7 @@
 
 1. **2 × 2 × 2 全兼容模块化硬件矩阵**:
    - 一套机械边界与核心电路同时支持 **0.5 mm 24P 双面触点 ZIF 插接屏**（`HINK-E0213A07-A1` / `E213A18`）与 **0.8 mm 24P 裸排线焊接屏**（`HINK-E0213A41-FPC`）。
-   - 同板支持 **Pro（全传感 + 温湿度 + RTC + 库仑计 + 动态 NFC）**、**Std（全功能 Pin-to-Pin 国产平替高性价比版）** 与 **Lite（极简显示 + 分压低电监测）** 三套 BOM 配置（同步附带 `BOM_JLCSMT_*.csv` 贴片单与 `BOM_SZLCSC_*.csv` 立创采买配单表）。
+   - 同板支持 **Pro（全传感 + 温湿度 + RTC + 电量计 + 动态 NFC · 纯国产性价比方案）** 与 **Lite（极简显示 + 分压低电监测）** 两套 BOM 配置（同步附带 `BOM_JLCSMT_*.csv` 贴片单与 `BOM_SZLCSC_*.csv` 立创采买配单表；已移除原 `Std` 档位）。
    - 配齐 **Standard (`10.95 mm`)** 与 **Long-Life (`13.95 mm`)** 两款卡扣后盖，兼容 `303040/303048` 至 `603040/603048` 锂电，整机依然薄于原装电子价签（`14.00 mm`）。
 2. **ESP32-C6FH8 裸芯片 + 2.4 GHz 陶瓷天线极简 4 层板 (`65.0 × 30.6 × 0.8 mm`)**:
    - 采用 `QFN-32 (5×5×0.85 mm)` `ESP32-C6FH8` 裸芯片直驱（内置 8MB Flash，省去外置 Flash 占用与布线），严格按照 **嘉立创 4 层 0.8 mm 沉金券规范** 设计（`< 100×100 mm`、最小线宽/间距 `0.127 mm / 5 mil`、最小信号孔 `0.30 mm`）。
@@ -49,7 +49,7 @@
 | 维度 | 选项 1 | 选项 2 | 说明 |
 | :--- | :--- | :--- | :--- |
 | **屏幕接口 PCB** | **`pcb_zif`** (0.5mm 上下双接座) | **`pcb_solder`** (0.8mm 沉金焊盘) | 4 层 0.8mm 沉金，65.0×30.6 mm，已完整生成工程/Gerber/BOM/CPL |
-| **功能等级 BOM** | **`Pro`** (`43 / 42` 项) · **`Std` 国产平替** (`43 / 42` 项) | **`Lite`** (`37 / 36` 项) | 同板布局，通过 `BOM_JLCSMT_{Pro,Std,Lite}.csv` 与 `BOM_SZLCSC_{Pro,Std,Lite}.csv` 一键区分 |
+| **功能等级 BOM** | **`Pro` 纯国产旗舰** | **`Lite` 极简版** | 同板布局，通过 `BOM_JLCSMT_{Pro,Lite}.csv` 与 `BOM_SZLCSC_{Pro,Lite}.csv` 一键区分 |
 | **前盖 (`Front`)** | **`case_front_zif.stl`** | **`case_front_solder.stl`** | `69.80 × 35.10 × 2.80 mm`，针对 ZIF 座与裸 FPC 弯折区分别建模让位 |
 | **后盖 (`Back`)** | **`case_back_standard.stl`** (整机 **10.95 mm**) | **`case_back_longlife.stl`** (整机 **13.95 mm**) | 适配 `303040/303048` (`350–600 mAh`) 与 `603040/603048` (`750–1000 mAh`)，排线侧含电池走线槽 |
 
@@ -96,7 +96,10 @@
 
 ## 📋 硬件物料清单 (BOM)
 
-关于全部 **Pro / Std (国产平替) / Lite** 版本贴片器件的型号、封装、嘉立创 LCSC 物料编号（含 Pro 旗舰 `ESP32-C6FH8` / Std & Lite `ESP32-C6FH4`、左下角 `SM02B-SRSS-TB` / `GT-A1002WRS` 电池座、双 `32.768 kHz` 晶振及 RF 匹配网络）、**ESP32-C6FH8/FH4 QFN-32 全部 22 路 GPIO 无冲突分配表**以及电池尺寸选型对照，请直接参阅单一事实来源文档：
+关于全部 **Pro (纯国产平替全功能) / Lite (极简)** 版本贴片器件的型号、封装、嘉立创 LCSC 物料编号（含 Pro `ESP32-C6FH8` / Lite `ESP32-C6FH4`、`FSV8023`、`CW2015CHBD`、`CHT40MEMS`、`TSC4A`、`SLDA31` 等）、**ESP32-C6FH8/FH4 QFN-32 全部 22 路 GPIO 无冲突分配表**以及电池尺寸选型对照，请直接参阅单一事实来源文档与改版任务书：
+
+> [!IMPORTANT]
+> **进度提示**：`BOM_JLCSMT_{Pro,Lite}.csv` 与 `BOM_SZLCSC_{Pro,Lite}.csv` 已按纯国产降本方案更新并推送；对应的 KiCad 原理图/PCB 新封装与外壳开窗同步改版清单见 [`hardware/PCB_TODO.md`](hardware/PCB_TODO.md)（计划下周重编 PCB/Gerber/STL）。
 
 👉 **[硬件物料清单与 ESP32-C6 引脚分配总表 (`hardware/BOM.md`)](hardware/BOM.md)**
 
@@ -138,7 +141,7 @@
 
 ## ✅ 自动化验证与生产文件状态
 
-- **`pcb_zif` / `pcb_solder`**：KiCad 10 DRC 与原理图一致性全绿零违规通过（**`Violations: 0 | Unconnected: 0 | Errors: 0 | Schematic Parity: 0`**），已输出 Gerber + Excellon 钻孔包、`BOM_JLCSMT_{Pro,Std,Lite}.csv`、`BOM_SZLCSC_{Pro,Std,Lite}.csv`、`CPL_JLCSMT.csv` 以及全套带元件/空板 3D 渲染图。
+- **`pcb_zif` / `pcb_solder`**：已移除 `Std` 档位并完成 `BOM_JLCSMT_{Pro,Lite}.csv` / `BOM_SZLCSC_{Pro,Lite}.csv` 纯国产化更新；下周将按 [`hardware/PCB_TODO.md`](hardware/PCB_TODO.md) 同步更新 KiCad PCB 封装、Gerber、`.epro2` 与 3D 渲染图后重新执行 DRC 全绿验证。
 - **`nfc_fpc`**：KiCad 10 DRC 全绿零违规（**`Unconnected: 0 | Errors: 0 | Violations: 0`**），已生成 [`Gerber_NFC_FPC.zip`](hardware/nfc_fpc/Gerber_NFC_FPC.zip)。
 - **`hardware/stl` & `3d_models`**：8 个 `.stl` / `.step` 实体（含 `lanyard_pin`、`light_pipe_rgb` 及双款带 `27×27×0.45 mm` 后盖 NFC 贴纸下沉槽的背壳）全部通过 `trimesh` 水密检验（`watertight=True`）及空间对齐审计。
 - **工程与 EDA 直开工程包**：各板卡均提供可直接打开领券下单的嘉立创 EDA 专业版工程（[`epd213_c6_zif.epro2`](hardware/pcb_zif/epd213_c6_zif.epro2)、[`epd213_c6_solder.epro2`](hardware/pcb_solder/epd213_c6_solder.epro2)、[`nfc_antenna_213.epro2`](hardware/nfc_fpc/nfc_antenna_213.epro2)），以及包含源码与生产包在内的 KiCad 工程 ZIP（[`epd213_c6_zif.zip`](hardware/pcb_zif/epd213_c6_zif.zip)、[`epd213_c6_solder.zip`](hardware/pcb_solder/epd213_c6_solder.zip)、[`nfc_antenna_213.zip`](hardware/nfc_fpc/nfc_antenna_213.zip)）。
