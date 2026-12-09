@@ -96,7 +96,7 @@
 
 ## 📋 硬件物料清单 (BOM)
 
-关于全部 **Pro / Std (国产平替) / Lite** 版本贴片器件的型号、封装、嘉立创 LCSC 物料编号（含左下角 `SM02B-SRSS-TB` / `GT-A1002WRS` 电池座、双 `32.768 kHz` 晶振及 RF 匹配网络）、**ESP32-C6FH4 / FH8 QFN-32 全部 22 路 GPIO 无冲突分配表**以及电池尺寸选型对照，请直接参阅单一事实来源文档：
+关于全部 **Pro / Std (国产平替) / Lite** 版本贴片器件的型号、封装、嘉立创 LCSC 物料编号（含 Pro 旗舰 `ESP32-C6FH8` / Std & Lite `ESP32-C6FH4`、左下角 `SM02B-SRSS-TB` / `GT-A1002WRS` 电池座、双 `32.768 kHz` 晶振及 RF 匹配网络）、**ESP32-C6FH8/FH4 QFN-32 全部 22 路 GPIO 无冲突分配表**以及电池尺寸选型对照，请直接参阅单一事实来源文档：
 
 👉 **[硬件物料清单与 ESP32-C6 引脚分配总表 (`hardware/BOM.md`)](hardware/BOM.md)**
 
