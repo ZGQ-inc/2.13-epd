@@ -22,6 +22,7 @@
 | 文件 / 目录 | 说明 |
 | :--- | :--- |
 | [`epd213_c6_zif.kicad_pcb`](epd213_c6_zif.kicad_pcb) / [`.kicad_pro`](epd213_c6_zif.kicad_pro) / [`.kicad_sch`](epd213_c6_zif.kicad_sch) | KiCad 工程源码 |
+| [`epd213_c6_zif.epro2`](epd213_c6_zif.epro2) | **嘉立创 EDA 专业版直接可用工程（推荐领券下单）**：已补全 `J1`/`SW1` 共 4 颗 NPTH 定位孔、合并闭合板框并排除 `TP*` 裸铜焊盘出 BOM |
 | [`BOM_JLCSMT_Pro.csv`](BOM_JLCSMT_Pro.csv) / [`BOM_JLCSMT_Lite.csv`](BOM_JLCSMT_Lite.csv) | 嘉立创 SMT 物料清单（Pro 全功能 / Lite 精简） |
 | [`CPL_JLCSMT.csv`](CPL_JLCSMT.csv) | 嘉立创 SMT 贴片坐标 |
 | [`Gerber_PCB_zif.zip`](Gerber_PCB_zif.zip) / [`gerber/`](gerber/) | 一键下单 4 层 Gerber + 钻孔文件 |

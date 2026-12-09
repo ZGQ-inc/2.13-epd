@@ -122,9 +122,10 @@
 
 ### 2. 打样下单与焊接工艺建议 (PCB + FPC + SMT)
 
-1. **推荐首选嘉立创 EDA 专业版 / KiCad 原生工程与嘉立创 SMT 贴片加工**：
-   - **导入嘉立创 EDA 专业版查看/二次编辑**：直接使用各板卡目录内打包好的原生 KiCad 工程归档（[`epd213_c6_zif.zip`](hardware/pcb_zif/epd213_c6_zif.zip)、[`epd213_c6_solder.zip`](hardware/pcb_solder/epd213_c6_solder.zip) 与 [`nfc_antenna_213.zip`](hardware/nfc_fpc/nfc_antenna_213.zip)），在嘉立创 EDA 专业版中通过「文件 → 导入 → KiCad」导入即可，内含全套 `.kicad_pcb`/`.kicad_sch`/`.kicad_pro` 与 BOM/CPL/Gerber。
-   - **免打开 EDA 直接上传嘉立创下单**：主板含 `0402` 阻容、QFN 封装的 `ESP32-C6FH8` / `QMI8658C` / `ST25DV04KC` / `USON-6 OPT3001`，可直接上传对应目录的 `Gerber_PCB_*.zip`、`BOM_JLCSMT_*.csv` 与 `CPL_JLCSMT.csv`，下单勾选 **4 层 0.8 mm 沉金工艺**（`pcb_zif` / `pcb_solder` 均满足免费券尺寸规范）。
+1. **推荐首选嘉立创 EDA 专业版直开工程 (`.epro2`) 或 KiCad 原生工程与嘉立创 SMT 贴片加工**：
+   - **嘉立创 EDA 专业版一键领券下单（已审计修复）**：各板卡目录已预置经过完整校验的 `.epro2` 工程（[`epd213_c6_zif.epro2`](hardware/pcb_zif/epd213_c6_zif.epro2)、[`epd213_c6_solder.epro2`](hardware/pcb_solder/epd213_c6_solder.epro2)、[`nfc_antenna_213.epro2`](hardware/nfc_fpc/nfc_antenna_213.epro2)），在嘉立创 EDA 专业版中「打开本地工程」即可正常使用 EDA 免费打样/沉金/FPC 体验券；详细参数选择、过孔/表面处理避坑说明请参阅 **[`hardware/README.md` 嘉立创下单指南](hardware/README.md)**。
+   - **导入嘉立创 EDA / KiCad 查看二次编辑**：可使用各板卡目录的 KiCad 工程归档（[`epd213_c6_zif.zip`](hardware/pcb_zif/epd213_c6_zif.zip)、[`epd213_c6_solder.zip`](hardware/pcb_solder/epd213_c6_solder.zip)、[`nfc_antenna_213.zip`](hardware/nfc_fpc/nfc_antenna_213.zip)）。
+   - **免打开 EDA 直接上传 Gerber 下单**（注意 Gerber 无法使用仅限 EDA 文件的优惠券）：直接上传对应目录 `Gerber_PCB_*.zip`、`BOM_JLCSMT_*.csv` 与 `CPL_JLCSMT.csv`，最小过孔选 **`0.3mm(免费)`**、板厚 **`0.8 mm`**（详见 [`hardware/README.md`](hardware/README.md)）。
 2. **2.13" 裸排线焊接款 (`pcb_solder` + `HINK-E0213A41-FPC`) 工艺警告**：
    - `0.8 mm 24-Pin` 排线必须采用**低温/中温锡膏回流焊（恒温加热台 `200~230°C` 或热风枪小风速均匀扫吹）**；严禁用普通大功率电烙铁长时间硬拖焊，避免聚酰亚胺 FPC 起泡脱铜。
    - 若直接选用 `pcb_zif` 版本配 `AFC24-S24FIC-00` 连接器，插入屏幕排线锁紧即可免焊。
@@ -140,7 +141,7 @@
 - **`pcb_zif` / `pcb_solder`**：KiCad 10 DRC 与原理图一致性全绿零违规通过（**`Violations: 0 | Unconnected: 0 | Errors: 0 | Schematic Parity: 0`**），已输出 Gerber + Excellon 钻孔包、`BOM_JLCSMT_Pro.csv`、`BOM_JLCSMT_Lite.csv`、`CPL_JLCSMT.csv` 以及全套带元件/空板 3D 渲染图。
 - **`nfc_fpc`**：KiCad 10 DRC 全绿零违规（**`Unconnected: 0 | Errors: 0 | Violations: 0`**），已生成 [`Gerber_NFC_FPC.zip`](hardware/nfc_fpc/Gerber_NFC_FPC.zip)。
 - **`hardware/stl` & `3d_models`**：8 个 `.stl` / `.step` 实体（含 `lanyard_pin`、`light_pipe_rgb` 及双款带 `27×27×0.45 mm` 后盖 NFC 贴纸下沉槽的背壳）全部通过 `trimesh` 水密检验（`watertight=True`）及空间对齐审计。
-- **工程与 EDA 导入包**：[`epd213_c6_zif.zip`](hardware/pcb_zif/epd213_c6_zif.zip)、[`epd213_c6_solder.zip`](hardware/pcb_solder/epd213_c6_solder.zip) 与 [`nfc_antenna_213.zip`](hardware/nfc_fpc/nfc_antenna_213.zip) 均随最新板卡实时同步打包，可直接导入 KiCad / 嘉立创 EDA 专业版使用。
+- **工程与 EDA 直开工程包**：各板卡均提供可直接打开领券下单的嘉立创 EDA 专业版工程（[`epd213_c6_zif.epro2`](hardware/pcb_zif/epd213_c6_zif.epro2)、[`epd213_c6_solder.epro2`](hardware/pcb_solder/epd213_c6_solder.epro2)、[`nfc_antenna_213.epro2`](hardware/nfc_fpc/nfc_antenna_213.epro2)），以及包含源码与生产包在内的 KiCad 工程 ZIP（[`epd213_c6_zif.zip`](hardware/pcb_zif/epd213_c6_zif.zip)、[`epd213_c6_solder.zip`](hardware/pcb_solder/epd213_c6_solder.zip)、[`nfc_antenna_213.zip`](hardware/nfc_fpc/nfc_antenna_213.zip)）。
 
 ---
 
