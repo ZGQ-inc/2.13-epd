@@ -47,7 +47,7 @@
 > [!NOTE]
 > **打样与手焊采买实用提示**：
 > - 手焊采购请直接上传对应目录 **`BOM_SZLCSC_{Pro,Lite}.csv`** 至 [立创商城 BOM 配单](https://bom.szlcsc.com/bom.html)（已采用 UTF-8 BOM 编码；**请注意**：当前 KiCad PCB/Gerber 仍为旧封装，需待下周按 [`PCB_TODO.md`](PCB_TODO.md) 完成同步改版后一起打样）。
-> - `U1 (Pro: ESP32-C6FH8 C41459370)` 立创自营当前需订货 10 天；若急于测试也可直接选用 4MB 现货 `ESP32-C6FH4` (`C6908287`)。
+> - `U1 (Pro: ESP32-C6FH8 C41459370)` 立创当前为 Mouser 海外代购（MOQ=3，~¥38.11/颗，15 个工作日）；建议在乐鑫淘宝官方店单片买（~¥17.50），或急用测试直接选用 4MB 现货 `ESP32-C6FH4` (`C6908287`)。完整单套成本与逐行器件报价见 [`PRICE_REFERENCE.md`](PRICE_REFERENCE.md)。
 
 ---
 

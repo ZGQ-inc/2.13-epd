@@ -78,6 +78,8 @@
 ├── hardware/                          # 全部硬件设计、3D 打印 STL、嘉立创打样与 EDA Pro 导入工程包
 │   ├── README.md                      # 硬件总览、3D 打印参数推荐与无螺丝卡扣组装指南
 │   ├── BOM.md                         # 详尽硬件 BOM、LCSC 编号、C6 全引脚分配与电池选型对照
+│   ├── PRICE_REFERENCE.md             # 顶配 (Pro) 单套硬件成本与立创/淘宝逐行报价参考
+│   ├── PCB_TODO.md                    # 下周 PCB 封装/原理图/外壳改版规格书核对清单
 │   ├── pcb_zif/                       # 0.5mm 插接版 KiCad 工程、BOM/CPL、Gerber 包与 README.md
 │   ├── pcb_solder/                    # 0.8mm 焊接版 KiCad 工程、BOM/CPL、Gerber 包与 README.md
 │   ├── nfc_fpc/                       # 贴于屏幕背面的 0.12mm NFC 线圈 FPC KiCad 工程、Gerber 包与 README.md
@@ -101,7 +103,7 @@
 > [!IMPORTANT]
 > **进度提示**：`BOM_JLCSMT_{Pro,Lite}.csv` 与 `BOM_SZLCSC_{Pro,Lite}.csv` 已按纯国产降本方案更新并推送；对应的 KiCad 原理图/PCB 新封装与外壳开窗同步改版清单见 [`hardware/PCB_TODO.md`](hardware/PCB_TODO.md)（计划下周重编 PCB/Gerber/STL）。
 
-👉 **[硬件物料清单与 ESP32-C6 引脚分配总表 (`hardware/BOM.md`)](hardware/BOM.md)**
+👉 **[硬件物料清单与 ESP32-C6 引脚分配总表 (`hardware/BOM.md`)](hardware/BOM.md)** · **[顶配 (`Pro`) 单套价格参考 (`hardware/PRICE_REFERENCE.md`)](hardware/PRICE_REFERENCE.md)**
 
 ---
 
