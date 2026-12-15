@@ -70,6 +70,8 @@ hardware/
 
 ## 🖨️ 3D 打印建议参数 (`hardware/stl/`)
 
+> **最新 `build123d` 外壳状态**：已通过 [`scripts/build_enclosure_213_b123d.py`](scripts/build_enclosure_213_b123d.py) 直接读取 ZIF/Solder 两块 `.kicad_pcb` 重新参数化生成全部 9 件水密 STL 与 STEP，修复旧版后盖撞击 `LED2..5` 的 16 处实心干涉并升级 `R0.80–0.85mm` 圆润倒圆角；经 **288（ZIF）/ 285（Solder）个真实 PCB 实体 + 官方 LCSC `J3/J4` 包络**校验为 **0 碰撞**（成品/透视/剖面/爆炸图见 [`renders/enclosure_b123d_*.png`](renders/)）。
+
 | STL 文件名 | 尺寸 (`X × Y × Z mm`) | 层高 | 填充 / 支撑 | 建议材料与摆放 |
 | :--- | :---: | :---: | :---: | :--- |
 | [`case_front_zif.stl`](stl/case_front_zif.stl) / [`case_front_solder.stl`](stl/case_front_solder.stl) | `69.80 × 35.10 × 3.00` (外观包络厚 `2.80`) | `0.12 mm` | `100%` / 无需支撑 | PETG / PLA+ / 树脂；正面屏幕框朝下贴紧纹理 PEI 板 |

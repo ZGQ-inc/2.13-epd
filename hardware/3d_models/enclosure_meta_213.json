@@ -1,0 +1,199 @@
+{
+  "name": "2.13epd_Badge_C6",
+  "pcb_step": "C:\\Users\\ZGQ\\.gemini\\antigravity\\brain\\9ae0bf93-9008-410c-9c5b-cd056f9ca71a\\scratch\\pcb_213_zif.step",
+  "pcb_transform": {
+    "tx": 31.7,
+    "ty": 15.3,
+    "tz": 0.0,
+    "rot_y": 180
+  },
+  "total_size": [
+    69.8,
+    35.1,
+    10.95
+  ],
+  "fps_key": {
+    "J1": {
+      "ref": "J1",
+      "val": "TYPE-C16PIN",
+      "layer": "F.Cu",
+      "pcb_x": 37.0,
+      "pcb_y": 2.4,
+      "rot": 180.0,
+      "cx": -5.300000000000001,
+      "cy": 12.9
+    },
+    "J2": {
+      "ref": "J2",
+      "val": "GT-A1002WRS-102SBT01",
+      "layer": "F.Cu",
+      "pcb_x": 7.6,
+      "pcb_y": 27.7,
+      "rot": 90.0,
+      "cx": 24.1,
+      "cy": -12.399999999999999
+    },
+    "J3": {
+      "ref": "J3",
+      "val": "AFC24-S24FIA-00",
+      "layer": "F.Cu",
+      "pcb_x": 8.8,
+      "pcb_y": 15.3,
+      "rot": 0.0,
+      "cx": 22.9,
+      "cy": 0.0
+    },
+    "J4": {
+      "ref": "J4",
+      "val": "FPC_0.5mm_4P",
+      "layer": "F.Cu",
+      "pcb_x": 35.0,
+      "pcb_y": 27.3,
+      "rot": 0.0,
+      "cx": -3.3000000000000007,
+      "cy": -12.0
+    },
+    "SW1": {
+      "ref": "SW1",
+      "val": "MSK12C02",
+      "layer": "F.Cu",
+      "pcb_x": 18.5,
+      "pcb_y": 1.8,
+      "rot": 180.0,
+      "cx": 13.2,
+      "cy": 13.5
+    },
+    "SW2": {
+      "ref": "SW2",
+      "val": "TSC4A",
+      "layer": "F.Cu",
+      "pcb_x": 25.6,
+      "pcb_y": 1.65,
+      "rot": 180.0,
+      "cx": 6.099999999999998,
+      "cy": 13.65
+    },
+    "SW3": {
+      "ref": "SW3",
+      "val": "TSC4A",
+      "layer": "F.Cu",
+      "pcb_x": 48.0,
+      "pcb_y": 1.65,
+      "rot": 180.0,
+      "cx": -16.3,
+      "cy": 13.65
+    },
+    "SW4": {
+      "ref": "SW4",
+      "val": "GT-TC024S-H0060-L1",
+      "layer": "F.Cu",
+      "pcb_x": 58.8,
+      "pcb_y": 27.6,
+      "rot": 0.0,
+      "cx": -27.099999999999998,
+      "cy": -12.3
+    },
+    "BZ1": {
+      "ref": "BZ1",
+      "val": "MLT-5020",
+      "layer": "F.Cu",
+      "pcb_x": 7.5,
+      "pcb_y": 2.85,
+      "rot": 180.0,
+      "cx": 24.2,
+      "cy": 12.450000000000001
+    },
+    "M1": {
+      "ref": "M1",
+      "val": "LCM0720A3134F",
+      "layer": "F.Cu",
+      "pcb_x": 13.0,
+      "pcb_y": 28.8,
+      "rot": 0.0,
+      "cx": 18.7,
+      "cy": -13.5,
+      "body_cx": 13.0,
+      "body_cy": -11.2
+    },
+    "LED1": {
+      "ref": "LED1",
+      "val": "SK6805-EC15",
+      "layer": "B.Cu",
+      "pcb_x": 62.2,
+      "pcb_y": 12.2,
+      "rot": 0.0,
+      "cx": -30.500000000000004,
+      "cy": 3.1000000000000014
+    },
+    "LED2": {
+      "ref": "LED2",
+      "val": "GL0603UR01",
+      "layer": "F.Cu",
+      "pcb_x": 29.4,
+      "pcb_y": 3.8,
+      "rot": 90.0,
+      "cx": 2.3000000000000007,
+      "cy": 11.5
+    },
+    "LED3": {
+      "ref": "LED3",
+      "val": "NCD0603G1",
+      "layer": "F.Cu",
+      "pcb_x": 31.1,
+      "pcb_y": 3.8,
+      "rot": 90.0,
+      "cx": 0.5999999999999979,
+      "cy": 11.5
+    },
+    "LED4": {
+      "ref": "LED4",
+      "val": "NCD0603W1",
+      "layer": "F.Cu",
+      "pcb_x": 42.9,
+      "pcb_y": 3.8,
+      "rot": 90.0,
+      "cx": -11.2,
+      "cy": 11.5
+    },
+    "LED5": {
+      "ref": "LED5",
+      "val": "NCD0603B1",
+      "layer": "F.Cu",
+      "pcb_x": 44.6,
+      "pcb_y": 3.8,
+      "rot": 90.0,
+      "cx": -12.900000000000002,
+      "cy": 11.5
+    },
+    "U7": {
+      "ref": "U7",
+      "val": "CHT40MEMS",
+      "layer": "B.Cu",
+      "pcb_x": 62.2,
+      "pcb_y": 23.8,
+      "rot": 0.0,
+      "cx": -30.500000000000004,
+      "cy": -8.5
+    },
+    "U8": {
+      "ref": "U8",
+      "val": "LTR-303ALS-01",
+      "layer": "B.Cu",
+      "pcb_x": 62.2,
+      "pcb_y": 18.2,
+      "rot": 0.0,
+      "cx": -30.500000000000004,
+      "cy": -2.8999999999999986
+    },
+    "ANT1": {
+      "ref": "ANT1",
+      "val": "SLDA31-2R450G-S2TF",
+      "layer": "F.Cu",
+      "pcb_x": 61.6,
+      "pcb_y": 4.0,
+      "rot": 0.0,
+      "cx": -29.900000000000002,
+      "cy": 11.3
+    }
+  }
+}
