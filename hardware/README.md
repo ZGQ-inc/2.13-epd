@@ -17,7 +17,7 @@ hardware/
 │   ├── epd213_c6_zif.kicad_{pcb,pro,sch,prl}
 │   ├── BOM_JLCSMT_{Pro,Lite}.csv / BOM_SZLCSC_{Pro,Lite}.csv / CPL_JLCSMT*.csv
 │   ├── drc_zif.json           # KiCad DRC 验证报告 (Unconn=0, Errors=0, Parity=0)
-│   ├── epd213_c6_zif.epro2    # 旧版档案 (请改用 ../eda_pro/ 导入包下单)
+│   ├── epd213_c6_zif.epro2    # 最新直开工程 (2026-12-16，已同步丝印与 4 层覆铜)
 │   ├── Gerber_PCB_zif.zip     # 一键下单 Gerber 压缩包
 │   └── gerber/                # 完整 Gerber + 钻孔文件
 ├── pcb_solder/                # 直焊金手指主控板工程 (0.8mm 24P ENIG, DRC 0/0/0/0)
@@ -25,7 +25,7 @@ hardware/
 │   ├── epd213_c6_solder.kicad_{pcb,pro,sch,prl}
 │   ├── BOM_JLCSMT_{Pro,Lite}.csv / BOM_SZLCSC_{Pro,Lite}.csv / CPL_JLCSMT*.csv
 │   ├── drc_solder.json        # KiCad DRC 验证报告 (Unconn=0, Errors=0, Parity=0)
-│   ├── epd213_c6_solder.epro2 # 旧版档案 (请改用 ../eda_pro/ 导入包下单)
+│   ├── epd213_c6_solder.epro2 # 最新直开工程 (2026-12-16，已同步丝印与 4 层覆铜)
 │   ├── Gerber_PCB_solder.zip  # 一键下单 Gerber 压缩包
 │   └── gerber/                # 完整 Gerber + 钻孔文件
 ├── nfc_fpc/                   # 独立 2 层 NFC 柔性天线 FPC (47.0 × 25.0mm + 5mm 尾, 2×3T 适配 NT3H2111)
@@ -128,6 +128,6 @@ hardware/
 
 ## 🚀 嘉立创 EDA / 打板入口
 
-- **EDA 专业版领券下单（最新推荐）**：请将 [`eda_pro/epd213_c6_zif_EasyEDA_Pro_Import.zip`](eda_pro/epd213_c6_zif_EasyEDA_Pro_Import.zip)、[`eda_pro/epd213_c6_solder_EasyEDA_Pro_Import.zip`](eda_pro/epd213_c6_solder_EasyEDA_Pro_Import.zip) 或 [`eda_pro/nfc_antenna_213_EasyEDA_Pro_Import.zip`](eda_pro/nfc_antenna_213_EasyEDA_Pro_Import.zip) 导入嘉立创 EDA 专业版下单（旧版 `.epro2` 档案已过期，**切勿直接用于新版下单**）。
+- **EDA 专业版领券下单（最新推荐）**：主板可直接打开 [`pcb_zif/epd213_c6_zif.epro2`](pcb_zif/epd213_c6_zif.epro2) / [`pcb_solder/epd213_c6_solder.epro2`](pcb_solder/epd213_c6_solder.epro2)（2026-12-16，已同步新丝印与 4 层覆铜）；`nfc_antenna_213.epro2` 仍待更新为底层 `0.20mm PI` 补强，FPC 暂请导入 [`eda_pro/nfc_antenna_213_EasyEDA_Pro_Import.zip`](eda_pro/nfc_antenna_213_EasyEDA_Pro_Import.zip) 后手动添加底层补强再下单。
 - **需要二次修改版图**：可使用各目录下打包好的 KiCad 完整工程 ZIP（[`epd213_c6_zif.zip`](pcb_zif/epd213_c6_zif.zip)、[`epd213_c6_solder.zip`](pcb_solder/epd213_c6_solder.zip)、[`nfc_antenna_213.zip`](nfc_fpc/nfc_antenna_213.zip)）。
 - **免打开 EDA 直接上传**：各版本目录下的 `Gerber_PCB_*.zip` 与 `Gerber_NFC_FPC.zip` 可直接上传嘉立创计价下单（注意跳过优惠券报错 `-27`，并搭配 `BOM_*.csv` + `CPL_JLCSMT.csv` 贴片）。
