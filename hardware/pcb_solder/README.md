@@ -1,20 +1,17 @@
 # 2.13-EPD 主控板 (0.8mm 排线直焊版 · `pcb_solder`)
 
-本目录包含 **2.13-EPD Solder 直焊版** 4 层主控板工程及生产文件。相比 ZIF 版省略了 24P 翻盖连接器，改为在主板侧缘布置 **0.8mm 间距 24-Pin 沉金焊接金手指**，原生适配 `HINK-E0213A41-FPC` 等 0.8mm 排线拆机屏，无需额外转接板即可平顺弯折入壳。
+本目录包含 **2.13-EPD Solder 直焊版** 4 层主控板工程及生产文件。相比 ZIF 版省略了 24P 翻盖连接器，改为板缘 **0.8mm 间距 24-Pin 沉金焊接金手指 (`J3`)**，原生适配 `HINK-E0213A41-FPC` 等 0.8mm 排线拆机屏。
 
 ---
 
 ## 📐 硬件规格与关键特性
 
-- **板卡尺寸**：`65.15 × 30.75 mm`（4 层板 `0.8 mm` 厚，ENIG 沉金工艺，受控阻抗）
-- **核心主控与时钟**：Pro 版采用 **`ESP32-C6FH8`**（8MB Flash, `C41459370`），Lite 版采用 **`ESP32-C6FH4`**（4MB Flash, `C6908287` 立创现货）+ `40 MHz` (`Y1`, `C18214314`) + 独立双华昕 `32.768 kHz` 晶振（`Y_C6` 与 `Y2`, `C19723454`）+ 顺络陶瓷天线 `SLDA31-2R450G-S2TF` (`ANT1`, `C6807751`)
-- **屏幕接口**：板边 24-Pin 0.8mm 间距 ENIG 加长助焊指 (`J3`)（比 ZIF 版省去 `AFC24-S24FIA-00` 连接器与物料成本）
-- **背面测试点**：`B.Cu` 左上角避开 `ANT1` 净空区的 2×3 沉金测试点（`TP1..TP6`：`GND` / `3V3` / `EN` / `BOOT` / `5V` / `BAT`）
-- **配置共用一版 PCB（已移除 `Std`）**：
-  - **Pro 纯国产完整版** ([`BOM_JLCSMT_Pro.csv`](BOM_JLCSMT_Pro.csv) / [`BOM_SZLCSC_Pro.csv`](BOM_SZLCSC_Pro.csv))：BOM 已全面切换纯国产件（`FSV8023` NFC `C19192099`、`CW2015CHBD` 电量计 `C881838`、`QMI8658A` 6 轴 `C3021082`、`CHT40MEMS` `C54305346`、`LTR-303ALS-01` 光照 `C364577`、`BM8563EHA` RTC `C21390375`、`TSC4A` 侧按 `C2906284`、`TYPE-C16PIN` `C393939` 等）。
-  - **Lite 精简版** ([`BOM_JLCSMT_Lite.csv`](BOM_JLCSMT_Lite.csv) / [`BOM_SZLCSC_Lite.csv`](BOM_SZLCSC_Lite.csv))：同板裁去传感器/RTC/NFC 芯片，采用低成本分压采样。
-  - ⚠️ **PCB 同步提醒**：新器件封装/外围待下周按 [`../PCB_TODO.md`](../PCB_TODO.md) 更新 PCB/Gerber/`.epro2` 后再行打板。
-- **DRC 状态**：[`drc_solder.json`](drc_solder.json) 已通过 `kicad-cli pcb drc --refill-zones --schematic-parity` 检查，**`Violations=0, Unconn=0, Errors=0, Parity=0`**。
+- **板卡尺寸**：`65.15 × 30.75 mm`（4 层板 `0.8 mm` 厚，推荐 `JLC04081H-7628` 免费叠层；50Ω 射频线宽已按 `0.8mm` 叠层收窄至 `0.18 mm`，全板过孔盖油 `0.50 / 0.30 mm`）
+- **核心器件与特性**：与 `pcb_zif` 完全一致（`ESP32-C6FH8/FH4`、`CW2217BAAD 0x64` 悬空 EP + 无交叉开尔文 `R_SNS 10mΩ`、`NT3H2111W0FHKH 0x55`、`QMI8658A 0x6B` 4+3+4+3 `Bosch_LGA-14_3x2.5mm_P0.5mm`、`AW9523BTQR 0x5B`、`MLT-5020` 蜂鸣器、`LCM0720A3134F` 马达、`TP4057`、`MSK12C02`、`TSC4A`、`GT-TC024S`、`BM8563EHA` 常供 `VDD_RTC`、`CHT40MEMS`、`LTR-303ALS-01`、`TP1..TP8`）
+- **配置与 BOM**：
+  - **Pro** ([`BOM_SZLCSC_Pro.csv`](BOM_SZLCSC_Pro.csv) / [`BOM_JLCSMT_Pro.csv`](BOM_JLCSMT_Pro.csv))：**55 行 / 119 颗**（`CPL_JLCSMT_Pro.csv` / `CPL_JLCSMT.csv`：**118 颗**，排除手焊 `M1`）
+  - **Lite** ([`BOM_SZLCSC_Lite.csv`](BOM_SZLCSC_Lite.csv) / [`BOM_JLCSMT_Lite.csv`](BOM_JLCSMT_Lite.csv))：**44 行 / 98 颗**（`CPL_JLCSMT_Lite.csv`：**98 颗**）
+- **验证状态**：KiCad 10 + FreeRouting 实测 **`Unconnected=0, Errors=0, Parity=0, Violations/Warnings=0`**；[`../eda_pro/epd213_c6_solder_EasyEDA_Pro_Import.zip`](../eda_pro/epd213_c6_solder_EasyEDA_Pro_Import.zip) 实测 **`SCH ERC=0, DRC Unconn=0, Errors=0`**。
 
 ---
 
@@ -22,11 +19,12 @@
 
 | 文件 / 目录 | 说明 |
 | :--- | :--- |
-| [`epd213_c6_solder.kicad_pcb`](epd213_c6_solder.kicad_pcb) / [`.kicad_pro`](epd213_c6_solder.kicad_pro) / [`.kicad_sch`](epd213_c6_solder.kicad_sch) | KiCad 工程源码 |
-| [`epd213_c6_solder.epro2`](epd213_c6_solder.epro2) | **嘉立创 EDA 专业版直接可用工程（推荐领券下单）**：已补全 `J1`/`SW1` 共 4 颗 NPTH 定位孔、合并闭合板框并排除 `TP*`/`J3` 非物料 |
-| [`BOM_JLCSMT_Pro.csv`](BOM_JLCSMT_Pro.csv) / [`BOM_JLCSMT_Lite.csv`](BOM_JLCSMT_Lite.csv) | 嘉立创 SMT 物料清单（Pro 纯国产旗舰 / Lite 精简） |
-| [`BOM_SZLCSC_Pro.csv`](BOM_SZLCSC_Pro.csv) / [`BOM_SZLCSC_Lite.csv`](BOM_SZLCSC_Lite.csv) | 立创商城配单表（UTF-8 BOM，手焊采买直传零报错） |
-| [`CPL_JLCSMT.csv`](CPL_JLCSMT.csv) | 嘉立创 SMT 贴片坐标 |
+| [`epd213_c6_solder.kicad_pcb`](epd213_c6_solder.kicad_pcb) / [`.kicad_pro`](epd213_c6_solder.kicad_pro) / [`.kicad_sch`](epd213_c6_solder.kicad_sch) | KiCad 10 工程源码 |
+| [`../eda_pro/epd213_c6_solder_EasyEDA_Pro_Import.zip`](../eda_pro/epd213_c6_solder_EasyEDA_Pro_Import.zip) | **嘉立创 EDA 专业版 KiCad-8 导入包（领券下单推荐）** |
+| [`epd213_c6_solder.epro2`](epd213_c6_solder.epro2) | ⚠️ 旧版档案（改版前导出），**切勿直接用于新版下单** |
+| [`BOM_JLCSMT_Pro.csv`](BOM_JLCSMT_Pro.csv) / [`BOM_JLCSMT_Lite.csv`](BOM_JLCSMT_Lite.csv) | 嘉立创 SMT 物料清单（Pro 含手焊 `M1`，贴片时跳过 `M1`） |
+| [`BOM_SZLCSC_Pro.csv`](BOM_SZLCSC_Pro.csv) / [`BOM_SZLCSC_Lite.csv`](BOM_SZLCSC_Lite.csv) | 立创商城配单表（UTF-8 BOM） |
+| [`CPL_JLCSMT.csv`](CPL_JLCSMT.csv) / [`CPL_JLCSMT_Pro.csv`](CPL_JLCSMT_Pro.csv) / [`CPL_JLCSMT_Lite.csv`](CPL_JLCSMT_Lite.csv) | 嘉立创 SMT 贴片坐标（`CPL_JLCSMT.csv` 等价于 Pro 118 颗） |
 | [`Gerber_PCB_solder.zip`](Gerber_PCB_solder.zip) / [`gerber/`](gerber/) | 一键下单 4 层 Gerber + 钻孔文件 |
-| [`epd213_c6_solder.zip`](epd213_c6_solder.zip) | KiCad / 嘉立创 EDA 专业版完整工程打包（含源码 + Gerber + BOM/CPL） |
-| [`../stl/case_front_solder.stl`](../stl/case_front_solder.stl) | 配套 21.4mm 宽直焊排线折弯槽专用前壳 |
+| [`epd213_c6_solder.zip`](epd213_c6_solder.zip) | KiCad 完整工程打包 |
+| [`../stl/case_front_solder.stl`](../stl/case_front_solder.stl) | 配套直焊版专用前壳 |

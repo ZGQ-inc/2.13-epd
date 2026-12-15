@@ -12,38 +12,40 @@ hardware/
 ├── BOM.md                     # 核心物料选型与立创元器件清单
 ├── PRICE_REFERENCE.md         # 顶配 (Pro) 硬件成本与单套采购参考价格 (含逐行 BOM 报价)
 ├── PCB_TODO.md                # 下周 PCB 封装/原理图/外壳同步改版精确尺寸清单
-├── pcb_zif/                   # ZIF 翻盖座主控板工程 (0.5mm 24P ZIF，适配 HINK-E0213A07-A1 等)
+├── pcb_zif/                   # ZIF 翻盖座主控板工程 (0.5mm 24P ZIF, DRC 0/0/0/0)
 │   ├── README.md
 │   ├── epd213_c6_zif.kicad_{pcb,pro,sch,prl}
-│   ├── BOM_JLCSMT_{Pro,Lite}.csv / BOM_SZLCSC_{Pro,Lite}.csv / CPL_JLCSMT.csv
-│   ├── drc_zif.json           # KiCad DRC 验证报告
-│   ├── epd213_c6_zif.epro2    # 嘉立创 EDA 专业版直开工程 (下周重编后同步导出)
+│   ├── BOM_JLCSMT_{Pro,Lite}.csv / BOM_SZLCSC_{Pro,Lite}.csv / CPL_JLCSMT*.csv
+│   ├── drc_zif.json           # KiCad DRC 验证报告 (Unconn=0, Errors=0, Parity=0)
+│   ├── epd213_c6_zif.epro2    # 旧版档案 (请改用 ../eda_pro/ 导入包下单)
 │   ├── Gerber_PCB_zif.zip     # 一键下单 Gerber 压缩包
 │   └── gerber/                # 完整 Gerber + 钻孔文件
-├── pcb_solder/                # 直焊金手指主控板工程 (0.8mm 24P ENIG，适配 HINK-E0213A41-FPC 等)
+├── pcb_solder/                # 直焊金手指主控板工程 (0.8mm 24P ENIG, DRC 0/0/0/0)
 │   ├── README.md
 │   ├── epd213_c6_solder.kicad_{pcb,pro,sch,prl}
-│   ├── BOM_JLCSMT_{Pro,Lite}.csv / BOM_SZLCSC_{Pro,Lite}.csv / CPL_JLCSMT.csv
-│   ├── drc_solder.json        # KiCad DRC 验证报告 (Unconn=0, Errors=0)
-│   ├── epd213_c6_solder.epro2 # 嘉立创 EDA 专业版直开工程 (已修复 NPTH/板框/BOM，可领 EDA 优惠券)
+│   ├── BOM_JLCSMT_{Pro,Lite}.csv / BOM_SZLCSC_{Pro,Lite}.csv / CPL_JLCSMT*.csv
+│   ├── drc_solder.json        # KiCad DRC 验证报告 (Unconn=0, Errors=0, Parity=0)
+│   ├── epd213_c6_solder.epro2 # 旧版档案 (请改用 ../eda_pro/ 导入包下单)
 │   ├── Gerber_PCB_solder.zip  # 一键下单 Gerber 压缩包
 │   └── gerber/                # 完整 Gerber + 钻孔文件
-├── nfc_fpc/                   # 独立 2 层 NFC 柔性天线 FPC (47.0 × 30.0 × 0.12 mm)
+├── nfc_fpc/                   # 独立 2 层 NFC 柔性天线 FPC (47.0 × 25.0mm + 5mm 尾, 2×3T 适配 NT3H2111)
 │   ├── README.md
 │   ├── nfc_antenna_213.kicad_{pcb,pro,prl}
 │   ├── drc_nfc_fpc.json       # KiCad DRC 验证报告 (Unconn=0, Errors=0)
-│   ├── nfc_antenna_213.epro2  # 嘉立创 EDA 专业版直开工程 (已恢复 2L PI 叠层 + 背面 0.20mm PI 补强)
+│   ├── nfc_antenna_213.epro2  # 旧版档案 (2026-12-09 2×4T，请改用 eda_pro/ 导入包)
 │   ├── Gerber_NFC_FPC.zip     # 一键下单 Gerber 压缩包
 │   └── gerber/                # 完整 Gerber + Stiffener + 钻孔文件
-├── stl/                       # 8 个直接切片打印的水密 STL (watertight=True)
+├── eda_pro/                   # KiCad 8 清洗兼容 EasyEDA Pro 导入包 (ZIF/Solder/NFC FPC 均 ERC=0/DRC=0)
+├── stl/                       # 9 个直接切片打印的水密 STL (watertight=True)
 │   ├── case_front_zif.stl     # ZIF 版前壳 (14.4mm FPC 弯折槽，对称圆弧下沉 LTR-303ALS-01 光窗)
 │   ├── case_front_solder.stl  # 直焊版前壳 (21.4mm FPC 弯折槽，其余结构同 ZIF)
-│   ├── case_back_standard.stl # 标准超薄后盖 (适配 303040 400mAh 电池，整机 10.85mm)
-│   ├── case_back_longlife.stl # 长续航加厚后盖 (适配 603040 800mAh 电池，整机 13.85mm)
+│   ├── case_back_standard.stl # 标准超薄后盖 (适配 303040，内侧 NFC 槽 + M1 压紧突起，整机 10.95mm)
+│   ├── case_back_longlife.stl # 长续航加厚后盖 (适配 603040，内侧 NFC 槽 + M1 压紧突起，整机 13.95mm)
 │   ├── button_cap_func.stl    # SW2 / SW3 圆润弧顶微动键帽 (需打印 ×2)
-│   ├── switch_cap_slim.stl    # SW1 电源拨动开关滑帽 (圆润弧顶)
+│   ├── switch_cap_slim.stl    # SW1 MSK12C02 (1.0–1.5mm 柄公差适配) 电源拨动开关滑帽
 │   ├── lanyard_pin.stl        # 沙漏型防滑挂绳限位销 (侧面齐平卡槽安装，防晃动)
-│   └── light_pipe_rgb.stl     # LED1 (SK6805 RGB) 圆形卡入式导光柱 (须透明 PETG 打印)
+│   ├── light_pipe_rgb.stl     # LED1 (SK6805 RGB) 圆形卡入式导光柱 (须透明 PETG 打印)
+│   └── light_pipe_aux.stl     # C 口旁 LED2~LED5 四色辅助灯导光条 (须透明 PETG 打印)
 ├── 3d_models/                 # 8 个壳体零件 STEP 与 components/ 元件 STEP/WRL 库
 └── renders/                   # PCB / NFC FPC / 3D 装配与空间干涉检查渲染图
 ```
@@ -55,7 +57,7 @@ hardware/
 1. **双主控接口可选**：
    - [`pcb_zif/`](pcb_zif/README.md)：板载 0.5mm 间距 24-Pin 双面接触 ZIF 翻盖座（`AFC24-S24FIC-00`），适合直接插拔常见 0.5mm 排线 2.13" 墨水屏。
    - [`pcb_solder/`](pcb_solder/README.md)：顶部边缘提供 0.8mm 间距 24-Pin 沉金焊接金手指，适配 `HINK-E0213A41-FPC` 等 0.8mm 排线拆机屏，无需转接板。
-   - **Pro / Lite 双配置共板（已取消 `Std`）**：两个版本支持全新纯国产降本 **Pro**（`FSV8023` NFC + `CW2015CHBD` 电量计 + `QMI8658A` + `CHT40MEMS` + `LTR-303ALS-01` + `BM8563EHA` + `TSC4A` + 顺络天线 + 首韩 Type-C）与精简 **Lite** 方案；**BOM CSV 已更新，下周按 [`PCB_TODO.md`](PCB_TODO.md) 同步更新 KiCad PCB/原理图/外壳与 `.epro2` 后方可下单打板**。
+   - **Pro / Lite 双配置共板（已取消 `Std`）**：最新生产工程已全面升级为 **`CW2217BAAD` (`0x64`) + `NT3H2111W0FHKH` (`0x55`) + `QMI8658A` (`0x6B`, 4+3+4+3) + `MLT-5020` + `LCM0720A3134F` + `AW9523BTQR` (`0x5B`) + `TP4057`**，ZIF / Solder / NFC FPC 全部验证 **`DRC=0 / Unconn=0 / Parity=0 / ERC=0`**，详见 [`eda_pro/`](eda_pro/)。
 2. **独立双 32.768kHz 晶振设计**：板载主晶振 `Y1` (40MHz) 与两颗 32.768kHz 晶振 **`Y_C6`（ESP32-C6RTC 低功耗时钟）+ `Y2`（`PCF8563T` 外置精准 RTC）**。
 3. **B.Cu 背面测试点阵**：主板背面左上角（远离右上角 `ANT1` 陶瓷天线净空区）预留 2×3 沉金测试焊盘 `TP1..TP6`（`GND`, `3V3`, `EN`, `BOOT`, `5V`, `BAT`）。
 4. **结构与光学细节**：
@@ -124,6 +126,6 @@ hardware/
 
 ## 🚀 嘉立创 EDA / 打板入口
 
-- **EDA 专业版领券下单**：用嘉立创 EDA 专业版直接打开 [`epd213_c6_zif.epro2`](pcb_zif/epd213_c6_zif.epro2)、[`epd213_c6_solder.epro2`](pcb_solder/epd213_c6_solder.epro2) 或 [`nfc_antenna_213.epro2`](nfc_fpc/nfc_antenna_213.epro2)。
+- **EDA 专业版领券下单（最新推荐）**：请将 [`eda_pro/epd213_c6_zif_EasyEDA_Pro_Import.zip`](eda_pro/epd213_c6_zif_EasyEDA_Pro_Import.zip)、[`eda_pro/epd213_c6_solder_EasyEDA_Pro_Import.zip`](eda_pro/epd213_c6_solder_EasyEDA_Pro_Import.zip) 或 [`eda_pro/nfc_antenna_213_EasyEDA_Pro_Import.zip`](eda_pro/nfc_antenna_213_EasyEDA_Pro_Import.zip) 导入嘉立创 EDA 专业版下单（旧版 `.epro2` 档案已过期，**切勿直接用于新版下单**）。
 - **需要二次修改版图**：可使用各目录下打包好的 KiCad 完整工程 ZIP（[`epd213_c6_zif.zip`](pcb_zif/epd213_c6_zif.zip)、[`epd213_c6_solder.zip`](pcb_solder/epd213_c6_solder.zip)、[`nfc_antenna_213.zip`](nfc_fpc/nfc_antenna_213.zip)）。
 - **免打开 EDA 直接上传**：各版本目录下的 `Gerber_PCB_*.zip` 与 `Gerber_NFC_FPC.zip` 可直接上传嘉立创计价下单（注意跳过优惠券报错 `-27`，并搭配 `BOM_*.csv` + `CPL_JLCSMT.csv` 贴片）。

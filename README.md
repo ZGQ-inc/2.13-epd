@@ -98,7 +98,7 @@
 
 ## 📋 硬件物料清单 (BOM)
 
-关于全部 **Pro (纯国产平替全功能) / Lite (极简)** 版本贴片器件的型号、封装、嘉立创 LCSC 物料编号（含 Pro `ESP32-C6FH8` / Lite `ESP32-C6FH4`、`FSV8023`、`CW2015CHBD`、`CHT40MEMS`、`TSC4A`、`SLDA31` 等）、**ESP32-C6FH8/FH4 QFN-32 全部 22 路 GPIO 无冲突分配表**以及电池尺寸选型对照，请直接参阅单一事实来源文档与改版任务书：
+关于全部 **Pro / Lite** 版本贴片器件的型号、封装、LCSC 物料编号（`ESP32-C6FH8/FH4`、`CW2217BAAD`、`NT3H2111W0FHKH`、`QMI8658A`、`MLT-5020`、`LCM0720A3134F`、`AW9523BTQR`、`TP4057`、`CHT40MEMS`、`TSC4A`、`SLDA31` 等）、**ESP32-C6FH8/FH4 QFN-32 全 22 路 GPIO 无冲突分配表**及电池尺寸选型对照，请直接参阅单一事实来源文档与进度清单：
 
 > [!IMPORTANT]
 > **进度提示**：`BOM_JLCSMT_{Pro,Lite}.csv` 与 `BOM_SZLCSC_{Pro,Lite}.csv` 已按纯国产降本方案更新并推送；对应的 KiCad 原理图/PCB 新封装与外壳开窗同步改版清单见 [`hardware/PCB_TODO.md`](hardware/PCB_TODO.md)（计划下周重编 PCB/Gerber/STL）。
@@ -143,7 +143,7 @@
 
 ## ✅ 自动化验证与生产文件状态
 
-- **`pcb_zif` / `pcb_solder`**：已移除 `Std` 档位并完成 `BOM_JLCSMT_{Pro,Lite}.csv` / `BOM_SZLCSC_{Pro,Lite}.csv` 纯国产化更新；下周将按 [`hardware/PCB_TODO.md`](hardware/PCB_TODO.md) 同步更新 KiCad PCB 封装、Gerber、`.epro2` 与 3D 渲染图后重新执行 DRC 全绿验证。
+- **`pcb_zif` / `pcb_solder` / `nfc_fpc`**：已全部升级至 `CW2217BAAD` / `NT3H2111W0FHKH` / `QMI8658A (4+3+4+3)` / `MLT-5020` / `AW9523BTQR` / `TP4057` 并通过 KiCad 10 + FreeRouting 全绿验证（`Unconn=0, Errors=0, Parity=0, Warnings=0`）；领券下单请导入 `hardware/eda_pro/` 下三份 KiCad-8 兼容压缩包（旧 `.epro2` 已过期）。
 - **`nfc_fpc`**：KiCad 10 DRC 全绿零违规（**`Unconnected: 0 | Errors: 0 | Violations: 0`**），已生成 [`Gerber_NFC_FPC.zip`](hardware/nfc_fpc/Gerber_NFC_FPC.zip)。
 - **`hardware/stl` & `3d_models`**：8 个 `.stl` / `.step` 实体（含 `lanyard_pin`、`light_pipe_rgb` 及双款带 `27×27×0.45 mm` 后盖 NFC 贴纸下沉槽的背壳）全部通过 `trimesh` 水密检验（`watertight=True`）及空间对齐审计。
 - **工程与 EDA 直开工程包**：各板卡均提供可直接打开领券下单的嘉立创 EDA 专业版工程（[`epd213_c6_zif.epro2`](hardware/pcb_zif/epd213_c6_zif.epro2)、[`epd213_c6_solder.epro2`](hardware/pcb_solder/epd213_c6_solder.epro2)、[`nfc_antenna_213.epro2`](hardware/nfc_fpc/nfc_antenna_213.epro2)），以及包含源码与生产包在内的 KiCad 工程 ZIP（[`epd213_c6_zif.zip`](hardware/pcb_zif/epd213_c6_zif.zip)、[`epd213_c6_solder.zip`](hardware/pcb_solder/epd213_c6_solder.zip)、[`nfc_antenna_213.zip`](hardware/nfc_fpc/nfc_antenna_213.zip)）。

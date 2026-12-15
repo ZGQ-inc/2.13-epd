@@ -1,7 +1,6 @@
 # 2.13-EPD 硬件改版规格与待办清单 (`PCB_TODO`)
 
-> **当前进度**：已删除 `Std` 档位；`BOM_JLCSMT_{Pro,Lite}.csv` 与 `BOM_SZLCSC_{Pro,Lite}.csv` 已全部切换为纯国产降本料号（仅 `U8` 保留光宝 `LTR-303ALS-01`、`U1` 保留 `ESP32-C6FH8`/`FH4`、`U6` 保留 `QMI8658A`）。  
-> **下周任务**：按以下经原厂 PDF 实测核验的封装坐标、电路改动与外壳尺寸，更新 `scripts/sch_builder.py`、`scripts/build_213epd_pcbs.py`、`scripts/build_3d_components.py`、`scripts/build_213_enclosure_freecad.py`、`scripts/export_eda_pro.py`，重新生成 ZIF/Solder 两块 PCB、Gerber、STL、`.epro2` 与渲染图并跑通 KiCad DRC/ERC 全绿。
+> **当前进度（2026-12-16）**：✅ **ZIF、Solder、NFC FPC、EasyEDA Pro KiCad-8 导入包、9 件水密 STL、全套 BOM/CPL 与文档全部验证全绿**。`pcb_zif` 与 `pcb_solder` 实测 **`Unconnected=0, Errors=0, Parity=0, Total Violations/Warnings=0`**；`nfc_fpc` 实测 **`Unconn=0, Violations=0`**；三份 `eda_pro/` 导入包均 **`ERC=0 / DRC Unconn=0, Errors=0`**。仅剩实物收货后的焊接/射频/装机测验。
 
 ---
 
@@ -74,3 +73,25 @@
      - **`U6 QMI8658A` (`U6.1 SA0=VCC_3V3`)**：实为 **`0x6A`**（同步修正 `hardware/BOM.md` 里的 `0x6B` 笔误）；`U7 CHT40MEMS` (`0x44`, `0xFD`)、`U8 LTR-303ALS-01` (`0x29`)、`U9 BM8563EHA` (`0x51`) 均与开源驱动高度兼容；
    - **供电域、待机漏电与控制权通查**：按本次 `U9` RTC 与 `3.98` LED 类比经验，逐颗核对全板器件供电域（`VCC_3V3` / `VCC_SYS` / `BAT_RAW` / `RGB_VDD`）是否受 `SW1` 正确控制或误关断，确认无外设反向漏电（`D2`/`U10`/`U4`）、无“不受 MCU 控制且不可关断的常亮/无效指示灯”，并复核 `2.13` 全系 `LP_IO` 唤醒源（`GPIO2/3/5/6/7`）与 `BOOT/I2C` 隔离正常。
    - **全元件规格与空间 3D 匹配核验**：对照所有原厂器件规格书逐一复核引脚定义、供电耐压、I2C 地址与 Strapping 上下拉阻值；在生成最终 Gerber/STL 前，按真实 3D 模型尺寸完整核验 **全套外壳与板载全部元件的空间包络匹配（零碰撞/公差余量）**。
+
+---
+
+## 4. 2026-12-14 本轮实施实时进度与待完成任务 (`TODO`)
+
+### 已完成 (`[x]`)
+- [x] **`M1` 币型震动马达 3D 模型生成与脚本接入**：通过 `build_3d_components.py` 导出 `Motor_LCM0720_C2895081.step/.wrl` 并挂载到 `build_213epd_pcbs.py`。
+- [x] **`SW1` 拨动开关在原理图/PCB 脚本中还原为 `MSK12C02` (`C431540`)**：`sch_builder.py` 与 `build_213epd_pcbs.py` 已改回现货 `MSK12C02` 焊盘与 `1=VCC_SYS_IN / 2=U5_EN / 3=GND` 导通方向，更新 `SW1.2` 预出线 (`17.75, 3.75`)。
+- [x] **PCB 规则与外审工程修改入脚本（待出板运行验证）**：`RF_ANT`/`RF_NODE1` 预走线按 0.8mm 4 层板 (`JLC08161H`) 收窄至 `0.18mm` (50Ω)、全板过孔开启 `(tenting (front yes) (back yes))`、规则收紧至 `min_clearance=0.11 / min_hole_clearance=0.20`、`J1.SH3/SH4` 缩至 `1.45mm`、`LED2..5` 间距放宽 (`1.70mm` 步距)、`U7` 隔热禁铺铜、修复正面丝印贴边/遮挡（`C11..14` 横排、字高 `>=0.70mm`、`U8: LTR-303ALS-01` 位号勘误）。
+- [x] **FreeRouting 2.13 并行构建与内层锁死修复**：启用 `ProcessPoolExecutor` 并行处理 `zif` + `solder`、使用 `(circuit (use_layer F.Cu B.Cu))` 锁定内层并清理全板 `wire_keepout`（避免阻塞打孔换层）、统一 `GetTracks()` 单次快照防 KiCad 10 SWIG 报错。
+- [x] **FreeCAD 2.13 外壳全部重建与 3D 检验通过**：`case_back_standard.stl` / `case_back_longlife.stl` 的 **`27×27×0.45mm` 廉价 NFC 贴片槽已迁入内侧**（保留 `1.00mm` 外底壁）；`SW1` 按 `MSK12C02` 及 `1.0–1.5mm` 拨柄公差重修槽位与 `switch_cap_slim.stl`；前壳升级 **`LED1`/`U8` 独立贴合遮光仓 + `U7` 朝南错位透气槽（`错位凹槽`）** + `C34/C30` 盲孔；`LED2..5` 升级 `0.70mm` 隔墙遮光仓与单通道 `light_pipe_aux.stl`；全部 9 件 STL 水密性 `watertight=True`，已生成 `spatial_audit_stack.png` 与 `enclosure_3d_preview.png`。
+
+### 全部已完成 (`[x]`)
+- [x] **振动马达 `M1` 维持 `LCM0720A3134F` (`C2895081`) 并贴装于 `J2` 旁 + 移除 `PAD_BAT` + 外壳压紧突起联动改造**：已完成 `sch_builder.py`、`build_213epd_pcbs.py`（移除 `PAD_BAT1/2` 与白圆柱模型、`M1` 纳入 `BOM_JLCSMT` 并剔除出 `CPL`）、`build_213_enclosure_freecad.py`（`standard`/`longlife` 增加悬臂压紧突起）与 `verify_213epd_all.py` STL/空间验证。
+- [x] **电量计 `U4` 升级为 `CW2217BAAD` (`C5203993`, 赛微) 并经原厂 PDF 修正 EP 与开尔文采样**：核验赛微 `CW2217BAAD-DS V1.0`，`DFN-12 (4.0×2.5mm)`、`0x64`、**`EP Pin 13` 改设 `no_connect` 悬空**；`R_SNS = 10mΩ` (`C51934131`)、`TH_FG = 10k B3435` (`C209959`)，`U4.7 (CSP)` 经 `y=23.50` 通道与 `U4.8 (CSN)` 实现无交叉开尔文采样。
+- [x] **蜂鸣器 `BZ1` 替换为 `MLT-5020` (`C94598`, 江苏华能)**：已重排坐标并 `rot=180°`（`+` 对齐 `VCC_3V3` 右上角，`D_BZ` 方向核验正确），生成 3D 模型并更新外壳声孔。
+- [x] **NFC 芯片 `U10` 替换为 `NT3H2111W0FHKH` (`C710403`, NXP) + 重调 `2.13` NFC FPC 为 `2×3` 匝**：`XQFN-8`, `0x55`, `Ci=50pF`, 中心块禁焊，移除 `C_NFC`；`nfc_antenna_213` 为 `43.4×21.4mm 2L×3T (L≈2.54µH, f0≈13.59MHz @ 54pF)`，实测 `Unconn=0, Violations=0`。
+- [x] **原厂 PDF 芯片级终检与修复**：
+  - `ESP32-C6` QFN-32 引脚 `18–28` 修正：`21=UART0_TX, 22=UART0_RX, 27=RGB_DIN, 28=AW_RSTN`；
+  - `QMI8658A` (`U6`, `C3021082`) 修正为 4+3+4+3 `Bosch_LGA-14_3x2.5mm_P0.5mm`（`SA0=GND → 0x6B`），并收紧 Pin 1 丝印避开 `Q_CHG_DIS.1`；
+  - 修复 `sch_builder.py` `QMI8658C` 符号单元名前缀报错；核验 `AW9523B (0x5B)` 内部 `100kΩ` 下拉保持 `ISTB=0.1µA`。
+- [x] **FreeRouting（6 线程，顺序构建）+ 双板全绿 + EasyEDA Pro 导入包 + 渲染与文档同步**：`zif`（99.7s）与 `solder`（142.7s）均 **`Unconn=0, Errors=0, Parity=0, Warnings=0`**；生成 `CPL_JLCSMT_{Pro,Lite}.csv` 与 `CPL_JLCSMT.csv`（Pro）、三份 `eda_pro/` 导入包（`ERC=0 / DRC=0`）、9 件水密 STL、`verify_213epd_all.py`、15 套合并 BOM（`63 SKUs / 1,795 pcs / 0 diffs`）及全套文档更新。
