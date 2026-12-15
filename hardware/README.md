@@ -32,7 +32,7 @@ hardware/
 │   ├── README.md
 │   ├── nfc_antenna_213.kicad_{pcb,pro,prl}
 │   ├── drc_nfc_fpc.json       # KiCad DRC 验证报告 (Unconn=0, Errors=0)
-│   ├── nfc_antenna_213.epro2  # 旧版档案 (2026-12-09 2×4T，请改用 eda_pro/ 导入包)
+│   ├── nfc_antenna_213.epro2  # 最新直开工程 (2026-12-16，已含底层 0.20mm PI 补强)
 │   ├── Gerber_NFC_FPC.zip     # 一键下单 Gerber 压缩包
 │   └── gerber/                # 完整 Gerber + Stiffener + 钻孔文件
 ├── eda_pro/                   # KiCad 8 清洗兼容 EasyEDA Pro 导入包 (ZIF/Solder/NFC FPC 均 ERC=0/DRC=0)
@@ -128,6 +128,6 @@ hardware/
 
 ## 🚀 嘉立创 EDA / 打板入口
 
-- **EDA 专业版领券下单（最新推荐）**：主板可直接打开 [`pcb_zif/epd213_c6_zif.epro2`](pcb_zif/epd213_c6_zif.epro2) / [`pcb_solder/epd213_c6_solder.epro2`](pcb_solder/epd213_c6_solder.epro2)（2026-12-16，已同步新丝印与 4 层覆铜）；`nfc_antenna_213.epro2` 仍待更新为底层 `0.20mm PI` 补强，FPC 暂请导入 [`eda_pro/nfc_antenna_213_EasyEDA_Pro_Import.zip`](eda_pro/nfc_antenna_213_EasyEDA_Pro_Import.zip) 后手动添加底层补强再下单。
+- **EDA 专业版领券下单（最新推荐）**：三块板卡均已提供校验通过的 2026-12-16 直开 `.epro2` 工程——[`pcb_zif/epd213_c6_zif.epro2`](pcb_zif/epd213_c6_zif.epro2)、[`pcb_solder/epd213_c6_solder.epro2`](pcb_solder/epd213_c6_solder.epro2)（均含最新丝印与重建完成的 4 层铺铜）及 [`nfc_fpc/nfc_antenna_213.epro2`](nfc_fpc/nfc_antenna_213.epro2)（已含 `Bottom Stiffener Layer` `0.20mm PI` 补强），可直接打开领券下单。
 - **需要二次修改版图**：可使用各目录下打包好的 KiCad 完整工程 ZIP（[`epd213_c6_zif.zip`](pcb_zif/epd213_c6_zif.zip)、[`epd213_c6_solder.zip`](pcb_solder/epd213_c6_solder.zip)、[`nfc_antenna_213.zip`](nfc_fpc/nfc_antenna_213.zip)）。
 - **免打开 EDA 直接上传**：各版本目录下的 `Gerber_PCB_*.zip` 与 `Gerber_NFC_FPC.zip` 可直接上传嘉立创计价下单（注意跳过优惠券报错 `-27`，并搭配 `BOM_*.csv` + `CPL_JLCSMT.csv` 贴片）。

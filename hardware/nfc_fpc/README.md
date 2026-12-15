@@ -22,7 +22,7 @@
 | :--- | :--- |
 | [`nfc_antenna_213.kicad_pcb`](nfc_antenna_213.kicad_pcb) / [`.kicad_pro`](nfc_antenna_213.kicad_pro) | KiCad 10 (`20260206`) 原生工程文件 |
 | [`../eda_pro/nfc_antenna_213_EasyEDA_Pro_Import.zip`](../eda_pro/nfc_antenna_213_EasyEDA_Pro_Import.zip) | **嘉立创 EDA 专业版 KiCad-8 导入包（领免费券推荐）**：`DRC Unconn=0, Errors=0`；导入后请将 `User.1` 补强设至 `Bottom Stiffener Layer (0.20mm PI)`（`P1` 金手指在 Top 层）并确认 `Polyimide 0.12mm` |
-| [`nfc_antenna_213.epro2`](nfc_antenna_213.epro2) | ⚠️ **旧版档案（2026-12-09）**：为旧 `2 × 4` 匝高感值线圈，**切勿直接用于下单** |
+| [`nfc_antenna_213.epro2`](nfc_antenna_213.epro2) | ✅ **最新直开工程（2026-12-16）**：已配置 `0.12 mm` Polyimide 双层、`2×3` 匝天线及 **`Bottom Stiffener Layer` `0.20 mm PI` 补强**（与 `F.Cu` 金手指异面），可直接打开领券下单 |
 | [`Gerber_NFC_FPC.zip`](Gerber_NFC_FPC.zip) / [`gerber/`](gerber/) | 一键下单 2 层 FPC 纯净 10 文件 Gerber、PI 补强与钻孔文件 |
 | [`nfc_antenna_213.zip`](nfc_antenna_213.zip) | KiCad 完整工程打包 |
 

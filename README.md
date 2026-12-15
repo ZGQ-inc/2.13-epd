@@ -143,7 +143,7 @@
 
 ## ✅ 自动化验证与生产文件状态
 
-- **`pcb_zif` / `pcb_solder` / `nfc_fpc`**：已全部升级至 `CW2217BAAD` / `NT3H2111W0FHKH` / `QMI8658A (4+3+4+3)` / `MLT-5020` / `AW9523BTQR` / `TP4057` 并通过 KiCad 10 + FreeRouting 全绿验证（`Unconn=0, Errors=0, Parity=0, Warnings=0`）；主板领券下单可直接使用 2026-12-16 新版 `.epro2`（已含最新背面丝印与重建完成的 4 层铺铜）；`nfc_antenna_213.epro2` 仍待更新为底层 `0.20mm PI` 补强。
+- **`pcb_zif` / `pcb_solder` / `nfc_fpc`**：已全部升级至 `CW2217BAAD` / `NT3H2111W0FHKH` / `QMI8658A (4+3+4+3)` / `MLT-5020` / `AW9523BTQR` / `TP4057` 并通过 KiCad 10 + FreeRouting 全绿验证（`Unconn=0, Errors=0, Parity=0, Warnings=0`）；三份领券下单直开 `.epro2` 工程均已更新至 2026-12-16（主板已同步新丝印与 4 层铺铜，FPC 已内置底层 `0.20mm PI` 补强）。
 - **`nfc_fpc`**：KiCad 10 DRC 全绿零违规（**`Unconnected: 0 | Errors: 0 | Violations: 0`**），已生成 [`Gerber_NFC_FPC.zip`](hardware/nfc_fpc/Gerber_NFC_FPC.zip)。
 - **`hardware/stl` & `3d_models`**：8 个 `.stl` / `.step` 实体（含 `lanyard_pin`、`light_pipe_rgb` 及双款带 `27×27×0.45 mm` 后盖 NFC 贴纸下沉槽的背壳）全部通过 `trimesh` 水密检验（`watertight=True`）及空间对齐审计。
 - **工程与 EDA 直开工程包**：各板卡均提供可直接打开领券下单的嘉立创 EDA 专业版工程（[`epd213_c6_zif.epro2`](hardware/pcb_zif/epd213_c6_zif.epro2)、[`epd213_c6_solder.epro2`](hardware/pcb_solder/epd213_c6_solder.epro2)、[`nfc_antenna_213.epro2`](hardware/nfc_fpc/nfc_antenna_213.epro2)），以及包含源码与生产包在内的 KiCad 工程 ZIP（[`epd213_c6_zif.zip`](hardware/pcb_zif/epd213_c6_zif.zip)、[`epd213_c6_solder.zip`](hardware/pcb_solder/epd213_c6_solder.zip)、[`nfc_antenna_213.zip`](hardware/nfc_fpc/nfc_antenna_213.zip)）。
