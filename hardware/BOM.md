@@ -72,7 +72,7 @@
 | **`GPIO22`** | 27 | `RGB_DIN` | `SK6805-EC15` 单总线数据 |
 | **`GPIO23`** | 28 | `AW_RSTN` | `AW9523BTQR` 复位（无外下拉；芯片内部 `100kΩ` 下拉保持 `ISTB=0.1µA`） |
 
-> **AW9523BTQR (`U11`, `0x5B`) 扩展分配**：`P1_0 (1) = LED_W_K` · `P1_1 (2) = LED_B_K` · `P0_0 (5) = CHG_STAT_MCU` · `P0_1 (6) = FG_ALRT` · `P0_2 (7) = MOT_EN` · `P0_3 (8) = CHG_LED_OFF` · `P1_3 (14) = EPD_RST` · `P1_4 (15) = RGB_PWR_EN` · `P1_5 (16) = EPD_PWR_EN`。
+> **AW9523BTQR (`U11`, `0x5B`) 扩展分配**：`P1_0 (1) = LED_W_K` · `P1_1 (2) = LED_B_K` · `P0_0 (5) = CHG_STAT_MCU` · `P0_1 (6) = FG_ALRT` · `P0_2 (7) = MOT_EN` · `P0_3 (8) = CHG_LED_OFF` · `P1_4 (14) = EPD_RST` · `P1_5 (15) = RGB_PWR_EN` · `P1_6 (16) = EPD_PWR_EN`（`AD1=AD0=VCC` 时 `P1_0..P1_7` 上电默认为推挽高电平，保证屏幕与 RGB 默认断电）。
 
 ---
 
