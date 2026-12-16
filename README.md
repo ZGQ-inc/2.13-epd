@@ -1,8 +1,12 @@
 # 2.13" 墨水屏随身伴侣 · Open 2.13" E-Badge (`ESP32-C6`)
 
 <p align="center">
-  <img src="hardware/renders/pcb_zif_iso.png" width="410" alt="2.13英寸 ESP32-C6 ZIF 主板 3D 渲染">
-  <img src="hardware/renders/spatial_audit_stack.png" width="410" alt="2.13英寸 整机空间堆叠与外壳对齐审计图">
+  <img src="hardware/renders/product_spec_sheet.png" width="840" alt="2.13英寸 墨水屏随身伴侣 参数总览与正交三视图">
+</p>
+
+<p align="center">
+  <img src="hardware/renders/enclosure_b123d_assembled.png" width="420" alt="2.13英寸 产品多角度渲染">
+  <img src="hardware/renders/enclosure_b123d_exploded.png" width="420" alt="2.13英寸 爆炸装配分解图">
 </p>
 
 <p align="center">
@@ -31,16 +35,15 @@
    - 主频 `40 MHz ±10ppm` 晶振串接 `24 nH` 谐波抑制电感，配合 `CLCCL` 射频匹配与左上角 `RFANT3216120A5T` 全层禁铜净空区；同时将 `Y_C6` 与 `PCF8563T` (`Y2`) 两颗 `32.768 kHz` 晶振物理隔离解耦，避免共振停振风险。
 3. **屏幕背面超薄 `0.12 mm` NFC 天线 FPC（正面刷卡）**:
    - 配套独立设计双层 `47.0 × 25.0 mm`、4 匝/层 NFC 线圈 FPC，可连同 `0.10 mm` 抗金属铁氧体磁片直接贴合在墨水屏背面。
-   - 尾部弯折引线精准优化至 `5.0 mm`，**4 根 `0.50 mm` 独立镀金手指**直插主板底部 `J4` 卧贴座，与 `ST25DV04KC` 及 `NFC_GPO` 中断联动实现无线触碰唤醒。
-4. **物理零漏电供电架构 + 真 `JST SH 1.0mm` 电池座 + PCB 排线侧走线铣槽**:
-   - 电源链路包含 `USBLC6-2SC6` ESD 保护、`TP4054`（`~300 mA`）锂电充电、`AO3401A` 电源路径切换与 `ME6211C33M5G` 500 mA LDO。
-   - 电池接入采用 **JST `SM02B-SRSS-TB` (`J2`, `SH 1.0mm 2P`, LCSC `C160402`)**，位于主板正面左下角（朝向外侧 `-X_k`）；**PCB 在墨水屏 FPC 同侧（`X_k = 0`）直接内凹铣出阶梯缺口槽**（`ZIF` 退让 `3.20 mm`、`SOLDER` 排线段退让 `4.80 mm` / `J2` 段 `3.20 mm`，保留顶部完整板角定位耳），让屏幕 24P FPC 与电池引线直接在 PCB 轮廓槽内平顺折入背盖 `-0.50 mm` 走线槽，彻底免除硬边挤压。
-   - 拨动开关 `SW1` 可物理硬切断电池供电实现 **0 μA** 关断；底面（朝向正面前盖 `B.Cu`）同列集成 `SK6805-EC15`（`Q2` P-MOS 高端断电）、`LTR-303ALS-01` 数字环境光传感器与 **`SHT40-AD1B-R3` 温湿度传感器**，配合前盖独立传感开窗与 FR4 基板隔离彻底远离背面 ESP32-C6 / 电源芯片发热区；`SW2` 通过 `BAT54WS` 与 `SW3` 共用深睡唤醒并支持独立/组合多手势输入。
-   - **背面免拆机测试点位 (`B.Cu`)**：背面左上角天线净空区外侧排布 1 组 `2×3`（`2.54 mm` 间距，`Ø 1.00 mm` 沉金焊盘）测试点，引出 `GND`、`VCC_3V3 (3V3)`、`CHIP_PU (EN)`、`SW2_BOOT (BOOT)`、`VBUS (5V)` 与 `BAT_RAW (BAT)`，方便探针量测、夹具烧录与串口/电源排查。
-5. **极致窄边框、圆角 Type-C、顶边齐平防晃挂绳与免螺丝卡扣 3D 打印外壳**:
-   - 外轮廓收窄至 **`69.80 × 35.10 mm`**，取消独立亚克力罩与 M2 热熔铜螺母，通过 6 组悬臂卡扣实现前框与后盖直接咔哒咬合；前盖左侧边框竖向对齐安排 `LED1 圆形透明 PETG 导光柱孔（配卡装圆柱导光柱 light_pipe_rgb.stl） + LTR-303ALS-01 同心 R=0.54mm 曲面下沉露芯片大窗（2.56×2.56mm 完整露出 2.0×2.0mm 芯片） + SHT40 感温透气窗`。
-   - Type-C 口改为**贴合金属壳体的 XZ 圆角跑道形精密开口**（前沿壳壁精准收紧至 **`1.00 mm`**），并与圆润胶囊卵石弧顶化的 **`SW1 / SW2 / SW3`** 键帽及倒角背壳窗以及**顶边齐平跑道形挂绳孔 (`3.80 × 2.10 mm`, `Z_c = -2.40 mm`)** 成排对齐，触感圆润且外部零凸出挂耳。
-   - 挂绳采用**分体式「工字哑铃锁销」[`lanyard_pin.stl`](hardware/stl/lanyard_pin.stl)**：组装时先将挂绳穿过齐平挂绳孔、绕扣于销钉中心凹腰，压入背壳带预卡爪的哑铃沉槽，再合上前壳双压肋正交顶紧，`X/Y/Z` 三向锁死零晃动、抗拉不滑脱。
+   - 尾部弯折引线精准优化至 `5.0 mm`，**4 根 `0.50 mm` 独立镀金手指**直插主板底部 `J4` 卧贴座（适配 `0.30 mm` 厚度），与 **`NT3H2111W0FHKH` (`0x55`)** 及 `NFC_GPO` 中断联动实现无线触碰唤醒与无电 ISO 14443-A 直读。
+4. **硬件旁路供电 + `CW2217BAAD` 开尔文电量计 + PCB 排线侧走线铣槽**:
+   - 电源链路包含 `USBLC6-2SC6` ESD 保护、`TP4057 / LR4057` 锂电充电、**`D5 (MBR0540) + Q3 (AO3401A)` 硬件旁路供电（无电池可直开）**与 `ME6211C33M5G` 500 mA LDO。
+   - 电池接入采用 **`GT-A1002WRS-102SBT01` (`J2`, `SH 1.0mm 2P`, `C41431902`)**，位于主板正面左下角；**PCB 在墨水屏 FPC 同侧直接内凹铣出阶梯缺口槽**（`ZIF` 退让 `3.20 mm`、`SOLDER` 排线段退让 `4.80 mm`），让排线与电池线在板框内平顺折入背壳走线槽。
+   - 拨动开关 `SW1 (MSK12C02)` 控制 `U5_EN` 逻辑硬断电（关机仍可充电、`BAV70` 常供 `VDD_RTC`）；朝向正面前盖的 `B.Cu` 同列集成 `SK6805-EC15`（`Q2` 门控断电）、`LTR-303ALS-01` (`0x29`) 与 **`CHT40MEMS` (`0x44`)**，借 FR4 基板隔离背面发热；`SW2` 通过 `D2 (BAT54WS)` 解耦深睡唤醒并配 `SW3`、`SW4 (GT-TC024S)` 针孔复位。
+   - **背面免拆机测试点阵 (`B.Cu`)**：提供 **`TP1..TP8`** 沉金测试点（`GND / 3V3 / EN / BOOT / 5V / BAT / TX0 / RX0`），方便探针量测与串口救砖。
+5. **`build123d` 圆润窄边框、加高侧键、内置 NFC 槽与免螺丝 6 卡扣外壳**:
+   - 外轮廓 **`69.80 × 35.10 mm`**（前 `R0.80mm`、后 `R0.85mm` 圆角），通过 6 组悬臂卡扣实现双壳直扣；后盖**内侧**居中集成 **`27.0 × 27.0 × 0.45 mm` NFC 贴片槽**（无 FPC 时也可贴普通贴纸）与 `M1` 币型马达压紧凸台。
+   - Type-C 口改为贴合壳体的圆角跑道开口；`SW1` 改为垂直开口 U 型卡槽并与 `SW2 / SW3` 一并**垂直加高至 `1.82 mm`**，盲按手感清晰；顶边齐平跑道形挂绳孔配合工字哑铃锁销 [`lanyard_pin.stl`](hardware/stl/lanyard_pin.stl) 三向锁死且避让 `ANT1 ≥ 1.2 mm`。
 
 ---
 
@@ -103,7 +106,7 @@
 > [!IMPORTANT]
 > **进度提示**：`BOM_JLCSMT_{Pro,Lite}.csv` 与 `BOM_SZLCSC_{Pro,Lite}.csv` 已按纯国产降本方案更新并推送；对应的 KiCad 原理图/PCB 新封装与外壳开窗同步改版清单见 [`hardware/PCB_TODO.md`](hardware/PCB_TODO.md)（计划下周重编 PCB/Gerber/STL）。
 
-👉 **[硬件物料清单与 ESP32-C6 引脚分配总表 (`hardware/BOM.md`)](hardware/BOM.md)** · **[顶配 (`Pro`) 单套价格参考 (`hardware/PRICE_REFERENCE.md`)](hardware/PRICE_REFERENCE.md)**
+👉 **[PCB 与外壳设计巧思详析 (`hardware/DESIGN.md`)](hardware/DESIGN.md)** · **[硬件物料清单与引脚表 (`hardware/BOM.md`)](hardware/BOM.md)** · **[顶配 (`Pro`) 价格参考 (`hardware/PRICE_REFERENCE.md`)](hardware/PRICE_REFERENCE.md)**
 
 ---
 
@@ -112,18 +115,20 @@
 ### 1. 3D 打印参数推荐 ([`hardware/stl/`](hardware/stl/) · 可编辑 STEP 位于 [`hardware/3d_models/`](hardware/3d_models/))
 
 <p align="center">
-  <img src="hardware/renders/enclosure_3d_preview.png" width="560" alt="2.13英寸 全套 3D 打印外壳组件预览">
+  <img src="hardware/renders/enclosure_b123d_interior.png" width="430" alt="2.13英寸 内部结构与双版对比特写">
+  <img src="hardware/renders/enclosure_b123d_sections.png" width="430" alt="2.13英寸 精确剖面与间隙验证图">
 </p>
 
 | 打印部件 | 外观实测包络 (mm) | 推荐层高 | 填充率 | 支撑设置 | 打印朝向与配合提示 |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **`case_front_zif.stl`** / **`solder`** | `69.80 × 35.10 × 2.80` | 0.12 mm | 100% | 无需支撑 | 正面屏幕框朝下贴紧热床（配纹理 PEI 板可获磨砂面板质感；含对称 `R=0.54mm` 曲面下沉露芯片 `LTR-303ALS-01` 窗与 `LED1` 圆形导光柱沉孔） |
-| [`case_back_standard.stl`](hardware/stl/case_back_standard.stl) | `69.80 × 35.10 × 9.60` | 0.12 - 0.16 mm | 100% | 局部轻支撑 | 仅顶部 `Type-C` 圆角窗与侧键窗需局部树状支撑；内底含 `0.40 mm` 天线禁区棱与右侧排线面 `0.50 mm` 电池走线槽；外底居中集成 **`27.0 × 27.0 × 0.45 mm`（R2.0 mm / 0.25 mm 倒角）NFC 贴纸下沉槽**（兼配 Ø25 mm 圆贴与 25×25 mm 方贴） |
-| [`case_back_longlife.stl`](hardware/stl/case_back_longlife.stl) | `69.80 × 35.10 × 12.60` | 0.12 - 0.16 mm | 100% | 局部轻支撑 | 同上，对应加厚电池仓（适配 `603040 / 603048` 锂电），外底同样包含 `27.0 × 27.0 × 0.45 mm` NFC 贴纸下沉槽 |
-| **`switch_cap_slim.stl`** | `6.30 × 3.30 × 1.24` | 0.08 - 0.10 mm | 100% | 无需支撑 | `SW1` 圆顶胶囊拨动键帽（探出 `+0.90 mm` 带曲面过渡，滑动顺手）；若 FDM 存在 XY 溢料可微调 `-0.03~-0.05 mm` 水平扩展 |
-| **`button_cap_func.stl`** *(×2)* | `4.50 × 3.05 × 1.24` | 0.08 - 0.10 mm | 100% | 无需支撑 | `SW2 / SW3` 圆润卵石弧顶侧按键帽（打印 2 枚，探出 `+0.75 mm` 曲面按键面）；建议高韧性树脂或细喷嘴 PETG/PLA+ |
-| **`lanyard_pin.stl`** | `6.56 × 2.48 × 2.68` | 0.08 - 0.10 mm | 100% | 无需支撑 | 工字哑铃防脱挂绳锁销；先将挂绳穿过顶边齐平孔并绕入中心凹腰，压入背壳卡座再合盖锁死零晃动 |
-| **`light_pipe_rgb.stl`** | `2.16 × 2.16 × 1.12` | 0.08 - 0.10 mm | 100% (透明) | 无需支撑 | **透明 PETG（`Ø 2.16 mm` 底座朝下）** 打印；从前壳内侧卡入 `Ø 1.72 mm` 圆孔并与正面齐平，4 条微压紧筋防脱、底圈自锁止推且距 `SK6805` 留 `0.16 mm` 气隙 |
+| **`case_front_zif.stl`** / **`solder`** | `69.80 × 35.10 × 3.00` | 0.12 mm | 100% | 无需支撑 | 正面朝下贴紧纹理 PEI 板（`R0.80mm` 圆角、`R=0.54mm` 露芯片 `LTR-303` 窗） |
+| [`case_back_standard.stl`](hardware/stl/case_back_standard.stl) | `69.80 × 35.10 × 9.60` | 0.12 - 0.16 mm | 100% | 局部轻支撑 | 含**内侧** `27.0 × 27.0 × 0.45 mm` NFC 贴片槽与 `M1` 压紧凸台（整机 `10.95 mm`） |
+| [`case_back_longlife.stl`](hardware/stl/case_back_longlife.stl) | `69.80 × 35.10 × 12.60` | 0.12 - 0.16 mm | 100% | 局部轻支撑 | 加厚电池仓（适配 `603040 / 603048`，整机 `13.95 mm`），同样含内侧 NFC 槽 |
+| [`switch_cap_slim.stl`](hardware/stl/switch_cap_slim.stl) | `4.80 × 2.97 × 2.10` | 0.08 - 0.10 mm | 100% | 无需支撑 | `SW1` 垂直开口 U 型槽，外露高度加高至 `1.82 mm`（适配 `1.0–1.5mm` 柄） |
+| [`button_cap_func.stl`](hardware/stl/button_cap_func.stl) *(×2)* | `3.76 × 2.92 × 2.10` | 0.08 - 0.10 mm | 100% | 无需支撑 | `SW2 / SW3` 加高 `1.82 mm` 侧按键帽（打印 2 枚） |
+| [`lanyard_pin.stl`](hardware/stl/lanyard_pin.stl) | `6.56 × 2.48 × 2.68` | 0.08 - 0.10 mm | 100% | 无需支撑 | 工字哑铃防脱挂绳锁销，合盖三向锁死零晃动 |
+| [`light_pipe_rgb.stl`](hardware/stl/light_pipe_rgb.stl) | `2.12 × 2.12 × 1.06` | 0.08 - 0.10 mm | 100% (透明) | 无需支撑 | **透明 PETG** 打印，卡入前壳 `LED1` 导光孔（距 `SK6805` 留 `≥0.13 mm` 气隙） |
+| [`light_pipe_aux.stl`](hardware/stl/light_pipe_aux.stl) | `0.97 × 6.51 × 1.08` | 0.08 - 0.10 mm | 100% (透明) | 无需支撑 | **透明 PETG** 打印，C 口旁 `LED2~5` 辅助灯导光件 |
 
 ### 2. 打样下单与焊接工艺建议 (PCB + FPC + SMT)
 
@@ -159,8 +164,8 @@
 - 🚧 **状态**：`Work In Progress`（计划采用 Rust ESP-IDF 或 ESP-IDF C/C++ 实现，待板载验证后提交至 `src/` 与 `firmware/`）。
 - **硬件接口预留特性**：
   - `SSD1675A / IL3897` `212×104` 黑白（含快刷/局刷波形）硬件 SPI 驱动；
-  - BLE 5.3 GATT 无线传图、动态 PIN 配对与 `ST25DV04KC` NFC 一碰唤醒（`NFC_GPO`）；
-  - `QMI8658C` 姿态唤醒、`LTR-303ALS-01` 自动环境光、`SHT40` 温湿度采样、`SK6805` 指示灯控制、`PCF8563T` 低功耗走时与 `MAX17048` / 分压电量计；
+  - BLE 5.3 GATT 无线传图、动态 PIN 配对与 `NT3H2111W0FHKH` NFC 一碰唤醒（`NFC_GPO`）；
+  - `QMI8658A` 姿态唤醒、`LTR-303ALS-01` 自动环境光、`CHT40MEMS` 温湿度采样、`SK6805` 指示灯控制、`BM8563EHA` 低功耗走时与 `CW2217BAAD` / 分压电量计；
   - `SW2 / SW3` 深睡单键与双键组合唤醒交互。
 - **编译与烧录指引**：`WIP` — 待固件代码落地后补充分区表、`sdkconfig` 与一键烧录命令。
 

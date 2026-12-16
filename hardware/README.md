@@ -1,6 +1,14 @@
 # 2.13-EPD 硬件设计与 3D 打印组装指南 (`hardware/`)
 
-本目录包含 **2.13-EPD**（ESP32-C6 四色/三色 2.13 寸便携墨水屏胸牌/工牌）的完整硬件工程、嘉立创 EDA 专业版导入包、生产 Gerber/SMT、无螺丝卡扣外壳 STL 与 STEP 模型，以及 PCB/FPC 3D 渲染预览图。
+本目录包含 **2.13-EPD**（ESP32-C6 2.13 寸便携墨水屏胸牌/工牌）的完整硬件工程、2026-12-16 最新 `.epro2` 与 EasyEDA Pro 导入包、生产 Gerber/SMT、无螺丝卡扣外壳 STL 与 STEP 模型，以及最新产品级 3D 渲染预览图。
+
+> 📘 **深入阅读电路与结构巧思**：详见 **[`DESIGN.md`](DESIGN.md)**（涵盖 `D5+Q3` 旁路供电、`CW2217BAAD` 开尔文采样、`NT3H2111` 单线圈 NFC、`AW9523B` 零待机设计、排线铣槽、双前壳/双后盖 `build123d` 结构、加高侧键及已知局限）。
+
+## 🖼️ 最新硬件与外壳渲染画廊 (`renders/`)
+
+| 参数总览与正交三视图 | 产品多角度渲染 | 内部结构特写 | 精确剖面图 |
+| :---: | :---: | :---: | :---: |
+| <img src="renders/product_spec_sheet.png" width="210" alt="2.13 Spec Sheet"> | <img src="renders/enclosure_b123d_assembled.png" width="210" alt="2.13 Assembled"> | <img src="renders/enclosure_b123d_interior.png" width="210" alt="2.13 Interior"> | <img src="renders/enclosure_b123d_sections.png" width="210" alt="2.13 Sections"> |
 
 ---
 
@@ -72,15 +80,16 @@ hardware/
 
 > **最新 `build123d` 外壳状态**：已通过 [`scripts/build_enclosure_213_b123d.py`](scripts/build_enclosure_213_b123d.py) 直接读取 ZIF/Solder 两块 `.kicad_pcb` 重新参数化生成全部 9 件水密 STL 与 STEP，修复旧版后盖撞击 `LED2..5` 的 16 处实心干涉并升级 `R0.80–0.85mm` 圆润倒圆角；经 **288（ZIF）/ 285（Solder）个真实 PCB 实体 + 官方 LCSC `J3/J4` 包络**校验为 **0 碰撞**（成品/透视/剖面/爆炸图见 [`renders/enclosure_b123d_*.png`](renders/)）。
 
-| STL 文件名 | 尺寸 (`X × Y × Z mm`) | 层高 | 填充 / 支撑 | 建议材料与摆放 |
+| STL 文件名 | 实测尺寸 (`X × Y × Z mm`) | 层高 | 填充 / 支撑 | 建议材料与摆放 |
 | :--- | :---: | :---: | :---: | :--- |
-| [`case_front_zif.stl`](stl/case_front_zif.stl) / [`case_front_solder.stl`](stl/case_front_solder.stl) | `69.80 × 35.10 × 3.00` (外观包络厚 `2.80`) | `0.12 mm` | `100%` / 无需支撑 | PETG / PLA+ / 树脂；正面屏幕框朝下贴紧纹理 PEI 板 |
-| [`case_back_standard.stl`](stl/case_back_standard.stl) | `69.80 × 35.10 × 9.60` | `0.12 - 0.16 mm` | `100%` / 局部轻支撑 | PETG / PLA+；仅 `Type-C` 圆角窗与侧键窗需局部树状支撑（适配 303040 400mAh，外底居中带 `27×27×0.45mm` NFC 贴纸下沉槽） |
-| [`case_back_longlife.stl`](stl/case_back_longlife.stl) | `69.80 × 35.10 × 12.60` | `0.12 - 0.16 mm` | `100%` / 局部轻支撑 | PETG / PLA+；同上，对应加厚电池仓（适配 603040 800mAh），外底带 `27×27×0.45mm` NFC 贴纸下沉槽 |
-| [`button_cap_func.stl`](stl/button_cap_func.stl) (**×2**) | `4.50 × 3.05 × 1.24` | `0.08 - 0.10 mm` | `100%` / 无需支撑 | 高韧性树脂或细喷嘴 PETG；圆润卵石弧顶侧键帽，打印 2 枚 (`SW2`/`SW3`) |
-| [`switch_cap_slim.stl`](stl/switch_cap_slim.stl) | `6.30 × 3.30 × 1.24` | `0.08 - 0.10 mm` | `100%` / 无需支撑 | PETG / 树脂；`SW1` 圆顶胶囊电源拨动键帽 |
+| [`case_front_zif.stl`](stl/case_front_zif.stl) / [`case_front_solder.stl`](stl/case_front_solder.stl) | `69.80 × 35.10 × 3.00` | `0.12 mm` | `100%` / 无需支撑 | PETG / PLA+ / 树脂；正面屏幕框朝下贴紧纹理 PEI 板（`R0.80mm` 圆角） |
+| [`case_back_standard.stl`](stl/case_back_standard.stl) | `69.80 × 35.10 × 9.60` | `0.12 - 0.16 mm` | `100%` / 局部轻支撑 | PETG / PLA+；含**内侧** `27×27×0.45mm` NFC 贴片槽与 `M1` 压紧凸台（整机 `10.95 mm`） |
+| [`case_back_longlife.stl`](stl/case_back_longlife.stl) | `69.80 × 35.10 × 12.60` | `0.12 - 0.16 mm` | `100%` / 局部轻支撑 | PETG / PLA+；加厚电池仓（适配 `603040` 800mAh，整机 `13.95 mm`），内侧 NFC 槽 |
+| [`button_cap_func.stl`](stl/button_cap_func.stl) (**×2**) | `3.76 × 2.92 × 2.10` | `0.08 - 0.10 mm` | `100%` / 无需支撑 | 高韧性树脂或细喷嘴 PETG；加高 `1.82 mm` 侧键帽，打印 2 枚 (`SW2`/`SW3`) |
+| [`switch_cap_slim.stl`](stl/switch_cap_slim.stl) | `4.80 × 2.97 × 2.10` | `0.08 - 0.10 mm` | `100%` / 无需支撑 | PETG / 树脂；`SW1` 垂直开口 U 型槽，加高 `1.82 mm` |
 | [`lanyard_pin.stl`](stl/lanyard_pin.stl) | `6.56 × 2.48 × 2.68` | `0.08 - 0.10 mm` | `100%` / 无需支撑 | PETG；工字哑铃防脱挂绳锁销，建议多壁环打印增强抗拉 |
-| [`light_pipe_rgb.stl`](stl/light_pipe_rgb.stl) | `2.16 × 2.16 × 1.12` | `0.08 - 0.10 mm` | `100%`（无气隙）/ 无需支撑 | **务必使用透明 PETG** 打印，Ø2.16mm 底座朝下从前壳内侧卡入 `Ø 1.72 mm` 圆孔 |
+| [`light_pipe_rgb.stl`](stl/light_pipe_rgb.stl) | `2.12 × 2.12 × 1.06` | `0.08 - 0.10 mm` | `100%`（无气隙）/ 无需支撑 | **务必使用透明 PETG** 打印，卡入前壳 `LED1` 导光孔 |
+| [`light_pipe_aux.stl`](stl/light_pipe_aux.stl) | `0.97 × 6.51 × 1.08` | `0.08 - 0.10 mm` | `100%`（无气隙）/ 无需支撑 | **务必使用透明 PETG** 打印，C 口旁 `LED2~5` 辅助灯导光件 |
 
 ---
 
