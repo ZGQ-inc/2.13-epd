@@ -2,7 +2,8 @@
 
 本目录包含 **2.13-EPD**（ESP32-C6 2.13 寸便携墨水屏胸牌/工牌）的完整硬件工程、2026-12-16 最新 `.epro2` 与 EasyEDA Pro 导入包、生产 Gerber/SMT、无螺丝卡扣外壳 STL 与 STEP 模型，以及最新产品级 3D 渲染预览图。
 
-> 📘 **深入阅读电路与结构巧思**：详见 **[`DESIGN.md`](DESIGN.md)**（涵盖 `D5+Q3` 旁路供电、`CW2217BAAD` 开尔文采样、`NT3H2111` 单线圈 NFC、`AW9523B` 零待机设计、排线铣槽、双前壳/双后盖 `build123d` 结构、加高侧键及已知局限）。
+> 📘 **深入阅读电路与结构巧思**：详见 **[`DESIGN.md`](DESIGN.md)**（涵盖 `D5+Q3` 旁路供电、`CW2217BAAD` 开尔文采样、`NT3H2111` 单线圈 NFC、`AW9523B` 零待机设计、排线铣槽、双前壳/双后盖 `build123d` 结构、加高侧键及已知局限）。  
+> 🧩 **跨版本通用附件**：**[通用 NFC 天线 FPC & 12 拼版 (`nfc_fpc_universal/`)](nfc_fpc_universal/README.md)**（`98.8×98.8mm` 12 拼、单片 `29.6×19.5mm` `2×4T` `13.52MHz`、通配 `3.98` & `2.13`） · **[通用齿轮倒 V 充电底座 (`universal_v_stand/`)](universal_v_stand/README.md)**（`64×35×15.7mm`、`24T` 齿轮 + `0.8mm` 锡丝轴、`0°–90°` 七档、支持 `ADT-Link` 5cm FPC 或 `4P/6P` 飞线小板）。
 
 ## 🖼️ 最新硬件与外壳渲染画廊 (`renders/`)
 
