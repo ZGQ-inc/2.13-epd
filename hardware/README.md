@@ -37,7 +37,8 @@ hardware/
 │   ├── epd213_c6_solder.epro2 # 最新直开工程 (2026-12-16，已同步丝印与 4 层覆铜)
 │   ├── Gerber_PCB_solder.zip  # 一键下单 Gerber 压缩包
 │   └── gerber/                # 完整 Gerber + 钻孔文件
-├── nfc_fpc/                   # 独立 2 层 NFC 柔性天线 FPC (47.0 × 25.0mm + 5mm 尾, 2×3T 适配 NT3H2111)
+├── nfc_fpc/                   # [非必要/可选增强] 2.13 专用 2 层 NFC 天线 FPC (47×25mm, 体验券/大面积保底)
+├── nfc_fpc_universal/         # 🎯 [推荐主方案] 通用 2 层 NFC 天线 FPC v3 (29.6×19.5mm + 12 拼版, 共用 3.98)
 │   ├── README.md
 │   ├── nfc_antenna_213.kicad_{pcb,pro,prl}
 │   ├── drc_nfc_fpc.json       # KiCad DRC 验证报告 (Unconn=0, Errors=0)
