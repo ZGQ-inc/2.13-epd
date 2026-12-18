@@ -98,6 +98,7 @@
   - 修复 `sch_builder.py` `QMI8658C` 符号单元名前缀报错；核验 `AW9523B (0x5B)` 内部 `100kΩ` 下拉保持 `ISTB=0.1µA`。
 - [x] **全工况网表级电气逻辑仿真**：解析 `zif`/`solder` `.kicad_pcb` 全网表，确认 7 颗 I²C 器件地址唯一零冲突（`0x29/0x44/0x51/0x55/0x5B/0x64/0x6B`）、`CW2217` EP 浮空与 `R_SNS 10mΩ`、`Q3` 电源路径、`TP4057` 充/满与静音开关、`D_CHRG`/`D2`/`D_RTC`/`D_BZ`/`D_MOT` 极性、USB CC `5.1kΩ` 下拉、Strapping 引脚及 `U11` `P1_4/P1_5/P1_6` 映射全部通过（并修正 `BOM.md` 中 `U11` Pin `14/15/16` 标签笔误）。
 - [x] **FreeRouting（6 线程，顺序构建）+ 双板全绿 + EasyEDA Pro 导入包 + 渲染与文档同步**：`zif`（99.7s）与 `solder`（142.7s）均 **`Unconn=0, Errors=0, Parity=0, Warnings=0`**；生成 `CPL_JLCSMT_{Pro,Lite}.csv` 与 `CPL_JLCSMT.csv`（Pro）、三份 `eda_pro/` 导入包（`ERC=0 / DRC=0`）、9 件水密 STL、`verify_213epd_all.py`、15 套合并 BOM（`63 SKUs / 1,795 pcs / 0 diffs`）及全套文档更新。
+- [x] **`J3` 插舌线序 180° 翻转修复（2026-12-18）**：按 `HINK-E0213A07-A1` / `HINK-E0213A41-FPC` 实物方向翻转 `pcb_zif` 与 `pcb_solder` 的 `J3 Pin 1 ↔ Pin 24`（下 `1` + 实心首脚三角 / 上 `24`，插口仍朝左，零外壳/器件改动），用三层正交嵌套总线（`F.Cu / In2.Cu / B.Cu`、`0.50/0.30 mm` 过孔、`0.115 mm` 线宽）重布线并清零全部校验（双板 **`errs=0 warns=0 unconn=0 parity=0 erc_err=0`**）；重导出 `gerber/`、`Gerber_PCB_*.zip`、`epd213_c6_*.zip`、`eda_pro/*_EasyEDA_Pro_Import.zip`、`drc_*.json` 与 10 张渲染图。⚠️ `2026-12-16` 的旧 `.epro2` 快照未包含本次翻转，下批打样请使用新版 Gerber 或从新版 `eda_pro/*.zip` 重新导入。
 
 ---
 

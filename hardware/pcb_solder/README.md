@@ -11,7 +11,7 @@
 - **配置与 BOM**：
   - **Pro** ([`BOM_SZLCSC_Pro.csv`](BOM_SZLCSC_Pro.csv) / [`BOM_JLCSMT_Pro.csv`](BOM_JLCSMT_Pro.csv))：**55 行 / 119 颗**（`CPL_JLCSMT_Pro.csv` / `CPL_JLCSMT.csv`：**118 颗**，排除手焊 `M1`）
   - **Lite** ([`BOM_SZLCSC_Lite.csv`](BOM_SZLCSC_Lite.csv) / [`BOM_JLCSMT_Lite.csv`](BOM_JLCSMT_Lite.csv))：**44 行 / 98 颗**（`CPL_JLCSMT_Lite.csv`：**98 颗**）
-- **验证状态**：KiCad 10 + FreeRouting 实测 **`Unconnected=0, Errors=0, Parity=0, Violations/Warnings=0`**；[`../eda_pro/epd213_c6_solder_EasyEDA_Pro_Import.zip`](../eda_pro/epd213_c6_solder_EasyEDA_Pro_Import.zip) 实测 **`SCH ERC=0, DRC Unconn=0, Errors=0`**。
+- **验证状态**：KiCad 10 实测 **`Unconnected=0, Errors=0, Parity=0, Violations/Warnings=0, SCH ERC=0`**（已将 `J3` `Pin 1 ↔ Pin 24` 翻转为 **下 `1`（配首脚三角）/ 上 `24`**，匹配 `HINK-E0213A41-FPC` 实测方向，零外壳/器件变动）；[`../eda_pro/epd213_c6_solder_EasyEDA_Pro_Import.zip`](../eda_pro/epd213_c6_solder_EasyEDA_Pro_Import.zip) 实测 **`SCH ERC=0, DRC Unconn=0, Errors=0`**。
 
 ---
 
@@ -21,7 +21,7 @@
 | :--- | :--- |
 | [`epd213_c6_solder.kicad_pcb`](epd213_c6_solder.kicad_pcb) / [`.kicad_pro`](epd213_c6_solder.kicad_pro) / [`.kicad_sch`](epd213_c6_solder.kicad_sch) | KiCad 10 工程源码 |
 | [`../eda_pro/epd213_c6_solder_EasyEDA_Pro_Import.zip`](../eda_pro/epd213_c6_solder_EasyEDA_Pro_Import.zip) | **嘉立创 EDA 专业版 KiCad-8 导入包（领券下单推荐）** |
-| [`epd213_c6_solder.epro2`](epd213_c6_solder.epro2) | ✅ **最新直开工程（2026-12-16）**：已含最新背面丝印与重建完成的 4 层铺铜（天线区零侵入），可直接领券下单 |
+| [`epd213_c6_solder.epro2`](epd213_c6_solder.epro2) | ⚠️ **历史快照（2026-12-16）**：不含后续 `WS2812B-1313-V6` 丝印及 `J3 Pin 1 ↔ 24` 翻转；下次打样请直接用 `Gerber_PCB_solder.zip` 或从新版 `../eda_pro/epd213_c6_solder_EasyEDA_Pro_Import.zip` 重新导入 |
 | [`BOM_JLCSMT_Pro.csv`](BOM_JLCSMT_Pro.csv) / [`BOM_JLCSMT_Lite.csv`](BOM_JLCSMT_Lite.csv) | 嘉立创 SMT 物料清单（Pro 含手焊 `M1`，贴片时跳过 `M1`） |
 | [`BOM_SZLCSC_Pro.csv`](BOM_SZLCSC_Pro.csv) / [`BOM_SZLCSC_Lite.csv`](BOM_SZLCSC_Lite.csv) | 立创商城配单表（UTF-8 BOM） |
 | [`CPL_JLCSMT.csv`](CPL_JLCSMT.csv) / [`CPL_JLCSMT_Pro.csv`](CPL_JLCSMT_Pro.csv) / [`CPL_JLCSMT_Lite.csv`](CPL_JLCSMT_Lite.csv) | 嘉立创 SMT 贴片坐标（`CPL_JLCSMT.csv` 等价于 Pro 118 颗） |
