@@ -37,8 +37,17 @@ hardware/
 │   ├── epd213_c6_solder.epro2 # 最新直开工程 (2026-12-16，已同步丝印与 4 层覆铜)
 │   ├── Gerber_PCB_solder.zip  # 一键下单 Gerber 压缩包
 │   └── gerber/                # 完整 Gerber + 钻孔文件
+├── pcb_combo/                 # 🎯 ZIF + 直焊二合一单设计主板 (65.0×30.6mm, DRC 0/0/0)
+│   ├── epd213_c6_combo.kicad_{pcb,pro,prl}
+│   ├── epd213_c6_combo.zip    # 3 文件 KiCad 工程包 (.kicad_pcb / .kicad_prl / .kicad_pro)
+│   └── Gerber_PCB_combo.zip   # 一键下单 Gerber 压缩包 (13 文件)
+├── panel_combo_3up/           # 🎯 单设计 3 拼版 (3× 相同 combo 横排, 75.0×95.8mm, DRC 0/0/0)
+│   ├── epd213_panel_combo_3up.kicad_{pcb,pro,prl}
+│   ├── epd213_panel_combo_3up.zip  # 3 文件 KiCad 工程包 (.kicad_pcb / .kicad_prl / .kicad_pro)
+│   ├── Gerber_Panel_Combo_3UP.zip  # 一键下单 Gerber 压缩包 (13 文件)
+│   └── renders/               # 拼板正反面与等轴测 3D 渲染图
 ├── nfc_fpc/                   # [非必要/可选增强] 2.13 专用 2 层 NFC 天线 FPC (47×25mm, 体验券/大面积保底)
-├── nfc_fpc_universal/         # 🎯 [推荐主方案] 通用 2 层 NFC 天线 FPC v3 (29.6×19.5mm + 12 拼版, 共用 3.98)
+├── nfc_fpc_universal/         # 🎯 [推荐主方案] 通用 2 层 NFC 天线 FPC v3 (29.6×19.5mm + 12 拼版, 98.8×98.8mm, 共用 3.98)
 │   ├── README.md
 │   ├── nfc_antenna_213.kicad_{pcb,pro,prl}
 │   ├── drc_nfc_fpc.json       # KiCad DRC 验证报告 (Unconn=0, Errors=0)
@@ -104,41 +113,75 @@ hardware/
 
 ---
 
-## 🏭 嘉立创 PCB / FPC 打样与省钱下单指南 (JLCPCB / JLCEDA Ordering Guide)
+## 🏭 嘉立创 PCB / FPC 拼版与最低成本下单工艺指南 (JLCPCB / JLCEDA Ordering Guide)
 
 > [!TIP]
 > **为什么推荐打开 `.epro2` 下单而非直接传 Gerber ZIP？**
 >
-> 嘉立创「1–4 层免费打样券 / 沉金优惠券 / FPC 0 元体验券」直接上传第三方 KiCad Gerber 时会提示 **`-27（非 EDA 设计文件）`** 而无法使用。使用 **嘉立创 EDA 专业版**（网页端或桌面客户端）直接打开本仓库对应目录下的 **`.epro2`** 文件，点击顶部【下单】按钮即可享受 EDA 专享优惠券减免。
+> 嘉立创「1–4 层免费打样券 / 沉金优惠券 / FPC 0 元体验券」直接上传第三方 KiCad Gerber 时会提示 **`-27（非 EDA 设计文件）`** 而无法使用。使用 **嘉立创 EDA 专业版** 导入对应工程（如 `pcb_zif` / `pcb_solder` / `pcb_combo` / `panel_combo_3up` / `nfc_fpc_universal`）即可走 EDA 通道下单；若无优惠券或直接按标准收费打样，也可直接上传对应 `Gerber_*.zip`。
 
-### 1. 4 层主控板下单参数（`pcb_zif` / `pcb_solder`）
+### 0. 拼版方案总览（均满足 `< 100×100 mm`）
 
-| 参数项 | 推荐选项 | 说明 / 省钱避坑 |
-| :--- | :--- | :--- |
-| **工程文件** | [`epd213_c6_zif.epro2`](pcb_zif/epd213_c6_zif.epro2) / [`epd213_c6_solder.epro2`](pcb_solder/epd213_c6_solder.epro2) | 已补齐 `SW1` (`Ø0.85mm×2`) 与 `J1` Type-C (`Ø0.65mm×2`) 共 4 颗 NPTH 定位孔、合并闭合 `BOARD_OUTLINE` 板框，并将 `TP1..TP6` 设为不进 BOM（`pcb_solder` 亦已排除 `J3` 焊盘出 BOM） |
-| **板子层数 / 尺寸** | **4 层**（`65.0 × 30.6 mm`） | 符合 `< 100×100 mm` 免费券范围；层序 `F.Cu / In1.Cu(GND) / In2.Cu(PWR) / B.Cu` |
-| **层压顺序** | **我的文件中已有层压顺序** | 或按 `TOP-GND-VCC-BOT` |
-| **嘉立创层压结构** | **`JLC04081H-7628 (免费)`** | 对应 `0.8 mm` 板厚免费阻抗压合结构 |
-| **成品板厚** | **`0.8 mm`** | ⚠️ 必须选 `0.8 mm` 以适配超薄卡扣外壳及 USB-C 开孔高度 |
-| **最小孔径 / 外径** | **`0.3mm (免费) (外径 0.4/0.45)`** | 全板所有过孔均已规范为 `0.30 mm` 钻孔（`0.55 mm` 外径）；⚠️ **切勿误选 `0.25mm`**，否则将额外触发高难度工艺费及强制「四线低阻全部测试」收费 |
-| **焊盘喷镀** | **`pcb_zif`**：`无铅 OSP (免费)` / `有铅喷锡 (免费)`<br>**`pcb_solder`**：推荐 `沉金 (ENIG)` | ZIF 版选免费 `OSP` 即可零附加费打样；直焊版有 `J3` 0.8mm 24P 裸焊指，推荐配合 `.epro2` + 沉金券下单（手工涂低温锡膏亦可兼容 OSP） |
-| **SMT / 采购 BOM** | `BOM_JLCSMT_{Pro,Lite}.csv`（SMT 贴片） / `BOM_SZLCSC_{Pro,Lite}.csv`（立创配单） + `CPL_JLCSMT.csv` | Pro 纯国产旗舰 / Lite 精简共板（注：PCB 版图待下周按 [`PCB_TODO.md`](PCB_TODO.md) 同步重编） |
+| 拼版类型 | 目录与生产包 | 尺寸与排列 | 验证与使用提示 |
+| :--- | :--- | :--- | :--- |
+| **2.13 二合一单设计板 (`pcb_combo`)** | [`pcb_combo/epd213_c6_combo.zip`](pcb_combo/epd213_c6_combo.zip) / [`Gerber_PCB_combo.zip`](pcb_combo/Gerber_PCB_combo.zip) | `65.00 × 30.60 mm` 单板；正面同时集成 `J3`（0.5mm ZIF）与 `J3_SLD`（0.8mm 焊接焊指），24/24 引脚 1:1 对应 | **`DRC 0/0/0`**；装 ZIF 模式时先用高温胶带贴住 `J3_SLD` 避免刷锡短路，装直焊模式时 `J3` 留空不焊 |
+| **2.13 单设计 3 拼版 (`panel_combo_3up`)** | [`panel_combo_3up/epd213_panel_combo_3up.zip`](panel_combo_3up/epd213_panel_combo_3up.zip) / [`Gerber_Panel_Combo_3UP.zip`](panel_combo_3up/Gerber_Panel_Combo_3UP.zip) | **`75.00 × 95.80 mm`**；3× **完全相同** `epd213_c6_combo` 横向并列无旋转，`2.0 mm` 铣槽、`3.0 mm` 工艺边、邮票孔 `NPTH Ø0.55 mm` + `4×Ø2.0 mm` 定位孔 + 双面 Mark 点（5 片 = 15 块板） | **`loops=9, bad_deg=0`、`DRC 0/0/0`**；纯单一设计合规拼版，非混拼 |
+| **通用 NFC 天线 12 拼版 (`nfc_fpc_universal`)** | [`nfc_fpc_universal/Gerber_NFC_Universal_12up_Panel.zip`](nfc_fpc_universal/Gerber_NFC_Universal_12up_Panel.zip) / [`nfc_antenna_universal_12up_panel_EasyEDA_Pro_Import.zip`](nfc_fpc_universal/nfc_antenna_universal_12up_panel_EasyEDA_Pro_Import.zip) | **`98.8 × 98.8 mm`**；`3×4 = 12` 颗通用零交叉 v3 线圈（`29.6 × 19.5 mm`），`0.80 mm` 无铜 PI 断裂桥（5 片 = 60 颗），`2.13` / `3.98` 双平台通用 | **`DRC 0/0/0`**、全匝同心圆角、无 V-CUT，到货用剪刀剪断 PI 桥即分 |
 
-### 2. 2 层 NFC 天线 FPC 下单参数（`nfc_fpc/nfc_antenna_213.epro2`）
+### 1. 4 层 0.8 mm PCB 推荐下单工艺（最低成本 + 免费项全勾）
 
-| 参数项 | 推荐选项 | 说明 / 省钱避坑 |
-| :--- | :--- | :--- |
-| **工程文件** | [`nfc_antenna_213.epro2`](nfc_fpc/nfc_antenna_213.epro2) | 已修复原 KiCad 导入产生的 7 层错位问题，恢复正确 2 层 `Polyimide (0.12mm)` 叠层、底面丝印镜像、`BOARD_OUTLINE` 板框及 **Bottom 面 `0.20mm` PI 补强**（`P1` 金手指在 Top 面），并将 `P1` 设为不进 BOM |
-| **工艺 / 层数 / 数量** | **FPC 软板 · 2 层 · `5 片`** | ⚠️ **务必选 `5 片`**：选 `20 片` 会因超出新手/体验档叠加约 `¥105+` 喷镀费与板费；打开 `.epro2` 选 `5 片` 可叠加 **`FPC 1-2 层 5 片免费 / 0 元体验券`** |
-| **基材 / 板厚 / 铜厚** | **Polyimide · `0.12 mm` · `1/3 oz`** | `.epro2` 内核叠加为 `0.018 + 0.084 + 0.018 = 0.120 mm`；`1/3 oz` 为免费标准档（`1oz` 会显著增费） |
-| **覆盖膜颜色** | **黄色 (Amber)** 或黑色 PI | 仅尾部 4 根 `P1` 金手指开窗 |
-| **补强（关键）** | **`0.20 mm` PI 聚酰亚胺补强** | 补强区域 `2.50 × 3.20 mm` 已位于 **`Bottom Stiffener Layer` (Layer 59)**，压合总厚约 `0.32 mm`，适配主板 `J4` 0.5mm 翻盖座；确认下单页勾选 PI 补强 `0.20mm` |
-| **表面处理 / SMT** | **`ENIG 沉金`** · **无需贴片** | 仅金手指露金，占比远低于优惠券限制 |
+以下为当前成本最低且已勾选全部免费项的嘉立创实测参数（适用于 `pcb_zif`、`pcb_solder`、`pcb_combo`、`panel_combo_3up`）：
+
+| 工艺项 | 推荐选项 | 工艺项 | 推荐选项 |
+| :--- | :--- | :--- | :--- |
+| **板材类型** | `FR-4` | **产品类型** | `工业/消费/其他类电子产品` |
+| **板子层数** | `4` | **成品板厚** | `0.8mm` |
+| **层压结构** | `JLC04081H-7628(通用/成品板厚0.77±0.10mm)` | **确认生产稿** | `不需要` |
+| **阻焊颜色** | `绿色` | **字符颜色** | `白色` |
+| **是否为半孔板** | `否` | **半孔边数量** | `0` |
+| **金属包边** | `不需要` | **阻焊覆盖** | `过孔开窗（gerber文件按文件过孔属性生产）` |
+| **焊盘喷镀** | `无铅OSP` | **线路测试** | `全部测试` |
+| **是否需要SMT贴片** | `不需要` | **金手指斜边** | `不需要` |
+| **外层铜厚** | `1盎司` | **内层铜厚** | `0.5盎司` |
+| **是否需要收据和送货单和宣传单** | `不需要` | **需要阻抗** | `JLC04081H-7628(通用/成品板厚0.77±0.10mm)结构` |
+| **阻抗管控** | `+/-20%（免费）` | **最小过孔** | `0.30 mm` 钻孔（外径 `0.50 mm`） |
+
+> [!NOTE]
+> - **`无铅OSP` 防氧化提醒**：OSP 成本最低（`pcb_solder` / `pcb_combo` 的 0.8 mm 裸焊指也可配合中低温锡膏焊接），拆封后易氧化，**建议密封防潮保存并尽快完成焊接**；若有免费沉金券可改选沉金（ENIG）。
+> - **`过孔开窗（gerber文件按文件过孔属性生产）`**：板厂按 Gerber 阻焊属性生产，原设计已盖油的过孔会保持盖油。
+> - **阻抗与免费结构**：`JLC04081H-7628` + `+/-20%（免费）` 与 `0.8 mm` 板厚射频走线匹配，无需额外付费升档。
+> - **BOM / CPL**：单板 `pcb_zif` / `pcb_solder` 目录下含 `BOM_JLCSMT_{Pro,Lite}.csv`、`BOM_SZLCSC_{Pro,Lite}.csv` 与 `CPL_JLCSMT*.csv`（Pro 纯国产旗舰 / Lite 精简共板）。
+
+### 2. 2 层 0.11 mm NFC 天线 FPC 推荐下单工艺（最低成本 + 免费项全勾）
+
+以下为当前成本最低且已勾选全部免费项的嘉立创实测参数（适用于 `nfc_fpc_universal` 12 拼版与 `nfc_fpc` 单片）：
+
+| 工艺项 | 推荐选项 | 工艺项 | 推荐选项 |
+| :--- | :--- | :--- | :--- |
+| **板材类型** | `FPC柔性板` | **产品类型** | `工业/消费/其他类电子产品` |
+| **板子层数** | `2` | **成品板厚** | `0.11mm` |
+| **确认生产稿** | `不需要` | **焊盘喷镀** | `沉金` |
+| **字符颜色** | `白色` | **半孔管控** | `不需要` |
+| **线路测试** | `全部测试` | **是否需要SMT贴片** | `不需要` |
+| **FPC设计软件** | `嘉立创EDA专业版设计` | **外层铜厚** | `1/3盎司` |
+| **补强方式** | `PI补强` | **插件孔补强避让** | `不需要避让（无插件孔）` |
+| **插拔金手指** | `有` | **特殊基材** | `常规FPC` |
+| **沉金厚度** | `1u"` | **成型方式** | `激光切割` |
+| **3M胶型号** | `不需要` | **FR4补强厚度** | `不需要` |
+| **钢片补强厚度** | `不需要` | **PI补强厚度** | `0.20mm` |
+| **覆盖膜颜色** | `黄色` | **电磁屏蔽膜** | `不需要` |
+| **覆盖膜厚度** | `PI:12.5um/AD:15um` | **铜箔类型** | `无胶电解铜箔` |
+| **pi颜色** | `无要求` | **钢片工艺** | `无要求` |
+| **电阻要求** | `无要求` | **阻抗管控** | `无要求` |
+
+> [!NOTE]
+> - **补强与插拔厚度**：`0.11 mm` 基材 + `0.20 mm` PI 补强 = **`0.31 mm`**，恰好匹配主板 `J4` / `J_NFC1`（`F0504-H-04-10G-R` 0.30 mm 标称 ZIF 座）；导入 EasyEDA Pro 后确认补强位于与金手指**异面**的底层补强层（弹“覆盖板框/去挖空”提示时选**继续导出**）。
+> - **成本要点**：选 `1/3盎司` + `无胶电解铜箔` + `1u"` 沉金 + `激光切割` + `不需要 3M胶` 可将成本压到最低；`nfc_fpc_universal` 12 拼版按 5 片（60 颗）下单性价比最高，旧单颗 `nfc_fpc` 仅在有 5 片 0 元体验券时作为可选方案。
 
 ---
 
 ## 🚀 嘉立创 EDA / 打板入口
 
-- **EDA 专业版领券下单（最新推荐）**：三块板卡均已提供校验通过的 2026-12-16 直开 `.epro2` 工程——[`pcb_zif/epd213_c6_zif.epro2`](pcb_zif/epd213_c6_zif.epro2)、[`pcb_solder/epd213_c6_solder.epro2`](pcb_solder/epd213_c6_solder.epro2)（均含最新丝印与重建完成的 4 层铺铜）及 [`nfc_fpc/nfc_antenna_213.epro2`](nfc_fpc/nfc_antenna_213.epro2)（已含 `Bottom Stiffener Layer` `0.20mm PI` 补强），可直接打开领券下单。
-- **需要二次修改版图**：可使用各目录下打包好的 KiCad 完整工程 ZIP（[`epd213_c6_zif.zip`](pcb_zif/epd213_c6_zif.zip)、[`epd213_c6_solder.zip`](pcb_solder/epd213_c6_solder.zip)、[`nfc_antenna_213.zip`](nfc_fpc/nfc_antenna_213.zip)）。
-- **免打开 EDA 直接上传**：各版本目录下的 `Gerber_PCB_*.zip` 与 `Gerber_NFC_FPC.zip` 可直接上传嘉立创计价下单（注意跳过优惠券报错 `-27`，并搭配 `BOM_*.csv` + `CPL_JLCSMT.csv` 贴片）。
+- **3 文件 KiCad 工程包（`.kicad_pcb` / `.kicad_prl` / `.kicad_pro`）**：[`pcb_combo/epd213_c6_combo.zip`](pcb_combo/epd213_c6_combo.zip)、[`panel_combo_3up/epd213_panel_combo_3up.zip`](panel_combo_3up/epd213_panel_combo_3up.zip)（均含最新 `CMB V2` 丝印与完整覆铜）。
+- **EDA 专业版直开 `.epro2`**：[`pcb_zif/epd213_c6_zif.epro2`](pcb_zif/epd213_c6_zif.epro2)、[`pcb_solder/epd213_c6_solder.epro2`](pcb_solder/epd213_c6_solder.epro2)、[`nfc_fpc/nfc_antenna_213.epro2`](nfc_fpc/nfc_antenna_213.epro2)（⚠️ 2026-12-16 快照**不含**后续 `WS2812B-1313-V6` 方向丝印与 `J3 Pin 1 ↔ 24` 翻转；最新打样请优先用 `Gerber_*.zip` 或重新导入 [`eda_pro/`](eda_pro/) 最新导入包）。
+- **直接上传生产 Gerber**：各目录下 `Gerber_PCB_*.zip`、`Gerber_Panel_Combo_3UP.zip` 与 `Gerber_NFC_Universal_12up_Panel.zip` 均可直接上传嘉立创计价下单。

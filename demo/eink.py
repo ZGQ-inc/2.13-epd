@@ -2,79 +2,130 @@ from machine import Pin, SPI
 from epd2in13 import EPD_2in13
 import time
 
+# 选择屏幕版本："zif" (HINK-E0213A07-A1) 或 "solder" (HINK-E0213A41-FPC)
+PANEL = "zif"
+
+
+def demo_bounds(epd):
+    print(f"演示边界标定（panel={epd.panel}, rotation=1, 212x104）")
+    epd.set_rotation(1)
+    epd.fill(0)
+    w, h = epd.width, epd.height
+
+    # 最外圈：212x104 边界；内缩 8px：校验四边留白是否对称
+    epd.rect(0, 0, w, h, 1)
+    epd.rect(8, 8, w - 16, h - 16, 1)
+
+    # 四边中点刻度（6px 长）
+    epd.vline(w // 2, 0, 6, 1)
+    epd.vline(w // 2, h - 6, 6, 1)
+    epd.hline(0, h // 2, 6, 1)
+    epd.hline(w - 6, h // 2, 6, 1)
+
+    # 坐标与方向标记（全部避开线条）
+    epd.text("0,0", 11, 11, 1)
+    epd.text("T", w // 2 - 4, 11, 1)
+    epd.text("L", 11, h // 2 - 4, 1)
+    epd.text("R", w - 19, h // 2 - 4, 1)
+    epd.text("B", w // 2 - 4, h - 19, 1)
+    epd.text(f"{w}x{h}", (w - 56) // 2, h // 2 - 4, 1)
+    epd.text(epd.panel.upper(), (w - len(epd.panel) * 8) // 2, h // 2 + 8, 1)
+    epd.text(f"{w - 1},{h - 1}", w - 67, h - 19, 1)
+
+    epd.display()
+    time.sleep(5)
+
+
 def demo_drawing_api(epd):
     print("演示绘图方法")
-    epd.fill(0) # 0: 白底, 1: 黑底
-    
-    # 文本 (字符串, x, y, 颜色1=黑)
-    epd.text("Hello ESP32!", 10, 10, 1)
-    epd.text("MicroPython EPD", 10, 25, 1)
-    
-    # 水平线 (x, y, 宽度, 颜色)
-    epd.hline(10, 45, 150, 1)
-    # 垂直线 (x, y, 高度, 颜色)
-    epd.vline(170, 10, 35, 1)
-    # 任意角度的线 (x1, y1, x2, y2, 颜色)
-    epd.line(10, 55, 150, 65, 1)
+    epd.fill(0)  # 0: 白底, 1: 黑底
 
-    # 空心矩形 (x, y, 宽, 高, 颜色)
-    epd.rect(10, 75, 40, 20, 1)
-    # 实心矩形 (x, y, 宽, 高, 颜色)
-    epd.fill_rect(60, 75, 40, 20, 1)
-    
-    # 绘制单个像素点 (x, y, 颜色)
-    epd.pixel(25, 85, 1)
-    epd.pixel(35, 85, 1)
+    # 顶部文本 + 右侧信息栏
+    epd.text("Hello ESP32!", 10, 8, 1)
+    epd.text("MicroPython EPD", 10, 22, 1)
+    epd.vline(138, 8, 28, 1)
+    epd.text("212x104", 146, 15, 1)
 
-    # 边框
+    # 横线与斜线（左右边距均 10px）
+    epd.hline(10, 40, 192, 1)
+    epd.line(10, 48, 201, 58, 1)
+
+    # 底部三栏图形（底部 y=93，距底边 10px，四边均衡）
+    epd.rect(10, 66, 50, 28, 1)
+    epd.pixel(25, 80, 1)
+    epd.pixel(45, 80, 1)
+
+    epd.fill_rect(70, 66, 50, 28, 1)
+
+    epd.rect(130, 66, 72, 28, 1)
+    epd.text("BOX OK", 142, 76, 1)
+
+    # 外边框
     epd.rect(0, 0, epd.width, epd.height, 1)
-    
+
     epd.display()
     time.sleep(4)
+
 
 def demo_rotation(epd):
     print("演示屏幕方向")
     rotations_info = [
         (0, "Portrait", "BOTTOM"),
-        (1, "Landscape", "RIGHT"),
+        (1, "Landscape", "LEFT"),
         (2, "Inv Portrait", "TOP"),
-        (3, "Inv Landscape", "LEFT")
+        (3, "Inv Landscape", "RIGHT"),
     ]
-    
+
     for rot, mode_name, cable_pos in rotations_info:
         print(f"方向 {rot}: {mode_name} ({cable_pos})")
-        
+
         epd.set_rotation(rot)
         epd.fill(0)
-        
-        epd.text(f"ROTATION: {rot}", 10, 20, 1)
-        epd.text(mode_name, 10, 40, 1)
-        epd.text(cable_pos, 10, 60, 1)
+        w, h = epd.width, epd.height
 
-        epd.rect(0, 0, epd.width, epd.height, 1)
-        epd.line(0, 0, epd.width, epd.height, 1)
-        
+        lines = (
+            f"ROTATION: {rot}",
+            mode_name,
+            cable_pos,
+            f"{w}x{h}",
+        )
+        y = 20
+        for s in lines:
+            x = (w - len(s) * 8) // 2
+            epd.text(s, x, y, 1)
+            y += 18
+
+        epd.rect(0, 0, w, h, 1)
+        epd.line(0, 0, w - 1, h - 1, 1)
+
         epd.display()
         time.sleep(3)
 
-def main():
+
+def main(panel=PANEL):
     print("初始化 SPI 硬件")
     spi = SPI(1, baudrate=2000000, polarity=0, phase=0, sck=Pin(4), mosi=Pin(6))
-    
+
     cs = Pin(7, Pin.OUT, value=1)
     dc = Pin(3, Pin.OUT, value=0)
     rst = Pin(1, Pin.OUT, value=1)
     busy = Pin(0, Pin.IN)
 
-    print("初始化墨水屏驱动")
-    epd = EPD_2in13(spi, cs, dc, rst, busy, rotation=1)
-    
+    print(f"初始化墨水屏驱动 (panel={panel})")
+    epd = EPD_2in13(spi, cs, dc, rst, busy, rotation=1, panel=panel)
+
+    # 取消下面两行注释可实测四周白边是否属于可寻址像素（主要针对 solder/OTP 屏）：
+    # epd.probe_full_black(); time.sleep(4)
+    # epd.init_hw()
+
+    demo_bounds(epd)
     demo_drawing_api(epd)
     demo_rotation(epd)
-    
+
     print("演示结束")
     # 注意：刷新完后务必休眠，否则长时间加电会损坏屏幕膜片
     epd.sleep()
+
 
 if __name__ == '__main__':
     main()

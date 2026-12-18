@@ -85,13 +85,16 @@
 │   ├── PCB_TODO.md                    # 下周 PCB 封装/原理图/外壳改版规格书核对清单
 │   ├── pcb_zif/                       # 0.5mm 插接版 KiCad 工程、BOM/CPL、Gerber 包与 README.md
 │   ├── pcb_solder/                    # 0.8mm 焊接版 KiCad 工程、BOM/CPL、Gerber 包与 README.md
-│   ├── nfc_fpc/                       # 贴于屏幕背面的 0.12mm NFC 线圈 FPC KiCad 工程、Gerber 包与 README.md
+│   ├── pcb_combo/                     # ZIF + 直焊二合一单设计主板 (65.0×30.6mm, 3 文件工程包 + Gerber)
+│   ├── panel_combo_3up/               # 单设计 3 拼版 (75.0×95.8mm, 5 片=15 块, 3 文件工程包 + Gerber)
+│   ├── nfc_fpc/                       # [可选] 2.13 专用 0.12mm NFC 线圈 FPC
+│   ├── nfc_fpc_universal/             # [推荐] 通用 NFC 天线 FPC v3 与 12 拼版 (98.8×98.8mm, 共用 3.98)
 │   ├── stl/                           # 🎯 独立 3D 打印 STL 目录 (2 前盖 × 2 后盖 × 4 附件，共 8 个水密 STL)
 │   ├── 3d_models/                     # 可编辑参数化 .step 结构文件与自建器件 3D 模型 (components/)
 │   └── renders/                       # KiCad 全器件 & 空板 3D 实物渲染图 + 外壳空间堆叠验证图
 │
 └── demo/                              # 临时硬件点屏验证用的历史 MicroPython 测试脚本 (非最终固件)
-    ├── epd2in13.py                    # HINK-E0213A07-A1 基础驱动参考
+    ├── epd2in13.py                    # 2.13" 通用驱动参考（panel="zif" / "solder" 切换 A07-A1 与 A41-FPC）
     └── eink*.py / ufont.py            # 时钟/字库屏幕基础点亮示例
 ```
 
@@ -174,7 +177,7 @@
 - **部署与配对说明**：`WIP — 待前端工坊与协议确定后补充。`
 
 ### 3. `demo/` 临时验证脚本说明
-- 仓库 [demo/](demo/) 目录当前保留着早先在 MicroPython 下针对盒马 2.13" `HINK-E0213A07-A1` 的基础点屏驱动与字库测试代码，**仅作屏幕引脚时序验证参考，不代表本仓库最终 ESP32-C6 量产固件**。
+- 仓库 [demo/](demo/) 目录当前保留着在 MicroPython 下针对盒马 2.13" `HINK-E0213A07-A1` (`panel="zif"`) 与 `HINK-E0213A41-FPC` (`panel="solder"`) 的基础点屏驱动与字库测试代码，**仅作屏幕引脚时序验证参考，不代表本仓库最终 ESP32-C6 量产固件**。
 
 ---
 

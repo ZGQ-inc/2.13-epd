@@ -11,6 +11,8 @@ START_HOUR    = 00
 START_MINUTE  = 00
 START_SECOND  = 0
 ROTATION      = 1
+# 选择屏幕版本："zif" (HINK-E0213A07-A1) 或 "solder" (HINK-E0213A41-FPC)
+PANEL         = "zif"
 FONT_FILE     = "unifont-14-12888-16.v3.bmf"
 
 def sync_dummy_time(year, month, day, weekday, hour, minute, second):
@@ -37,7 +39,7 @@ def get_12h_time():
     
     return date_str, week_str, time_str, am_pm, second
 
-def main():
+def main(panel=PANEL):
     print("初始化 SPI 硬件")
     spi = SPI(1, baudrate=2000000, polarity=0, phase=0, sck=Pin(4), mosi=Pin(6))
     
@@ -46,9 +48,9 @@ def main():
     rst = Pin(1, Pin.OUT, value=1)
     busy = Pin(0, Pin.IN)
 
-    print("初始化驱动")
-    # 从配置区读取旋转参数
-    epd = EPD_2in13(spi, cs, dc, rst, busy, rotation=ROTATION)
+    print(f"初始化驱动 (panel={panel})")
+    # 从配置区读取旋转与屏幕版本参数
+    epd = EPD_2in13(spi, cs, dc, rst, busy, rotation=ROTATION, panel=panel)
 
     print("加载字库")
     font = ufont.BMFont(FONT_FILE)
