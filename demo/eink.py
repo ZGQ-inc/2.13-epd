@@ -99,12 +99,44 @@ def demo_rotation(epd):
         epd.line(0, 0, w - 1, h - 1, 1)
 
         epd.display()
-        time.sleep(3)
+        time.sleep(2)
+
+
+def demo_partial(epd):
+    print(f"演示差分局刷 + 抗残影全清屏（panel={epd.panel}, keep_power=True）")
+    epd.set_rotation(1)
+    epd.fill(0)
+    epd.rect(0, 0, epd.width, epd.height, 1)
+    epd.text("PARTIAL + CLEAR DEMO", 10, 10, 1)
+    t0 = time.ticks_ms()
+    epd.display_full()
+    print(f"  fast_full: {time.ticks_diff(time.ticks_ms(), t0)} ms")
+
+    for i in range(1, 6):
+        epd.fill_rect(10, 32, 192, 60, 0)
+        epd.text(f"STEP: {i}/5", 10, 36, 1)
+        epd.rect(10, 56, 192, 16, 1)
+        epd.fill_rect(12, 58, i * 37, 12, 1)
+        t0 = time.ticks_ms()
+        epd.display_partial(keep_power=True)
+        print(f"  partial #{i}: {time.ticks_diff(time.ticks_ms(), t0)} ms")
+
+    # 局部刷新后的抗残影全屏擦除（快刷 DC 平衡反转清屏）
+    epd.power_off()
+    t0 = time.ticks_ms()
+    epd.clear(0)
+    print(f"  anti-ghost clear (white): {time.ticks_diff(time.ticks_ms(), t0)} ms")
+
+    # 再写一页干净结果展示
+    epd.rect(0, 0, epd.width, epd.height, 1)
+    epd.text("CLEAR OK (NO GHOST)", 10, 46, 1)
+    epd.display_partial(keep_power=False)
+    time.sleep(2)
 
 
 def main(panel=PANEL):
     print("初始化 SPI 硬件")
-    spi = SPI(1, baudrate=2000000, polarity=0, phase=0, sck=Pin(4), mosi=Pin(6))
+    spi = SPI(1, baudrate=10000000, polarity=0, phase=0, sck=Pin(4), mosi=Pin(6))
 
     cs = Pin(7, Pin.OUT, value=1)
     dc = Pin(3, Pin.OUT, value=0)
@@ -121,6 +153,7 @@ def main(panel=PANEL):
     demo_bounds(epd)
     demo_drawing_api(epd)
     demo_rotation(epd)
+    demo_partial(epd)
 
     print("演示结束")
     # 注意：刷新完后务必休眠，否则长时间加电会损坏屏幕膜片

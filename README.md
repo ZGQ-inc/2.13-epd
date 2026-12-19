@@ -93,9 +93,11 @@
 │   ├── 3d_models/                     # 可编辑参数化 .step 结构文件与自建器件 3D 模型 (components/)
 │   └── renders/                       # KiCad 全器件 & 空板 3D 实物渲染图 + 外壳空间堆叠验证图
 │
-└── demo/                              # 临时硬件点屏验证用的历史 MicroPython 测试脚本 (非最终固件)
-    ├── epd2in13.py                    # 2.13" 通用驱动参考（panel="zif" / "solder" 切换 A07-A1 与 A41-FPC）
-    └── eink*.py / ufont.py            # 时钟/字库屏幕基础点亮示例
+└── demo/                              # 硬件点屏与性能验证 MicroPython 示例脚本
+    ├── epd2in13.py                    # 2.13" 通用驱动（zif: SSD1675A 70B / solder: SSD1675B 100B；快刷/双周期清屏/局刷/viper 打包）
+    ├── eink.py / einkcn.py / einktime.py  # 边界/绘图/局刷清残影/中文/时钟（修复唤醒重初始化，每 15 分钟快刷清残影）
+    ├── bad_apple.py                   # 完整 219s Bad Apple!! 离线播放器（0.1 FPS 字符串现场计算 0x3A/0x3B/TP，持续补驱防发灰）
+    └── bad_apple_138x104.bin          # 138x104 (4:3) 30.0 FPS XOR+zlib 流式压缩点位文件（1.18 MB，deflate.DeflateIO 直读 Flash）
 ```
 
 > 📌 规划中的固件源码 (`src/` / `firmware/`) 与前端控制端 (`cf_pages/` / `tools/`) 目前处于留空 **WIP** 状态，待软件开发完成后补充接入。

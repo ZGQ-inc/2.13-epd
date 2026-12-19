@@ -41,7 +41,7 @@ def get_12h_time():
 
 def main(panel=PANEL):
     print("初始化 SPI 硬件")
-    spi = SPI(1, baudrate=2000000, polarity=0, phase=0, sck=Pin(4), mosi=Pin(6))
+    spi = SPI(1, baudrate=10000000, polarity=0, phase=0, sck=Pin(4), mosi=Pin(6))
     
     cs = Pin(7, Pin.OUT, value=1)
     dc = Pin(3, Pin.OUT, value=0)
@@ -60,25 +60,37 @@ def main(panel=PANEL):
                     START_HOUR, START_MINUTE, START_SECOND)
 
     print("启动时钟循环")
+    refresh_count = 0
+    woken = True
     while True:
         date_str, week_str, time_str, am_pm, current_sec = get_12h_time()
-        
+
         print(f"正在刷新时间: {date_str} {time_str} {am_pm}")
-        
-        epd.fill(0) 
-        
+
+        if not woken:
+            epd.init_hw()
+            woken = True
+
+        epd.fill(0)
+
         font.text(epd, date_str, 10, 5, color=1, bg_color=0, font_size=20)
         font.text(epd, week_str, 145, 5, color=1, bg_color=0, font_size=20)
         font.text(epd, time_str, 15, 40, color=1, bg_color=0, font_size=56)
         font.text(epd, am_pm, 180, 50, color=1, bg_color=0, font_size=28)
-        
-        epd.display()
-        
-        epd.sleep() 
+
+        # 每 15 分钟走一次抗残影清屏/快刷，其余分钟用差分局刷省电又快
+        if refresh_count > 0 and (refresh_count % 15) != 0:
+            epd.display_partial(keep_power=False)
+        else:
+            epd.display_full()
+        refresh_count += 1
+
+        epd.sleep()
+        woken = False
 
         actual_sec = time.localtime()[5]
         sleep_sec = 60 - actual_sec
-        
+
         print("等待下一次刷新")
         time.sleep(sleep_sec)
 

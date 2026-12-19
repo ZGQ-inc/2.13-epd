@@ -8,7 +8,7 @@ PANEL = "zif"
 
 def main(panel=PANEL):
     print("初始化 SPI 硬件")
-    spi = SPI(1, baudrate=2000000, polarity=0, phase=0, sck=Pin(4), mosi=Pin(6))
+    spi = SPI(1, baudrate=10000000, polarity=0, phase=0, sck=Pin(4), mosi=Pin(6))
     
     cs = Pin(7, Pin.OUT, value=1)
     dc = Pin(3, Pin.OUT, value=0)
