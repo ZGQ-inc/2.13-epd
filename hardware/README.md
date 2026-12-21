@@ -5,7 +5,11 @@
 > 📘 **深入阅读电路与结构巧思**：详见 **[`DESIGN.md`](DESIGN.md)**（涵盖 `D5+Q3` 旁路供电、`CW2217BAAD` 开尔文采样、`NT3H2111` 单线圈 NFC、`AW9523B` 零待机设计、排线铣槽、双前壳/双后盖 `build123d` 结构、加高侧键及已知局限）。  
 > 🧩 **跨版本通用附件**：**[通用 NFC 天线 FPC v3 & 12 拼版 (`nfc_fpc_universal/`)](nfc_fpc_universal/README.md)**（零交叉 `0.35/0.40mm` 全同心 `R` 圆角、`98.8×98.8mm` 12 拼） · **[通用超薄磁吸配重底座 v3 (`universal_v_stand/`)](universal_v_stand/README.md)**（`64×35×9.95mm ≤1cm`、适配 `Fe5×2+Fe10` 汽车铁块、独立侧暗线隧道、`4×N52` 墙面磁吸、`4×Ø6×0.5mm` 脚垫）。
 
-## 🖼️ 最新硬件与外壳渲染画廊 (`renders/`)
+## 🖼️ 最新硬件与外壳渲染画廊
+
+| `combo_v3` 主板正面 (`F.Cu`) | `combo_v3` 主板背面 (`B.Cu`) | `combo_v3` 等轴测 (`ISO`) | 3 拼版 (`panel_combo_3up`) |
+| :---: | :---: | :---: | :---: |
+| <img src="pcb_combo_v3/renders/combo_v3_top.png" width="210" alt="2.13 combo_v3 Top"> | <img src="pcb_combo_v3/renders/combo_v3_bottom.png" width="210" alt="2.13 combo_v3 Bottom"> | <img src="pcb_combo_v3/renders/combo_v3_iso.png" width="210" alt="2.13 combo_v3 ISO"> | <img src="panel_combo_3up/renders/panel_combo_3up_top.png" width="210" alt="2.13 3-UP Panel"> |
 
 | 参数总览与正交三视图 | 产品多角度渲染 | 内部结构特写 | 精确剖面图 |
 | :---: | :---: | :---: | :---: |
