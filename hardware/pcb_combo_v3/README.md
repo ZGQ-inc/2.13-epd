@@ -1,0 +1,38 @@
+# `pcb_combo_v3` — `SY6970QCC` + `W25Q128JVPIQ` + 模块化 `J_EXT` 主板
+
+基于 [`../pcb_combo/`](../pcb_combo/) 新建并优化的独立工程（未改动原 `pcb_combo/`；废弃的 `pcb_zif/` 与 `pcb_solder/` 已归档至 `2.13epd/local/archive_hardware/`）：
+
+- **充电与反向供电**：以 `SY6970QCC`（`U3`, `QFN-24 4×4mm`, I²C `0x6A`, `C5357542`）+ `L_CHG`（`1.0 µH 2520`, `C98348`）替代 `TP4057 + D5 + Q3 + R6`，支持 `5V OTG` 反向供电与 NVDC 电源路径管理，保留 `CW2217BAAD` 与充电/满电双指示灯（新增 `Q_STAT_INV`）。
+- **外置 Flash**：`W25Q128JVPIQ`（`U12`, `WSON-8 6×5mm`, `3.3V / 16MB`, `C190862`）+ `C_FL` + `R_FL_CS` 全部置于**正面 `F.Cu` 天线左侧**（`U12` `rot=180°`，SPI 脚远离 `ANT1`；背面屏幕下方保持完全平整）。
+- **本轮深审优化**：
+  - `R2, R3`（I²C 上拉）由 `4.7 kΩ` 升级至 **`2.2 kΩ`（`0402WGF2201TCE`, `C25879`）**，适配板载多从机 + 外置模块化总线电容负载。
+  - 新增 `R_EPDCS`（`10 kΩ 0402`, `C25744`, `F.Cu (22.50, 15.50)`）将 `EPD_CS` 上拉至 `VCC_3V3`，避免启动阶段 `AW9523B` 配置 `P1_2` 前片选悬空误触发。
+  - 新增 `D_VBUS`（`PESD5V0S1BL,315`, `DFN1006`, `C84374`, `F.Cu (39.50, 7.75)`）于 `J1.A4/A1` 旁提供 `5V VBUS` 双向 ESD 防护。
+  - 新增背面 `B.Cu` 齐平 4P `1.27 mm` 裸焊盘扩展口 **`J_EXT`**（`(25.50, 1.90)`，`1=EXT_5V, 2=GND, 3=I2C_SDA, 4=I2C_SCL`，丝印 `EXT:5V G SDA SCL`，无锡膏、不进 BOM/CPL、不改外壳）；`J1` `CC1/CC2` 保持标准 `5.1 kΩ Rd`、`SBU` 悬空。
+  - **PPTC / OTG 防护与硬件加密**：
+    - `F_BAT`（`SL0805200`, `2.0A/4.0A 6V 0805`, `C70158`, `F.Cu (6.80, 24.40)`）：串于 `J2.1 (BAT_FUSED)` 与 `BAT_RAW` 之间（`4–45 mΩ`），防板端短路同时不误触发 `SY6970` `5V OTG` 大电流。
+    - `F_EXT`（`0603L050/6AR`, `0.5A 6V 0603`, `C7472536`, `F.Cu (21.90, 5.20)`）：串于 `VBUS` 与 `J_EXT.1 (EXT_5V)` 之间，外接 OTG 模块短路仅断开扩展口而不拖死整机。
+    - `D_EXT_SDA` / `D_EXT_SCL`（`PESD5V0S1BL,315`, `DFN1006`, 复用 `C84374`，`F.Cu (21.15, 18.45)` / `(22.65, 18.30)`）：暴露在 `J_EXT` 的 I²C 线双向 ESD 防护。
+    - `U13`（**`ATECC608B-MAHDA-S`**, `UDFN-8 2×3mm`, I²C `0x60`, `C1518773`, `F.Cu (21.75, 26.80)`, `EP=GND`）+ 去耦 `C_SEC`（`0.1 µF 0402`, `C1525`, `(22.65, 24.20)`）：硬件主密钥/ECDSA/AES-128/离线 2FA 加密协同。
+  - **投板前关键缺陷修复**：
+    - **`SY6970` `Pin 8 (OTG)` 改接可控使能 `OTG_EN`**：从 `GND` 断开，连至 `U11.4 (P1_3)` 并新增下拉电阻 `R_OTG_PD`（`100 kΩ 0402`, `C25741`, `F.Cu (45.80, 12.50) rot=90°`）至 `GND`（复位/高阻阶段硬件关闭 OTG，使能需同时拉高 `OTG_EN` 与置位 `REG03[5]=1`）。
+    - **`R_ILIM` 限流阻值修正**：由 `1 kΩ (C2906864)` 改为 **`330 Ω`（`0402WGF3300TCE`, `C25104`, `F.Cu (31.20, 18.40)`）**，将硬件输入限流上限由 `~355 mA` 提升至 `~1.07 A`（`I_INMAX ≈ 355 / R_ILIM`）。
+  - **量产 DFM 与载流加固（复审轮）**：
+    - **焊盘内过孔清零**：有锡膏 SMD 焊盘内 `0.30 mm` 过孔由 **17 处降至 0 处**（含 `U1.16`, `U6.13`, `U11.11/24`, `U3.5`, `D_EXT_SCL.1`, `F_EXT.1/2`, `C_SEC.1`, `R_EPDCS.1`, `C32.1`, `U5.3`, `U2.6` 等全部外移；仅无锡膏裸焊盘 `J_EXT.3` 保留）。
+    - **散热地过孔与残线清理**：`U3.25`（`SY6970` `EP`）增至 `2` 颗、`U11.25`（`AW9523B` `EP`）`0 → 4` 颗 `GND` 过孔；删除 `12` 段 `<0.005 mm` 零长度残线。
+    - **电源主干分段加宽（总计 `+136.16 mm`）**：`BAT_NEG`（`J2.2→R_SNS.1`）`135.9 → 59.4 mΩ`（**-56%**）、`VBUS`（`J1.A4→F_EXT.1`）`231.9 → 154.6 mΩ`（**-33%**）、`BAT_RAW`（`F_BAT.2→U3.13`）`118.5 → 91.6 mΩ`（**-23%**）、`BAT_FUSED` `19.3 → 15.4 mΩ`、`EXT_5V` `43.3 → 39.0 mΩ`。
+- **引脚重分配**（复用 `AW9523BTQR` 空脚）：`U1.19 → FLASH_CS`、`U1.25 → SPI_MISO`、`U11.3 (P1_2) → EPD_CS`、`U11.4 (P1_3) → OTG_EN`、`U11.10 (P0_4) → EPD_BUSY`、`U11.11 (P0_5) → CHG_INT`。
+- **生产与导入交付**：
+  - DRC：`kicad-cli pcb drc --severity-all --all-track-errors` **`errs=0, warns=0, unconn=0`**（见 [`drc_combo_v3.json`](drc_combo_v3.json)）。
+  - BOM / CPL：[`BOM_SZLCSC_Pro_v3.csv`](BOM_SZLCSC_Pro_v3.csv) · [`BOM_JLCSMT_Pro_v3.csv`](BOM_JLCSMT_Pro_v3.csv)（**63 行 / 137 颗**，含 `J3`；`BOM - PCB = []`）· [`CPL_JLCSMT_Pro_v3.csv`](CPL_JLCSMT_Pro_v3.csv)（**136 颗**贴片，排除 `M1`/`J3_SLD`/`J_EXT`/`TP*`/`C19`/`R_ADC1`/`R_ADC2`）。
+  - Gerber / KiCad 3 文件包：[`Gerber_PCB_combo_v3.zip`](Gerber_PCB_combo_v3.zip)（13 文件）· [`epd213_c6_combo_v3.zip`](epd213_c6_combo_v3.zip)。
+  - EasyEDA Pro 导入包（KiCad 8 清洗、无 `.epro2`）：[`../eda_pro/epd213_c6_combo_v3_EasyEDA_Pro_Import.zip`](../eda_pro/epd213_c6_combo_v3_EasyEDA_Pro_Import.zip) · 拼板导入包 [`../eda_pro/epd213_panel_combo_3up_EasyEDA_Pro_Import.zip`](../eda_pro/epd213_panel_combo_3up_EasyEDA_Pro_Import.zip)（均 **`0/0/0`**）。
+  - 渲染图：[`renders/combo_v3_top.png`](renders/combo_v3_top.png)、[`renders/combo_v3_bottom.png`](renders/combo_v3_bottom.png)、[`renders/combo_v3_iso.png`](renders/combo_v3_iso.png)。
+
+## 正式投板前说明
+
+1. 原理图（`.kicad_sch`）与固件未在本轮同步，导入包仅包含已验证零错误的 PCB 与 BOM/CPL（避免旧原理图网表冲突）；`.epro2` 由用户在 EasyEDA Pro 导入后自行保存。
+2. 密集焊盘出口处仍有少量 `0.115–0.128 mm` 颈缩短段；`U12` 距 `ANT1` 禁布区约 `0.92 mm`，建议首版实测 BLE / Wi-Fi 6 射频表现。
+3. `J1` `CC1/CC2` 仍为标准 `5.1 kΩ Rd`、`SBU` 与 `SY6970` `D+/D-` / `QON#` 悬空：支持 `J_EXT` 扩展口与无源 `C-to-A / A-to-C` OTG，不支持 `C-to-C` 直连手机/平板反向协商（DRP）。
+4. `ATECC608B-MAHDA-S` 的 Config Zone 锁定不可逆，建议首版先用开发板验证配置槽位后再锁片。
+5. `CW2217BAAD`（`U4.13` `EP`）保持悬空 NC（防止与 `GND`/`BAT_NEG` 误接短接 `R_SNS` `10 mΩ`）；`U12`（`W25Q128JVPIQ`）`EP` 采用 4 块分格钢网且下方 0 过孔，符合 Winbond 手册规范；Gerber `gbrjob` 元数据标注 `ENIG`，实际下单在嘉立创页面选择 `无铅OSP` 即可。

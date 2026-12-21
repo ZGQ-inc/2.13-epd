@@ -102,36 +102,54 @@ def demo_rotation(epd):
         time.sleep(2)
 
 
-def demo_partial(epd):
-    print(f"演示差分局刷 + 抗残影全清屏（panel={epd.panel}, keep_power=True）")
+def demo_modes(epd):
+    """演示 4 种标准刷新模式：全刷1次 / 全刷2次 / 局部反色刷新 / 局部刷新。"""
+    print(f"演示 4 种刷新模式（panel={epd.panel}）")
     epd.set_rotation(1)
+
+    # 1. 全刷 1 次（单周期 AC 快刷）
     epd.fill(0)
     epd.rect(0, 0, epd.width, epd.height, 1)
-    epd.text("PARTIAL + CLEAR DEMO", 10, 10, 1)
+    epd.text("1: FULL_1 (FAST)", 10, 10, 1)
     t0 = time.ticks_ms()
-    epd.display_full()
-    print(f"  fast_full: {time.ticks_diff(time.ticks_ms(), t0)} ms")
+    epd.display_full_1()
+    print(f"  1 full_1: {time.ticks_diff(time.ticks_ms(), t0)} ms")
+    time.sleep(1)
 
-    for i in range(1, 6):
-        epd.fill_rect(10, 32, 192, 60, 0)
-        epd.text(f"STEP: {i}/5", 10, 36, 1)
-        epd.rect(10, 56, 192, 16, 1)
-        epd.fill_rect(12, 58, i * 37, 12, 1)
+    # 2. 局部刷新（无闪烁差分）
+    epd.fill_rect(10, 30, 192, 62, 0)
+    epd.text("4: PARTIAL (NO FLASH)", 10, 34, 1)
+    for i in range(1, 5):
+        epd.fill_rect(10, 56, 192, 18, 0)
+        epd.rect(10, 56, 192, 18, 1)
+        epd.fill_rect(12, 58, i * 47, 14, 1)
         t0 = time.ticks_ms()
         epd.display_partial(keep_power=True)
-        print(f"  partial #{i}: {time.ticks_diff(time.ticks_ms(), t0)} ms")
-
-    # 局部刷新后的抗残影全屏擦除（快刷 DC 平衡反转清屏）
+        print(f"  4 partial #{i}: {time.ticks_diff(time.ticks_ms(), t0)} ms")
     epd.power_off()
-    t0 = time.ticks_ms()
-    epd.clear(0)
-    print(f"  anti-ghost clear (white): {time.ticks_diff(time.ticks_ms(), t0)} ms")
 
-    # 再写一页干净结果展示
+    # 3. 局部反色刷新（仅目标框内反色落墨，外围 0V 不闪）
+    epd.fill_rect(10, 30, 192, 62, 0)
+    epd.text("3: PARTIAL_INVERT", 10, 34, 1)
+    epd.rect(10, 56, 192, 18, 1)
+    epd.text("BOX CLEANED!", 52, 61, 1)
+    t0 = time.ticks_ms()
+    epd.display_partial_invert(rect=(10, 30, 192, 62))
+    print(f"  3 partial_invert: {time.ticks_diff(time.ticks_ms(), t0)} ms")
+    time.sleep(1)
+
+    # 4. 全刷 2 次（双周期 AC 强力抗残影清屏）
+    t0 = time.ticks_ms()
+    epd.fill(0)
     epd.rect(0, 0, epd.width, epd.height, 1)
-    epd.text("CLEAR OK (NO GHOST)", 10, 46, 1)
-    epd.display_partial(keep_power=False)
+    epd.text("2: FULL_2 (CLEAR OK)", 10, 46, 1)
+    epd.display_full_2()
+    print(f"  2 full_2: {time.ticks_diff(time.ticks_ms(), t0)} ms")
     time.sleep(2)
+
+
+def demo_partial(epd):
+    demo_modes(epd)
 
 
 def main(panel=PANEL):

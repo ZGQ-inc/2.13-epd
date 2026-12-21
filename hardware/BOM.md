@@ -41,7 +41,35 @@
 | **D1, D3, D4, D5** | `MBR0540` | `SOD-123F` | `C77337` | ✅ | ✅ | 肖特基二极管 |
 | **R_ADC1/2** | `1 MΩ 1%` (×2) | `0402` | `C26083` | ❌ DNP | ✅ | Lite 版复用 `IMU_INT` (`GPIO5 / ADC1_CH5`) 电池分压采样 |
 
-> **BOM 统计**：`pcb_zif` Pro **56 行 / 120 颗**（`CPL` 119）、Lite **45 行 / 99 颗**（`CPL` 99）；`pcb_solder` Pro **55 行 / 119 颗**（`CPL` 118）、Lite **44 行 / 98 颗**（`CPL` 98）。完整采购与单套参考见 [`PRICE_REFERENCE.md`](PRICE_REFERENCE.md)。
+> **BOM 统计**：`pcb_combo_v3`（`SY6970 + OTG_EN + R_ILIM 330Ω + W25Q128 + R_EPDCS + PPTC/OTG/ESD + ATECC608B + 2.2kΩ I²C + J_EXT`）Pro **63 行 / 137 颗**（`CPL` **136** 颗，含 `J3`，详见 [`pcb_combo_v3/BOM_SZLCSC_Pro_v3.csv`](pcb_combo_v3/BOM_SZLCSC_Pro_v3.csv)、[`pcb_combo_v3/BOM_JLCSMT_Pro_v3.csv`](pcb_combo_v3/BOM_JLCSMT_Pro_v3.csv) 与 [`pcb_combo_v3/CPL_JLCSMT_Pro_v3.csv`](pcb_combo_v3/CPL_JLCSMT_Pro_v3.csv)）；原 `pcb_zif`/`pcb_solder` 已归档至 `local/archive_hardware/`。完整采购与单套参考见 [`PRICE_REFERENCE.md`](PRICE_REFERENCE.md)。
+
+---
+
+## 一（补）、 `pcb_combo_v3`（`SY6970QCC` + `W25Q128JVPIQ` 原型）相对 `pcb_combo` 补充采购 BOM 与改线
+
+基于 [`pcb_combo/`](pcb_combo/) 新建，背面保持平整（`U12`/`C_FL`/`R_FL_CS` 全在正面 `F.Cu` 天线左侧），**DRC `0 / 0 / 0`**（78 脚网表 0 不匹配）。相对现有 `pcb_combo` / `pcb_zif` Pro BOM 的物料增减如下：
+
+| 动作 | 位号 | 型号 / 规格 | 封装 | LCSC 编号 | 单套变更 | 5 套补买 | 备注 |
+| :---: | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
+| **新增** | `U3` | `SY6970QCC` | `QFN-24-1EP_4x4mm` | `C5357542` | `+1` | **5** | 替换原 `TP4057`（`C440390`），支持 `5V OTG` 反向供电（I²C `0x6A`） |
+| **新增** | `U12` | `W25Q128JVPIQ` | `WSON-8-1EP_6x5mm` | `C190862` | `+1` | **5** | 3.3V `128Mbit (16MB)` SPI NOR Flash，贴正面 `F.Cu` 天线左侧 |
+| **新增** | `L_CHG` | `WPN252012H1R0MT` (`1.0µH 4.2A`) | `L_2520_2.5x2mm` | `C98348` | `+1` | **5** | `SY6970` 同步升降压电感 |
+| **新增/升级** | `C4,C17,C24,C_PMID` | `CL10A106MA8NRNC` (`10µF 25V X5R`) | `0603` | `C96446` | `+4` | **20** | 新增 `C_PMID`，并将原 `C4/C17/C24` 统一升级为 25V 耐压 |
+| **增补** | `Q_STAT_INV` | `AO3400A` | `SOT-23` | `C347475` | `+1`（5→6） | **5**\* | 充电完成反相驱动 `LED3`；原余料足够可免补 |
+| **修正** | `R_ILIM` | `0402WGF3300TCE` (`330Ω 1%`) | `0402` | `C25104` | `+1`（替代原 `1kΩ`） | **5** | `SY6970` 硬件 `ILIM` 由 `~355mA` 升至 `~1.07A`（`R22/R24` 仍为 `C2906864` ×2） |
+| **增补** | `R_OTG_PD` | `0402WGF1003TCE` (`100kΩ 1%`) | `0402` | `C25741` | `+1`（10→11） | **5**\* | `OTG_EN` 下拉，复位期间硬件关闭升压；立创 MOQ=100，已买过通常免补 |
+| **增补** | `R_CINT,R_EPDCS,R_FL_CS,R_STAT_PU,R_TS_PD,R_TS_PU` | `0402WGF1002TCE` (`10kΩ 1%`) | `0402` | `C25744` | `+6`（8→14） | **30**\* | 含 `EPD_CS` 上拉；立创 MOQ=100，已买过通常免补 |
+| **替换** | `R2,R3` | `0402WGF2201TCE` (`2.2kΩ 1%`) | `0402` | `C25879` | `2`（替换 `C25900`） | **10** | I²C 强上拉，适配板载多从机与外置 `J_EXT` 模块总线 |
+| **新增** | `D_VBUS,D_EXT_SDA,D_EXT_SCL` | `PESD5V0S1BL,315` (`5V` 双向 TVS) | `DFN1006` | `C84374` | `+3` | **15** | `J1` `VBUS` + `J_EXT` I²C 线双向 ESD 防护 |
+| **新增** | `F_BAT` | `SL0805200` (`2.0A/4.0A 6V` PPTC) | `0805` | `C70158` | `+1` | **5** | `J2.1 (BAT_FUSED)` ↔ `BAT_RAW` 自恢复保护（`4–45 mΩ`） |
+| **新增** | `F_EXT` | `0603L050/6AR` (`0.5A 6V` PPTC) | `0603` | `C7472536` | `+1` | **5** | `VBUS` ↔ `J_EXT.1 (EXT_5V)` OTG 模块限流隔离 |
+| **新增** | `U13` | `ATECC608B-MAHDA-S` (I²C `0x60`) | `UDFN-8 2×3mm` | `C1518773` | `+1` | **5** | 硬件安全加密芯片（`EP=GND`，配 `C_SEC 0.1µF`） |
+| **新增（裸焊盘）** | `J_EXT` | `EXT_I2C_4P_P1.27_SMD_Pad` | `B.Cu 4P` | — | `0` | **0** | 背面齐平扩展焊盘（`EXT_5V/GND/SDA/SCL`），无锡膏、不进 BOM/CPL |
+| **增补** | `C_BTST,C_FL,C_SEC` | `CL05B104KO5NNNC` (`0.1µF 16V X7R`) | `0402` | `C1525` | `+3`（9→12） | **15**\* | 含 `U13` 去耦；立创 MOQ=100，已买过通常免补 |
+| **复用** | `C_REGN` | `CL10A475KO8NNNC` (`4.7µF 16V X5R`) | `0603` | `C19666` | `0`（仍 2） | **0** | 复用原 `C4` 的 `C19666` |
+| **取消** | `U3(旧),D5,Q3,R5,R6,R_CHRG_PU,C17/C24(旧10V)` | `TP4057/MBR0540/AO3401A/3.3k/100k/10uF_10V` | — | — | `-1/-1/-1/-1/-2/-2` | — | 省去旧线性充电与旁路件（`C19702` 4→2、`C25741` 12→11(含 `R_OTG_PD`)、`C77337` 4→3、`C347476` 4→3、`C25890` 1→0） |
+
+> \* 号阻容与 `AO3400A` 为原有同编号物料，若此前已按立创 MOQ 采购通常无需额外补单。`pcb_combo_v3` 引脚改线：`U1.19 (GPIO15) → FLASH_CS`、`U1.25 (GPIO20) → SPI_MISO`、`U11.3 (P1_2) → EPD_CS`、`U11.4 (P1_3) → OTG_EN`、`U11.10 (P0_4) → EPD_BUSY`、`U11.11 (P0_5) → CHG_INT`。
 
 ---
 

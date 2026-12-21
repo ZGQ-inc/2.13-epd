@@ -12,7 +12,7 @@ from epd2in13 import EPD_2in13
 PANEL = "zif"                        # "zif" (HINK-E0213A07-A1 / SSD1675A) 或 "solder" (HINK-E0213A41-FPC / SSD1675B)
 FPS = "30"                         # 精确到 0.1 FPS 的字符串，如 "4.7" / "6.0" / "8.0" / "10.5" / "17.0" / "30.0" / "60.0"
 SUSTAIN = True                       # True: 每帧补驱 BB=0x40/WW=0x80 防越播越淡（且跳过 0x26，可冲 30~60 FPS）
-CLEAR_EVERY_SEC = 0                  # >0 时每隔 N 秒执行一次双周期抗残影清屏（0 = 全程流畅不闪）
+CLEAR_EVERY_SEC = 30                 # 每隔 N 秒执行一次双周期抗残影清屏，避免长视频直流累积（0 = 关闭）
 DATA_FILE = "bad_apple_138x104.bin"
 SPI_BAUD = 20000000
 
@@ -37,14 +37,20 @@ def _xor_into(dst: ptr8, delta: ptr8, n: int):
         dst[i] ^= delta[i]
 
 
+@micropython.viper
+def _invert_into(src: ptr8, dst: ptr8, n: int):
+    for i in range(n):
+        dst[i] = src[i] ^ 0xFF
+
+
 def calc_timing(fps_str, panel, sustain=True):
     """根据精确到 0.1 的 FPS 字符串现场计算 (reg_3a, reg_3b, tp, est_ms, est_fps)。"""
     fps_val = float(str(fps_str).strip())
     if fps_val <= 0:
         raise ValueError(f"FPS must be > 0, got {fps_str!r}")
     fps_val = round(fps_val, 1)
-    # 预留 SPI + deflate 解压开销（sustain 只写 0x24 约 2.0ms；差分需写 0x26+0x24 约 3.5ms）
-    overhead_ms = 2.0 if sustain else 3.5
+    # 始终写入 0x26+0x24（保证静态侧栏 0.00V 零直流偏置），预留约 3.5ms SPI+解压开销
+    overhead_ms = 3.5
     budget_ms = max(2.9, 1000.0 / fps_val - overhead_ms)
 
     table = _TIMING_TABLES[panel]
@@ -66,20 +72,15 @@ def calc_timing(fps_str, panel, sustain=True):
     return r3a, r3b, tp, est_ms, est_fps
 
 
-def _build_lut(panel, tp, sustain):
+def _build_lut(panel, tp):
+    """始终使用差分表（BB=WW=0V）：静止侧栏 0x26==0x24 永远吃 0V，杜绝直流烧印。"""
     if panel == "solder":
         lut = bytearray(100)
-        if sustain:
-            lut[0] = 0x40; lut[10] = 0x80; lut[20] = 0x40; lut[30] = 0x80
-        else:
-            lut[10] = 0x80; lut[20] = 0x40
+        lut[10] = 0x80; lut[20] = 0x40
         lut[50] = tp
         return lut
     lut = bytearray(70)
-    if sustain:
-        lut[0] = 0x40; lut[7] = 0x80; lut[14] = 0x40; lut[21] = 0x80
-    else:
-        lut[7] = 0x80; lut[14] = 0x40
+    lut[7] = 0x80; lut[14] = 0x40
     lut[35] = tp
     return lut
 
@@ -115,6 +116,8 @@ def _draw_sidebars_and_clear(epd, vid_w, fps_label, est_ms):
     epd.text(fps_label, tx, 32, 1)
     epd.text("FPS", x_right + 6, 52, 1)
     epd.display(mode="clear")
+    # 关键：同步 0x26 与当前侧栏帧完全一致，保证后续局刷时两侧静止像素始终为 0V（防直流烧印）
+    epd._write_ram(0x26, epd._tx_buf)
 
 
 def _wr_win(epd, cmd, y0, buf):
@@ -158,8 +161,8 @@ def main(panel=PANEL, fps=FPS, sustain=SUSTAIN, clear_every_sec=CLEAR_EVERY_SEC,
 
         y0 = (epd.phys_h - vid_w) // 2
         y1 = y0 + vid_w - 1
-        lut = _build_lut(epd.panel, tp, sustain)
-        trig_cmd = 0x04 if sustain else 0x0C
+        lut = _build_lut(epd.panel, tp)
+        trig_cmd = 0x0C  # 始终走 Mode 2 差分，配合侧栏 0x26==0x24 实现静态区 0V
         frame_period_ms = 1000.0 / float(fps_str)
 
         _draw_sidebars_and_clear(epd, vid_w, fps_str, est_ms)
@@ -175,7 +178,7 @@ def main(panel=PANEL, fps=FPS, sustain=SUSTAIN, clear_every_sec=CLEAR_EVERY_SEC,
         _enter_video_mode()
 
         cur = bytearray(b"\xFF" * frame_bytes)
-        prev = bytearray(b"\xFF" * frame_bytes) if not sustain else None
+        aux = bytearray(b"\xFF" * frame_bytes)  # sustain=True 存 ~cur，sustain=False 存上一帧 prev
         delta = bytearray(frame_bytes)
         mv_delta = memoryview(delta)
 
@@ -204,8 +207,8 @@ def main(panel=PANEL, fps=FPS, sustain=SUSTAIN, clear_every_sec=CLEAR_EVERY_SEC,
                         time.sleep_ms(1)
                     _draw_sidebars_and_clear(epd, vid_w, fps_str, est_ms)
                     _enter_video_mode()
-                    if prev is not None:
-                        prev[:] = b"\xFF" * frame_bytes
+                    if not sustain:
+                        aux[:] = b"\xFF" * frame_bytes
                     next_tick = time.ticks_ms()
                     next_clear = next_tick + int(clear_every_sec * 1000)
 
@@ -229,11 +232,14 @@ def main(panel=PANEL, fps=FPS, sustain=SUSTAIN, clear_every_sec=CLEAR_EVERY_SEC,
                     time.sleep_ms(wait_left)
 
                 if sustain:
+                    # 仅在视频窗口内写 0x26=~cur，让窗口内每帧补驱不发灰、两侧静态文字仍为 0V
+                    _invert_into(cur, aux, frame_bytes)
+                    _wr_win(epd, 0x26, y0, aux)
                     _wr_win(epd, 0x24, y0, cur)
                 else:
-                    _wr_win(epd, 0x26, y0, prev)
+                    _wr_win(epd, 0x26, y0, aux)
                     _wr_win(epd, 0x24, y0, cur)
-                    prev[:] = cur
+                    aux[:] = cur
 
                 epd._send_cmd(0x22); epd._send_data(trig_cmd); epd._send_cmd(0x20)
                 shown += 1

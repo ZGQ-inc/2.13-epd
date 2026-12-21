@@ -21,27 +21,20 @@ hardware/
 ├── BOM.md                     # 核心物料选型与立创元器件清单
 ├── PRICE_REFERENCE.md         # 顶配 (Pro) 硬件成本与单套采购参考价格 (含逐行 BOM 报价)
 ├── PCB_TODO.md                # 下周 PCB 封装/原理图/外壳同步改版精确尺寸清单
-├── pcb_zif/                   # ZIF 翻盖座主控板工程 (0.5mm 24P ZIF, DRC 0/0/0/0)
-│   ├── README.md
-│   ├── epd213_c6_zif.kicad_{pcb,pro,sch,prl}
-│   ├── BOM_JLCSMT_{Pro,Lite}.csv / BOM_SZLCSC_{Pro,Lite}.csv / CPL_JLCSMT*.csv
-│   ├── drc_zif.json           # KiCad DRC 验证报告 (Unconn=0, Errors=0, Parity=0)
-│   ├── epd213_c6_zif.epro2    # 最新直开工程 (2026-12-16，已同步丝印与 4 层覆铜)
-│   ├── Gerber_PCB_zif.zip     # 一键下单 Gerber 压缩包
-│   └── gerber/                # 完整 Gerber + 钻孔文件
-├── pcb_solder/                # 直焊金手指主控板工程 (0.8mm 24P ENIG, DRC 0/0/0/0)
-│   ├── README.md
-│   ├── epd213_c6_solder.kicad_{pcb,pro,sch,prl}
-│   ├── BOM_JLCSMT_{Pro,Lite}.csv / BOM_SZLCSC_{Pro,Lite}.csv / CPL_JLCSMT*.csv
-│   ├── drc_solder.json        # KiCad DRC 验证报告 (Unconn=0, Errors=0, Parity=0)
-│   ├── epd213_c6_solder.epro2 # 最新直开工程 (2026-12-16，已同步丝印与 4 层覆铜)
-│   ├── Gerber_PCB_solder.zip  # 一键下单 Gerber 压缩包
-│   └── gerber/                # 完整 Gerber + 钻孔文件
-├── pcb_combo/                 # 🎯 ZIF + 直焊二合一单设计主板 (65.0×30.6mm, DRC 0/0/0)
+├── pcb_combo/                 # [基线保留] ZIF + 直焊二合一单设计主板 (65.0×30.6mm, DRC 0/0/0)
 │   ├── epd213_c6_combo.kicad_{pcb,pro,prl}
 │   ├── epd213_c6_combo.zip    # 3 文件 KiCad 工程包 (.kicad_pcb / .kicad_prl / .kicad_pro)
 │   └── Gerber_PCB_combo.zip   # 一键下单 Gerber 压缩包 (13 文件)
-├── panel_combo_3up/           # 🎯 单设计 3 拼版 (3× 相同 combo 横排, 75.0×95.8mm, DRC 0/0/0)
+├── pcb_combo_v3/              # 🎯 [当前主线] SY6970 OTG_EN + 330Ω ILIM + 正面 W25Q128 16MB + J_EXT/PPTC/ATECC608B (DRC 0/0/0)
+│   ├── README.md
+│   ├── epd213_c6_combo_v3.kicad_{pcb,pro,prl}
+│   ├── epd213_c6_combo_v3.zip # 3 文件 KiCad 工程包
+│   ├── BOM_SZLCSC_Pro_v3.csv / BOM_JLCSMT_Pro_v3.csv  # 63 行 / 137 颗
+│   ├── CPL_JLCSMT_Pro_v3.csv  # 136 颗贴片坐标
+│   ├── Gerber_PCB_combo_v3.zip # 一键下单 Gerber 压缩包 (13 文件)
+│   ├── drc_combo_v3.json      # KiCad DRC 验证报告 (0 errors / 0 warnings / 0 unconn)
+│   └── renders/               # 正反面与等轴测 3D 渲染图
+├── panel_combo_3up/           # 🎯 单设计 3 拼版 (3× 相同 combo_v3 横排, 75.0×95.8mm, DRC 0/0/0)
 │   ├── epd213_panel_combo_3up.kicad_{pcb,pro,prl}
 │   ├── epd213_panel_combo_3up.zip  # 3 文件 KiCad 工程包 (.kicad_pcb / .kicad_prl / .kicad_pro)
 │   ├── Gerber_Panel_Combo_3UP.zip  # 一键下单 Gerber 压缩包 (13 文件)
@@ -54,7 +47,7 @@ hardware/
 │   ├── nfc_antenna_213.epro2  # 最新直开工程 (2026-12-16，已含底层 0.20mm PI 补强)
 │   ├── Gerber_NFC_FPC.zip     # 一键下单 Gerber 压缩包
 │   └── gerber/                # 完整 Gerber + Stiffener + 钻孔文件
-├── eda_pro/                   # KiCad 8 清洗兼容 EasyEDA Pro 导入包 (ZIF/Solder/NFC FPC 均 ERC=0/DRC=0)
+├── eda_pro/                   # KiCad 8 清洗 EasyEDA Pro 导入包 (combo_v3 / panel_combo_3up 均 DRC=0/0/0，不含 .epro2)
 ├── stl/                       # 9 个直接切片打印的水密 STL (watertight=True)
 │   ├── case_front_zif.stl     # ZIF 版前壳 (14.4mm FPC 弯折槽，对称圆弧下沉 LTR-303ALS-01 光窗)
 │   ├── case_front_solder.stl  # 直焊版前壳 (21.4mm FPC 弯折槽，其余结构同 ZIF)
@@ -73,10 +66,9 @@ hardware/
 
 ## ⚡ 主板版本与硬件亮点
 
-1. **双主控接口可选**：
-   - [`pcb_zif/`](pcb_zif/README.md)：板载 0.5mm 间距 24-Pin 双面接触 ZIF 翻盖座（`AFC24-S24FIC-00`），适合直接插拔常见 0.5mm 排线 2.13" 墨水屏。
-   - [`pcb_solder/`](pcb_solder/README.md)：顶部边缘提供 0.8mm 间距 24-Pin 沉金焊接金手指，适配 `HINK-E0213A41-FPC` 等 0.8mm 排线拆机屏，无需转接板。
-   - **Pro / Lite 双配置共板（已取消 `Std`）**：最新生产工程已全面升级为 **`CW2217BAAD` (`0x64`) + `NT3H2111W0FHKH` (`0x55`) + `QMI8658A` (`0x6B`, 4+3+4+3) + `MLT-5020` + `LCM0720A3134F` + `AW9523BTQR` (`0x5B`) + `TP4057`**，ZIF / Solder / NFC FPC 全部验证 **`DRC=0 / Unconn=0 / Parity=0 / ERC=0`**，详见 [`eda_pro/`](eda_pro/)。
+1. **统一二合一主线（旧 `pcb_zif/` 与 `pcb_solder/` 已归档至 `local/archive_hardware/`）**：
+   - [`pcb_combo_v3/`](pcb_combo_v3/README.md)：**当前主线**（`SY6970QCC` OTG + 正面 `W25Q128JVPIQ` 16MB + `R_EPDCS` + `D_VBUS` + `2.2kΩ` I²C + `J_EXT` 4P 扩展焊盘 + 加粗 `BAT_NEG`），同时保留 `J3`（0.5mm ZIF）与 `J3_SLD`（0.8mm 直焊金手指），**DRC `0/0/0`**。
+   - [`pcb_combo/`](pcb_combo/)：上一代 `TP4057` 二合一基线工程（保留未动）。
 2. **独立双 32.768kHz 晶振设计**：板载主晶振 `Y1` (40MHz) 与两颗 32.768kHz 晶振 **`Y_C6`（ESP32-C6RTC 低功耗时钟）+ `Y2`（`PCF8563T` 外置精准 RTC）**。
 3. **B.Cu 背面测试点阵**：主板背面左上角（远离右上角 `ANT1` 陶瓷天线净空区）预留 2×3 沉金测试焊盘 `TP1..TP6`（`GND`, `3V3`, `EN`, `BOOT`, `5V`, `BAT`）。
 4. **结构与光学细节**：
@@ -125,7 +117,7 @@ hardware/
 | 拼版类型 | 目录与生产包 | 尺寸与排列 | 验证与使用提示 |
 | :--- | :--- | :--- | :--- |
 | **2.13 二合一单设计板 (`pcb_combo`)** | [`pcb_combo/epd213_c6_combo.zip`](pcb_combo/epd213_c6_combo.zip) / [`Gerber_PCB_combo.zip`](pcb_combo/Gerber_PCB_combo.zip) | `65.00 × 30.60 mm` 单板；正面同时集成 `J3`（0.5mm ZIF）与 `J3_SLD`（0.8mm 焊接焊指），24/24 引脚 1:1 对应 | **`DRC 0/0/0`**；装 ZIF 模式时先用高温胶带贴住 `J3_SLD` 避免刷锡短路，装直焊模式时 `J3` 留空不焊 |
-| **2.13 单设计 3 拼版 (`panel_combo_3up`)** | [`panel_combo_3up/epd213_panel_combo_3up.zip`](panel_combo_3up/epd213_panel_combo_3up.zip) / [`Gerber_Panel_Combo_3UP.zip`](panel_combo_3up/Gerber_Panel_Combo_3UP.zip) | **`75.00 × 95.80 mm`**；3× **完全相同** `epd213_c6_combo` 横向并列无旋转，`2.0 mm` 铣槽、`3.0 mm` 工艺边、邮票孔 `NPTH Ø0.55 mm` + `4×Ø2.0 mm` 定位孔 + 双面 Mark 点（5 片 = 15 块板） | **`loops=9, bad_deg=0`、`DRC 0/0/0`**；纯单一设计合规拼版，非混拼 |
+| **2.13 单设计 3 拼版 (`panel_combo_3up`)** | [`panel_combo_3up/epd213_panel_combo_3up.zip`](panel_combo_3up/epd213_panel_combo_3up.zip) / [`Gerber_Panel_Combo_3UP.zip`](panel_combo_3up/Gerber_Panel_Combo_3UP.zip) | **`75.00 × 95.80 mm`**；3× **完全相同** `epd213_c6_combo_v3` 横向并列无旋转，`2.0 mm` 铣槽、`3.0 mm` 工艺边、邮票孔 `NPTH Ø0.55 mm` + `4×Ø2.0 mm` 定位孔 + 双面 Mark 点（5 片 = 15 块板） | **`loops=9, bad_deg=0`、`DRC 0/0/0`**；纯单一设计合规拼版，非混拼 |
 | **通用 NFC 天线 12 拼版 (`nfc_fpc_universal`)** | [`nfc_fpc_universal/Gerber_NFC_Universal_12up_Panel.zip`](nfc_fpc_universal/Gerber_NFC_Universal_12up_Panel.zip) / [`nfc_antenna_universal_12up_panel_EasyEDA_Pro_Import.zip`](nfc_fpc_universal/nfc_antenna_universal_12up_panel_EasyEDA_Pro_Import.zip) | **`98.8 × 98.8 mm`**；`3×4 = 12` 颗通用零交叉 v3 线圈（`29.6 × 19.5 mm`），`0.80 mm` 无铜 PI 断裂桥（5 片 = 60 颗），`2.13` / `3.98` 双平台通用 | **`DRC 0/0/0`**、全匝同心圆角、无 V-CUT，到货用剪刀剪断 PI 桥即分 |
 
 ### 1. 4 层 0.8 mm PCB 推荐下单工艺（最低成本 + 免费项全勾）
@@ -182,6 +174,6 @@ hardware/
 
 ## 🚀 嘉立创 EDA / 打板入口
 
-- **3 文件 KiCad 工程包（`.kicad_pcb` / `.kicad_prl` / `.kicad_pro`）**：[`pcb_combo/epd213_c6_combo.zip`](pcb_combo/epd213_c6_combo.zip)、[`panel_combo_3up/epd213_panel_combo_3up.zip`](panel_combo_3up/epd213_panel_combo_3up.zip)（均含最新 `CMB V2` 丝印与完整覆铜）。
-- **EDA 专业版直开 `.epro2`**：[`pcb_zif/epd213_c6_zif.epro2`](pcb_zif/epd213_c6_zif.epro2)、[`pcb_solder/epd213_c6_solder.epro2`](pcb_solder/epd213_c6_solder.epro2)、[`nfc_fpc/nfc_antenna_213.epro2`](nfc_fpc/nfc_antenna_213.epro2)（⚠️ 2026-12-16 快照**不含**后续 `WS2812B-1313-V6` 方向丝印与 `J3 Pin 1 ↔ 24` 翻转；最新打样请优先用 `Gerber_*.zip` 或重新导入 [`eda_pro/`](eda_pro/) 最新导入包）。
-- **直接上传生产 Gerber**：各目录下 `Gerber_PCB_*.zip`、`Gerber_Panel_Combo_3UP.zip` 与 `Gerber_NFC_Universal_12up_Panel.zip` 均可直接上传嘉立创计价下单。
+- **3 文件 KiCad 工程包（`.kicad_pcb` / `.kicad_prl` / `.kicad_pro`）**：[`pcb_combo_v3/epd213_c6_combo_v3.zip`](pcb_combo_v3/epd213_c6_combo_v3.zip)、[`panel_combo_3up/epd213_panel_combo_3up.zip`](panel_combo_3up/epd213_panel_combo_3up.zip)（均含最新 `CMB V3` 丝印与完整覆铜）。
+- **EasyEDA Pro 导入包（无预生成 `.epro2`，请在专业版导入后自行保存）**：[`eda_pro/epd213_c6_combo_v3_EasyEDA_Pro_Import.zip`](eda_pro/epd213_c6_combo_v3_EasyEDA_Pro_Import.zip)、[`eda_pro/epd213_panel_combo_3up_EasyEDA_Pro_Import.zip`](eda_pro/epd213_panel_combo_3up_EasyEDA_Pro_Import.zip)（KiCad 8 清洗验证 **`DRC 0/0/0`**；原 `zif`/`solder` 已移至 `local/archive_hardware/`）。
+- **直接上传生产 Gerber**：[`pcb_combo_v3/Gerber_PCB_combo_v3.zip`](pcb_combo_v3/Gerber_PCB_combo_v3.zip)、[`panel_combo_3up/Gerber_Panel_Combo_3UP.zip`](panel_combo_3up/Gerber_Panel_Combo_3UP.zip) 与 `Gerber_NFC_Universal_12up_Panel.zip` 均可直接上传嘉立创计价下单。

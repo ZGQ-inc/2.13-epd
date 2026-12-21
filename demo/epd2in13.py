@@ -9,6 +9,22 @@ _PHYS_W = 104
 _PHYS_H = 212
 _VALID_PANELS = ("zif", "solder")
 
+# 4 种标准刷新模式（仿成熟墨水屏产品：全刷1次 / 全刷2次 / 局部反色刷新 / 局部刷新）
+MODE_FULL_1 = "full_1"                  # 全刷 1 次（单周期 AC 快刷：zif ~0.82s / solder ~0.90s）
+MODE_FULL_2 = "full_2"                  # 全刷 2 次（双周期 AC 强力清残影：zif ~1.44s / solder ~1.58s）
+MODE_PARTIAL_INVERT = "partial_invert"  # 局部反色刷新（仅目标区域先反色再落墨，区域外严格 0V 不闪）
+MODE_PARTIAL = "partial"                # 局部刷新（纯差分无闪：zif ~0.35s / solder ~0.46s 热态）
+MODE_OTP = "otp"                        # 原厂波形保底（供深度洗屏或对比）
+
+_MODE_ALIASES = {
+    "full_1": MODE_FULL_1, "full1": MODE_FULL_1, "full": MODE_FULL_1, "fast": MODE_FULL_1, "1": MODE_FULL_1,
+    "full_2": MODE_FULL_2, "full2": MODE_FULL_2, "clear": MODE_FULL_2, "2": MODE_FULL_2,
+    "partial_invert": MODE_PARTIAL_INVERT, "partial_inv": MODE_PARTIAL_INVERT,
+    "local_invert": MODE_PARTIAL_INVERT, "invert": MODE_PARTIAL_INVERT, "3": MODE_PARTIAL_INVERT,
+    "partial": MODE_PARTIAL, "4": MODE_PARTIAL,
+    "otp": MODE_OTP,
+}
+
 # HINK-E0213A07-A1 (ZIF, SSD1675A 70B) 外部全刷/快刷/双周期清屏/局刷波形表
 _ZIF_VOLT_CFG = (0x15, 0x41, 0xA8, 0x32)  # 0x03 (VGH), 0x04 (VSH1/VSH2/VSL)
 _LUT_ZIF_FULL = bytearray([
@@ -187,11 +203,13 @@ class EPD_2in13:
         self.buffer = bytearray(4096)
         self._tx_buf = bytearray(self._frame_len)
         self._prev_buf = bytearray(b"\xFF" * self._frame_len)
+        self._inv_buf = bytearray(self._frame_len)
         self._cmd_buf = bytearray(1)
         self._data_buf = bytearray(1)
         self._has_frame = False
         self._power_on = False
         self._lut_mode = None
+        self._border_val = None  # None: 随模式自动 (全刷0x05白 / 局刷0x80高阻)
         self.partial_count = 0
         self.auto_clear_every = 0  # >0 时每连续局刷 N 次自动执行一次抗残影快刷全刷
 
@@ -297,12 +315,26 @@ class EPD_2in13:
                                 out_byte |= (0x80 >> bit)
                 tx_buf[row_off + hx_byte] = out_byte ^ 0xFF
 
+    def set_border(self, color="auto"):
+        """控制外圈 ~1mm (约 3px) BD 边框电极："white"(0x05) / "black"(0x00) / "hold"(0x80) / "auto"。"""
+        key = str(color).strip().lower()
+        mapping = {"white": 0x05, "black": 0x00, "hold": 0x80, "hiz": 0x80, "auto": None}
+        if key not in mapping:
+            raise ValueError(f"Unsupported border {color!r}, expected white/black/hold/auto")
+        self._border_val = mapping[key]
+        if self._border_val is not None:
+            self._send_cmd(0x3C)
+            self._send_data(self._border_val)
+
+    def _border_for(self, default_val):
+        return default_val if self._border_val is None else self._border_val
+
     def _load_solder_lut(self, mode):
         if self._lut_mode == mode:
             return
         if mode == "fast":
             self._send_cmd(0x3C)
-            self._send_data(0x05)
+            self._send_data(self._border_for(0x05))
             self._send_cmd(0x3A)
             self._send_data(0x1A)  # 100 Hz
             self._send_cmd(0x3B)
@@ -312,7 +344,7 @@ class EPD_2in13:
             self._lut_mode = "fast"
         elif mode == "clear":
             self._send_cmd(0x3C)
-            self._send_data(0x05)
+            self._send_data(self._border_for(0x05))
             self._send_cmd(0x3A)
             self._send_data(0x1A)  # 100 Hz
             self._send_cmd(0x3B)
@@ -322,7 +354,7 @@ class EPD_2in13:
             self._lut_mode = "clear"
         elif mode == "partial":
             self._send_cmd(0x3C)
-            self._send_data(0x80)  # 局刷边框保持高阻，避免边框闪烁
+            self._send_data(self._border_for(0x80))  # 局刷边框保持高阻，避免边框闪烁
             self._send_cmd(0x3A)
             self._send_data(0x1A)  # 100 Hz
             self._send_cmd(0x3B)
@@ -332,7 +364,7 @@ class EPD_2in13:
             self._lut_mode = "partial"
         elif mode == "otp":
             self._send_cmd(0x3C)
-            self._send_data(0x05)
+            self._send_data(self._border_for(0x05))
             if self.fast_otp:
                 self._send_cmd(0x1A)
                 self._send_data(0x64)
@@ -347,25 +379,25 @@ class EPD_2in13:
         if self._lut_mode == mode:
             return
         if mode == "fast":
-            self._send_cmd(0x3C); self._send_data(0x05)
+            self._send_cmd(0x3C); self._send_data(self._border_for(0x05))
             self._send_cmd(0x3A); self._send_data(0x1A)  # 93.9 Hz
             self._send_cmd(0x3B); self._send_data(0x08)
             self._send_cmd(0x32); self._send_bytes(_LUT_ZIF_FAST)
             self._lut_mode = "fast"
         elif mode == "clear":
-            self._send_cmd(0x3C); self._send_data(0x05)
+            self._send_cmd(0x3C); self._send_data(self._border_for(0x05))
             self._send_cmd(0x3A); self._send_data(0x1A)
             self._send_cmd(0x3B); self._send_data(0x08)
             self._send_cmd(0x32); self._send_bytes(_LUT_ZIF_CLEAR)
             self._lut_mode = "clear"
         elif mode == "partial":
-            self._send_cmd(0x3C); self._send_data(0x80)  # 局刷边框高阻不闪
+            self._send_cmd(0x3C); self._send_data(self._border_for(0x80))  # 局刷边框高阻不闪
             self._send_cmd(0x3A); self._send_data(0x1A)
             self._send_cmd(0x3B); self._send_data(0x08)
             self._send_cmd(0x32); self._send_bytes(_LUT_ZIF_PARTIAL)
             self._lut_mode = "partial"
         elif mode == "otp":
-            self._send_cmd(0x3C); self._send_data(0x05)
+            self._send_cmd(0x3C); self._send_data(self._border_for(0x05))
             self._send_cmd(0x3A); self._send_data(_LUT_ZIF_FULL[74])
             self._send_cmd(0x3B); self._send_data(_LUT_ZIF_FULL[75])
             self._send_cmd(0x32); self._send_bytes(_LUT_ZIF_FULL[:70])
@@ -455,85 +487,202 @@ class EPD_2in13:
             self._wait_busy()
             self._power_on = False
 
-    def display(self, mode="fast"):
-        """刷新当前帧。双屏均支持 mode="fast" / "clear" / "partial" / "otp" """
-        if mode == "partial":
-            self.display_partial(keep_power=False)
+    @staticmethod
+    def _normalize_mode(mode):
+        key = str(mode).strip().lower()
+        if key not in _MODE_ALIASES:
+            raise ValueError(
+                f"Unsupported refresh mode {mode!r}, expected full_1/full_2/partial_invert/partial/otp"
+            )
+        return _MODE_ALIASES[key]
+
+    def _rect_to_ram_box(self, rect):
+        """将逻辑矩形 (x, y, w, h) 映射到控制器物理 RAM 区域 (bx0, bx1, py0, py1, m_left, m_right)。"""
+        x, y, w, h = rect
+        if w <= 0 or h <= 0:
+            return None
+        x0 = max(0, min(self.width - 1, int(x)))
+        y0 = max(0, min(self.height - 1, int(y)))
+        x1 = max(0, min(self.width - 1, int(x + w - 1)))
+        y1 = max(0, min(self.height - 1, int(y + h - 1)))
+        pw, ph, rot = self.phys_w, self.phys_h, self.rotation
+        pxs, pys = [], []
+        for lx, ly in ((x0, y0), (x1, y0), (x0, y1), (x1, y1)):
+            if rot == 0:
+                px, py = lx, ly
+            elif rot == 1:
+                px, py = ly, ph - 1 - lx
+            elif rot == 2:
+                px, py = pw - 1 - lx, ph - 1 - ly
+            else:
+                px, py = pw - 1 - ly, lx
+            pxs.append(px)
+            pys.append(py)
+        px_min, px_max = max(0, min(pxs)), min(pw - 1, max(pxs))
+        py_min, py_max = max(0, min(pys)), min(ph - 1, max(pys))
+        bx0, bx1 = px_min >> 3, px_max >> 3
+        b_left = px_min & 7
+        b_right = px_max & 7
+        if bx0 == bx1:
+            m_left = ((0xFF >> b_left) & (0xFF << (7 - b_right))) & 0xFF
+            m_right = m_left
+        else:
+            m_left = (0xFF >> b_left) & 0xFF
+            m_right = (0xFF << (7 - b_right)) & 0xFF
+        return bx0, bx1, py_min, py_max, m_left, m_right
+
+    def _diff_ram_box(self):
+        """自动计算 _prev_buf 与 _tx_buf 之间的最小差异字节包围盒。"""
+        ram_w = self._ram_w_bytes
+        prev_buf, tx_buf = self._prev_buf, self._tx_buf
+        bx0, bx1 = ram_w, -1
+        py0, py1 = self.phys_h, -1
+        for py in range(self.phys_h):
+            off = py * ram_w
+            for bx in range(ram_w):
+                if prev_buf[off + bx] != tx_buf[off + bx]:
+                    if py < py0: py0 = py
+                    if py > py1: py1 = py
+                    if bx < bx0: bx0 = bx
+                    if bx > bx1: bx1 = bx
+        if py1 < 0:
+            return None
+        return bx0, bx1, py0, py1, 0xFF, 0xFF
+
+    def _trigger_mode2(self, keep_power):
+        if keep_power:
+            self.power_on()
+            self._send_cmd(0x22)
+            self._send_data(0x0C)
+        else:
+            self._send_cmd(0x22)
+            self._send_data(0x0C if self._power_on else 0xCF)
+        self._send_cmd(0x20)
+        self._wait_busy()
+
+    def display(self, mode=MODE_FULL_1, rect=None, keep_power=False):
+        """统一刷新入口，支持 4 种标准模式及兼容别名：
+        - "full_1" ("fast", "full", 1): 全刷 1 次（单周期 AC 快刷）
+        - "full_2" ("clear", 2):        全刷 2 次（双周期 AC 强力抗残影）
+        - "partial_invert" ("invert", 3): 局部反色刷新（区域外严格 0V）
+        - "partial" (4):               无闪烁差分局刷
+        - "otp":                       原厂波形保底
+        """
+        canon = self._normalize_mode(mode)
+        if canon == MODE_PARTIAL:
+            self.display_partial(keep_power=keep_power)
+            return
+        if canon == MODE_PARTIAL_INVERT:
+            self.display_partial_invert(rect=rect, keep_power=keep_power)
             return
 
         self._pack_frame()
-        if self.panel == "solder":
-            if mode == "otp":
+        is_solder = (self.panel == "solder")
+        if canon == MODE_OTP:
+            if is_solder:
                 self._load_solder_lut("otp")
-                self._write_ram(0x24, self._tx_buf)
-                self._send_cmd(0x22)
-                self._send_data(0xC7 if self.fast_otp else 0xF7)
-                self._send_cmd(0x20)
-                self._wait_busy()
-                self._power_on = False
-            elif mode == "clear":
-                self._load_solder_lut("clear")
-                self._write_ram(0x26, self._prev_buf)
-                self._write_ram(0x24, self._tx_buf)
-                self._send_cmd(0x22)
-                self._send_data(0x04 if self._power_on else 0xC7)
-                self._send_cmd(0x20)
-                self._wait_busy()
+                cmd_val = 0xC7 if self.fast_otp else 0xF7
             else:
-                self._load_solder_lut("fast")
-                self._write_ram(0x26, self._prev_buf)
-                self._write_ram(0x24, self._tx_buf)
-                self._send_cmd(0x22)
-                self._send_data(0x04 if self._power_on else 0xC7)
-                self._send_cmd(0x20)
-                self._wait_busy()
-        else:
-            if mode == "otp":
                 self._load_zif_lut("otp")
-                self._write_ram(0x24, self._tx_buf)
-                self._send_cmd(0x22)
-                self._send_data(0xC7)
-                self._send_cmd(0x20)
-                self._wait_busy()
-                self._power_on = False
-            elif mode == "clear":
-                self._load_zif_lut("clear")
-                self._write_ram(0x26, self._prev_buf)
-                self._write_ram(0x24, self._tx_buf)
-                self._send_cmd(0x22)
-                self._send_data(0x04 if self._power_on else 0xC7)
-                self._send_cmd(0x20)
-                self._wait_busy()
+                cmd_val = 0xC7
+            self._write_ram(0x24, self._tx_buf)
+            self._send_cmd(0x22)
+            self._send_data(cmd_val)
+            self._send_cmd(0x20)
+            self._wait_busy()
+            self._power_on = False
+        else:
+            lut_key = "clear" if canon == MODE_FULL_2 else "fast"
+            if is_solder:
+                self._load_solder_lut(lut_key)
             else:
-                self._load_zif_lut("fast")
-                self._write_ram(0x26, self._prev_buf)
-                self._write_ram(0x24, self._tx_buf)
-                self._send_cmd(0x22)
-                self._send_data(0x04 if self._power_on else 0xC7)
-                self._send_cmd(0x20)
-                self._wait_busy()
+                self._load_zif_lut(lut_key)
+            self._write_ram(0x26, self._prev_buf)
+            self._write_ram(0x24, self._tx_buf)
+            self._send_cmd(0x22)
+            self._send_data(0x04 if self._power_on else 0xC7)
+            self._send_cmd(0x20)
+            self._wait_busy()
 
         self._prev_buf[:] = self._tx_buf
         self._has_frame = True
         self.partial_count = 0
 
     def display_full(self, otp=False):
-        self.display(mode="otp" if otp else "fast")
+        self.display(mode=MODE_OTP if otp else MODE_FULL_1)
+
+    def display_full_1(self):
+        """模式 1：全刷 1 次（单周期 AC 快刷）。"""
+        self.display(mode=MODE_FULL_1)
+
+    def display_full_2(self):
+        """模式 2：全刷 2 次（双周期 AC 抗残影全刷）。"""
+        self.display(mode=MODE_FULL_2)
 
     def clear(self, color=0, otp=False):
-        """抗残影全屏清屏（color=0 纯白, 1 纯黑），双屏均走双周期 AC 反转波形并重置局刷计数"""
+        """抗残影全屏清屏（color=0 纯白, 1 纯黑），双屏均走全刷 2 次波形并重置局刷计数"""
         self.fill(color)
-        self.display(mode="otp" if otp else "clear")
+        self.display(mode=MODE_OTP if otp else MODE_FULL_2)
+
+    def display_partial_invert(self, rect=None, keep_power=False):
+        """模式 3：局部反色刷新。仅目标 rect（默认自动差异包围盒）先反色再落墨，
+        区域外保持 0x26==0x24（BB=WW=0V），不闪全屏且零直流烧印。
+        """
+        if not self._has_frame:
+            self.display(mode=MODE_FULL_1)
+            return
+
+        self._pack_frame()
+        box = self._rect_to_ram_box(rect) if rect is not None else self._diff_ram_box()
+        if box is None:
+            return
+        bx0, bx1, py0, py1, m_left, m_right = box
+
+        ram_w = self._ram_w_bytes
+        prev_buf, inv_buf, tx_buf = self._prev_buf, self._inv_buf, self._tx_buf
+        inv_buf[:] = prev_buf
+        for py in range(py0, py1 + 1):
+            off = py * ram_w
+            for bx in range(bx0, bx1 + 1):
+                if bx == bx0:
+                    mask = m_left
+                elif bx == bx1:
+                    mask = m_right
+                else:
+                    mask = 0xFF
+                inv_buf[off + bx] = prev_buf[off + bx] ^ mask
+
+        if self.panel == "solder":
+            self._load_solder_lut("partial")
+        else:
+            self._load_zif_lut("partial")
+
+        # Pass 1: 目标区域全像素反转（外围 0V），Pass 2: 目标区域落到最终图像
+        was_on = self._power_on
+        self.power_on()
+        self._write_ram(0x26, prev_buf)
+        self._write_ram(0x24, inv_buf)
+        self._trigger_mode2(keep_power=True)
+
+        self._write_ram(0x26, inv_buf)
+        self._write_ram(0x24, tx_buf)
+        self._trigger_mode2(keep_power=True)
+        if not keep_power and not was_on:
+            self.power_off()
+
+        self._prev_buf[:] = tx_buf
+        self._has_frame = True
+        self.partial_count = 0
 
     def display_partial(self, keep_power=False, auto_clear=True):
-        """差分局刷（solder: SSD1675B / zif: SSD1675A）；达到 auto_clear_every 时自动快刷清残影"""
+        """模式 4：局部刷新（纯差分无闪）；达到 auto_clear_every 时自动走全刷 1 次清残影"""
         if not self._has_frame:
-            # 首次无上一帧缓存时先走一次快刷同步 0x26，避免黑底残影
-            self.display(mode="fast")
+            # 首次无上一帧缓存时先走一次全刷 1 次同步 0x26，避免黑底残影
+            self.display(mode=MODE_FULL_1)
             return
 
         if auto_clear and self.auto_clear_every > 0 and self.partial_count >= self.auto_clear_every:
-            self.display(mode="fast")
+            self.display(mode=MODE_FULL_1)
             return
 
         self._pack_frame()
@@ -543,18 +692,7 @@ class EPD_2in13:
             self._load_zif_lut("partial")
         self._write_ram(0x26, self._prev_buf)
         self._write_ram(0x24, self._tx_buf)
-
-        if keep_power:
-            self.power_on()
-            self._send_cmd(0x22)
-            self._send_data(0x0C)
-            self._send_cmd(0x20)
-            self._wait_busy()
-        else:
-            self._send_cmd(0x22)
-            self._send_data(0x0C if self._power_on else 0xCF)
-            self._send_cmd(0x20)
-            self._wait_busy()
+        self._trigger_mode2(keep_power=keep_power)
 
         self._prev_buf[:] = self._tx_buf
         self._has_frame = True
