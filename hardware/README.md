@@ -11,6 +11,10 @@
 | :---: | :---: | :---: | :---: |
 | <img src="pcb_combo_v3/renders/combo_v3_top.png" width="210" alt="2.13 combo_v3 Top"> | <img src="pcb_combo_v3/renders/combo_v3_bottom.png" width="210" alt="2.13 combo_v3 Bottom"> | <img src="pcb_combo_v3/renders/combo_v3_iso.png" width="210" alt="2.13 combo_v3 ISO"> | <img src="panel_combo_3up/renders/panel_combo_3up_top.png" width="210" alt="2.13 3-UP Panel"> |
 
+| `combo_v3` 裸板正面 (`bare`) | `combo_v3` 裸板背面 (`bare`) | `combo_v3` 裸板等轴测 (`bare`) | `pcb_combo` 基线裸板 |
+| :---: | :---: | :---: | :---: |
+| <img src="pcb_combo_v3/renders/combo_v3_bare_top.png" width="210" alt="2.13 combo_v3 Bare Top"> | <img src="pcb_combo_v3/renders/combo_v3_bare_bottom.png" width="210" alt="2.13 combo_v3 Bare Bottom"> | <img src="pcb_combo_v3/renders/combo_v3_bare_iso.png" width="210" alt="2.13 combo_v3 Bare ISO"> | <img src="pcb_combo/renders/pcb_combo_bare_top.png" width="210" alt="2.13 combo Baseline Bare"> |
+
 | 参数总览与正交三视图 | 产品多角度渲染 | 内部结构特写 | 精确剖面图 |
 | :---: | :---: | :---: | :---: |
 | <img src="renders/product_spec_sheet.png" width="210" alt="2.13 Spec Sheet"> | <img src="renders/enclosure_b123d_assembled.png" width="210" alt="2.13 Assembled"> | <img src="renders/enclosure_b123d_interior.png" width="210" alt="2.13 Interior"> | <img src="renders/enclosure_b123d_sections.png" width="210" alt="2.13 Sections"> |

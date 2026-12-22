@@ -27,7 +27,7 @@
   - BOM / CPL：[`BOM_SZLCSC_Pro_v3.csv`](BOM_SZLCSC_Pro_v3.csv) · [`BOM_JLCSMT_Pro_v3.csv`](BOM_JLCSMT_Pro_v3.csv)（**63 行 / 137 颗**，含 `J3`；`BOM - PCB = []`）· [`CPL_JLCSMT_Pro_v3.csv`](CPL_JLCSMT_Pro_v3.csv)（**136 颗**贴片，排除 `M1`/`J3_SLD`/`J_EXT`/`TP*`/`C19`/`R_ADC1`/`R_ADC2`）。
   - Gerber / KiCad 3 文件包：[`Gerber_PCB_combo_v3.zip`](Gerber_PCB_combo_v3.zip)（13 文件）· [`epd213_c6_combo_v3.zip`](epd213_c6_combo_v3.zip)。
   - EasyEDA Pro 导入包（KiCad 8 清洗、无 `.epro2`）：[`../eda_pro/epd213_c6_combo_v3_EasyEDA_Pro_Import.zip`](../eda_pro/epd213_c6_combo_v3_EasyEDA_Pro_Import.zip) · 拼板导入包 [`../eda_pro/epd213_panel_combo_3up_EasyEDA_Pro_Import.zip`](../eda_pro/epd213_panel_combo_3up_EasyEDA_Pro_Import.zip)（均 **`0/0/0`**）。
-  - 渲染图：[`renders/combo_v3_top.png`](renders/combo_v3_top.png)、[`renders/combo_v3_bottom.png`](renders/combo_v3_bottom.png)、[`renders/combo_v3_iso.png`](renders/combo_v3_iso.png)。
+  - 渲染图（`3168×1820` 高清大图 + 无元件裸板）：[`renders/combo_v3_top.png`](renders/combo_v3_top.png)、[`renders/combo_v3_bottom.png`](renders/combo_v3_bottom.png)、[`renders/combo_v3_iso.png`](renders/combo_v3_iso.png)、[`renders/combo_v3_bare_top.png`](renders/combo_v3_bare_top.png)、[`renders/combo_v3_bare_bottom.png`](renders/combo_v3_bare_bottom.png)、[`renders/combo_v3_bare_iso.png`](renders/combo_v3_bare_iso.png)。
 
 ## 正式投板前说明
 
