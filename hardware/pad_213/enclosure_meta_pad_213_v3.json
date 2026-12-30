@@ -1,0 +1,17 @@
+{
+  "outer_mm": [
+    78.0,
+    58.0
+  ],
+  "pcb_mm": [
+    74.0,
+    54.0,
+    1.2
+  ],
+  "lower_grip_mm": 13.9,
+  "mid_max_mm": 17.6,
+  "hinge": "Rear-pivot 24T offset cradle + pad_213_hinge (52x10.5mm, 10P 0.5mm FPC, 2xCW+2xWW)",
+  "rgb": "5+5 SK6805SIDE-FRGBW-BW-P6 top edge + slim frosted lightbars",
+  "battery": "803450 1500mAh (JST ACH 1.2 2P 1.4mm / 2A)",
+  "speaker": "3520BOXCF-2P1.25 flat recessed w/ 1.2mm FPC bypass behind"
+}

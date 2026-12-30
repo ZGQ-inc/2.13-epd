@@ -1,0 +1,12 @@
+{
+  "outer_mm": [
+    96.0,
+    80.0,
+    24.5
+  ],
+  "battery": "126065 5000mAh (60x65x12.0mm)",
+  "hinge": "universal_v_stand v3 24T hidden gear (OD 7.16mm, 15deg/step, 0..90deg)",
+  "magnets": "8x Ø10.2 x 1.5mm N52 inside bottom cover (0.50mm outer pull skin)",
+  "rubber_feet": "4x Ø8.0 x 0.50mm exterior recesses",
+  "front_sensors": "20deg sloped bezel: LD2410C-P (RF window, 5V), VL53L5CX (IR window), AS312 (Ø10.2mm Fresnel)"
+}

@@ -1,0 +1,11 @@
+{
+  "outer_mm": [
+    96.0,
+    80.0,
+    22.0
+  ],
+  "hinge": "24T hidden gear + dock_v4_hinge PCB (24x10mm, JST SH1.0 6P)",
+  "battery": "126065 5000mAh (JST ACH 1.2 2P 1.4mm / 2A on F.Cu)",
+  "status_leds": "4x screen-edge MCU LEDs (R/G left, W/B right)",
+  "magnets": "8x \u00d810.2x1.5mm N52 + 4x \u00d88x0.5mm silicone feet (SF=6.0x)"
+}

@@ -1,0 +1,6 @@
+Designator,Mid X,Mid Y,Layer,Rotation
+D_DM,18.000mm,-5.800mm,top,0
+D_DP,5.600mm,-2.800mm,top,0
+J_HINGE_H,12.000mm,-6.400mm,bottom,180
+J_PLUG,12.000mm,-0.000mm,top,0
+R_CC,11.200mm,-4.000mm,top,0

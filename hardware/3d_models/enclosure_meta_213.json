@@ -1,6 +1,6 @@
 {
-  "name": "2.13epd_Badge_C6",
-  "pcb_step": "C:\\Users\\ZGQ\\.gemini\\antigravity\\brain\\9ae0bf93-9008-410c-9c5b-cd056f9ca71a\\scratch\\pcb_213_zif.step",
+  "name": "2.13epd_Badge_C6_combo_v3",
+  "pcb_step": "C:\\Users\\ZGQ\\.gemini\\antigravity\\brain\\9ae0bf93-9008-410c-9c5b-cd056f9ca71a\\scratch\\pcb_213_combo_v3.step",
   "pcb_transform": {
     "tx": 31.7,
     "ty": 15.3,
@@ -117,7 +117,7 @@
     },
     "LED1": {
       "ref": "LED1",
-      "val": "SK6805-EC15",
+      "val": "WS2812B-1313-V6",
       "layer": "B.Cu",
       "pcb_x": 62.2,
       "pcb_y": 12.2,
@@ -184,6 +184,28 @@
       "rot": 0.0,
       "cx": -30.500000000000004,
       "cy": -2.8999999999999986
+    },
+    "U12": {
+      "ref": "U12",
+      "val": "W25Q128JVPIQ",
+      "layer": "F.Cu",
+      "pcb_x": 54.5,
+      "pcb_y": 3.1,
+      "rot": 180.0,
+      "cx": -22.8,
+      "cy": 12.200000000000001
+    },
+    "U13": {
+      "ref": "U13",
+      "val": "ATECC608B-MAHDA-S",
+      "layer": "F.Cu",
+      "pcb_x": 45.55,
+      "pcb_y": 15.3,
+      "rot": 0.0,
+      "cx": -13.849999999999998,
+      "cy": 0.0,
+      "body_cx": -11.999999999999996,
+      "body_cy": 1.0500000000000007
     },
     "ANT1": {
       "ref": "ANT1",

@@ -60,13 +60,13 @@
 
 ## 🖼️ 硬件 3D 渲染与空板预览
 
-| ZIF 版带元件正面 (`Top`) | ZIF 版空板正面 (`Bare Top`) | Solder 版带元件正面 (`Top`) | Solder 版空板正面 (`Bare Top`) |
+| `pcb_213` 主板正面 (`Top`) | `pcb_213` 裸板正面 (`Bare Top`) | `pcb_213` 主板背面 (`Bottom`) | `pcb_213` 裸板背面 (`Bare Bottom`) |
 | :---: | :---: | :---: | :---: |
-| <img src="hardware/renders/pcb_zif_top.png" width="210" alt="ZIF Top"> | <img src="hardware/renders/pcb_zif_bare_top.png" width="210" alt="ZIF Bare Top"> | <img src="hardware/renders/pcb_solder_top.png" width="210" alt="Solder Top"> | <img src="hardware/renders/pcb_solder_bare_top.png" width="210" alt="Solder Bare Top"> |
+| <img src="hardware/pcb_213/renders/combo_v3_top.png" width="210" alt="pcb_213 Top"> | <img src="hardware/pcb_213/renders/combo_v3_bare_top.png" width="210" alt="pcb_213 Bare Top"> | <img src="hardware/pcb_213/renders/combo_v3_bottom.png" width="210" alt="pcb_213 Bottom"> | <img src="hardware/pcb_213/renders/combo_v3_bare_bottom.png" width="210" alt="pcb_213 Bare Bottom"> |
 
-| ZIF 版背面 (`Bottom`) | ZIF 版空板背面 (`Bare Bottom`) | Solder 版背面 (`Bottom`) | NFC FPC 天线线圈 |
+| `dock_213` 底座 V7 | `dock_213_hinge` 24P 小板 | `pad_213` 手柄 V5 | `pad_213_hinge` 10P 小板 |
 | :---: | :---: | :---: | :---: |
-| <img src="hardware/renders/pcb_zif_bottom.png" width="210" alt="ZIF Bottom"> | <img src="hardware/renders/pcb_zif_bare_bottom.png" width="210" alt="ZIF Bare Bottom"> | <img src="hardware/renders/pcb_solder_bottom.png" width="210" alt="Solder Bottom"> | <img src="hardware/renders/nfc_fpc_top.png" width="210" alt="NFC FPC"> |
+| <img src="hardware/dock_213/renders/dock_v4_top.png" width="210" alt="dock_213 Top"> | <img src="hardware/dock_213_hinge/renders/dock_sensor_hinge_top.png" width="210" alt="dock_213_hinge Top"> | <img src="hardware/pad_213/renders/pad_213_top.png" width="210" alt="pad_213 Top"> | <img src="hardware/pad_213_hinge/renders/universal_hinge_top.png" width="210" alt="pad_213_hinge Top"> |
 
 ---
 
@@ -83,18 +83,23 @@
 │   ├── BOM.md                         # 详尽硬件 BOM、LCSC 编号、C6 全引脚分配与电池选型对照
 │   ├── PRICE_REFERENCE.md             # 顶配 (Pro) 单套硬件成本与立创/淘宝逐行报价参考
 │   ├── PCB_TODO.md                    # 下周 PCB 封装/原理图/外壳改版规格书核对清单
-│   ├── pcb_zif/                       # 0.5mm 插接版 KiCad 工程、BOM/CPL、Gerber 包与 README.md
-│   ├── pcb_solder/                    # 0.8mm 焊接版 KiCad 工程、BOM/CPL、Gerber 包与 README.md
-│   ├── pcb_combo/                     # ZIF + 直焊二合一单设计主板 (65.0×30.6mm, 3 文件工程包 + Gerber)
-│   ├── panel_combo_3up/               # 单设计 3 拼版 (75.0×95.8mm, 5 片=15 块, 3 文件工程包 + Gerber)
-│   ├── nfc_fpc/                       # [可选] 2.13 专用 0.12mm NFC 线圈 FPC
-│   ├── nfc_fpc_universal/             # [推荐] 通用 NFC 天线 FPC v3 与 12 拼版 (98.8×98.8mm, 共用 3.98)
-│   ├── stl/                           # 🎯 独立 3D 打印 STL 目录 (2 前盖 × 2 后盖 × 4 附件，共 8 个水密 STL)
+│   ├── pcb_213/                       # 🎯 2.13" 主体 PCB（原 pcb_combo_v3，CHT40MEMS 已修焊盘，DRC 0/0/0）
+│   ├── nfc_fpc_universal/             # 🎯 通用 NFC 天线 FPC v3 与 12 拼版 (98.8×98.8mm, 共用 3.98)
+│   ├── pad_213/                       # 🎯 2.13" 翻盖扩展手柄 V5（含 STL/STEP/渲染）
+│   ├── pad_213_hinge/                 # 🎯 手柄 10P 翻盖灯翼小板（原 universal_hinge_pcb）
+│   ├── dock_213/                      # 🎯 桌面/铁墙磁吸智能底座 V7（原 dock_v4，含 STL/STEP/渲染）
+│   ├── dock_213_hinge/                # 🎯 底座 V7 24P 旋转传感器+补光小板（原 dock_sensor_hinge）
+│   ├── firmware_skeleton/             # 底座/手柄 USBFS CDC-ACM 协议与固件参考骨架
+│   ├── eda_pro/                       # 主线 EasyEDA Pro 导入包
+│   ├── stl/                           # 🎯 2.13" 主体外壳 STL 目录
 │   ├── 3d_models/                     # 可编辑参数化 .step 结构文件与自建器件 3D 模型 (components/)
-│   └── renders/                       # KiCad 全器件 & 空板 3D 实物渲染图 + 外壳空间堆叠验证图
+│   ├── renders/                       # 2.13" 主体外壳与产品渲染图
+│   └── old/                           # 历史废弃板卡/外壳/拼板/中间文件归档（见 old/README.md）
 │
 └── demo/                              # 硬件点屏与性能验证 MicroPython 示例脚本
     ├── epd2in13.py                    # 2.13" 通用驱动（zif: SSD1675A 70B / solder: SSD1675B 100B；快刷/双周期清屏/局刷/viper 打包）
+    ├── epd2in13h.py                   # HINK-E0213A41-FPC (212×104) 实测驱动备份
+    ├── health_check.py                # V3 主板全外设自检与墨水屏状态看板（默认跳过 CHT40MEMS 与可选 ATECC608B）
     ├── eink.py / einkcn.py / einktime.py  # 边界/绘图/局刷清残影/中文/时钟（修复唤醒重初始化，每 15 分钟快刷清残影）
     ├── bad_apple.py                   # 完整 219s Bad Apple!! 离线播放器（0.1 FPS 字符串现场计算 0x3A/0x3B/TP，持续补驱防发灰）
     └── bad_apple_138x104.bin          # 138x104 (4:3) 30.0 FPS XOR+zlib 流式压缩点位文件（1.18 MB，deflate.DeflateIO 直读 Flash）
@@ -138,14 +143,13 @@
 ### 2. 打样下单与焊接工艺建议 (PCB + FPC + SMT)
 
 1. **推荐首选嘉立创 EDA 专业版直开工程 (`.epro2`) 或 KiCad 原生工程与嘉立创 SMT 贴片加工**：
-   - **嘉立创 EDA 专业版一键领券下单（已审计修复）**：各板卡目录已预置经过完整校验的 `.epro2` 工程（[`epd213_c6_zif.epro2`](hardware/pcb_zif/epd213_c6_zif.epro2)、[`epd213_c6_solder.epro2`](hardware/pcb_solder/epd213_c6_solder.epro2)、[`nfc_antenna_213.epro2`](hardware/nfc_fpc/nfc_antenna_213.epro2)），在嘉立创 EDA 专业版中「打开本地工程」即可正常使用 EDA 免费打样/沉金/FPC 体验券；详细参数选择、过孔/表面处理避坑说明请参阅 **[`hardware/README.md` 嘉立创下单指南](hardware/README.md)**。
-   - **导入嘉立创 EDA / KiCad 查看二次编辑**：可使用各板卡目录的 KiCad 工程归档（[`epd213_c6_zif.zip`](hardware/pcb_zif/epd213_c6_zif.zip)、[`epd213_c6_solder.zip`](hardware/pcb_solder/epd213_c6_solder.zip)、[`nfc_antenna_213.zip`](hardware/nfc_fpc/nfc_antenna_213.zip)）。
+   - **当前唯一主线工程**：[`pcb_213/`](hardware/pcb_213/README.md)（[Gerber_PCB_combo_v3.zip](hardware/pcb_213/Gerber_PCB_combo_v3.zip) / [epd213_c6_combo_v3.zip](hardware/pcb_213/epd213_c6_combo_v3.zip) / [EasyEDA Pro 导入包](hardware/eda_pro/epd213_c6_combo_v3_EasyEDA_Pro_Import.zip)）、通用 NFC 天线 [`nfc_fpc_universal/`](hardware/nfc_fpc_universal/README.md)、手柄 [`pad_213/`](hardware/pad_213/README.md) + [`pad_213_hinge/`](hardware/pad_213_hinge/README.md)、底座 [`dock_213/`](hardware/dock_213/README.md) + [`dock_213_hinge/`](hardware/dock_213_hinge/README.md)。历史旧板已全部移至 [`hardware/old/`](hardware/old/README.md)。
    - **免打开 EDA 直接上传 Gerber 下单**（注意 Gerber 无法使用仅限 EDA 文件的优惠券）：直接上传对应目录 `Gerber_PCB_*.zip`、`BOM_JLCSMT_*.csv` 与 `CPL_JLCSMT.csv`，最小过孔选 **`0.3mm(免费)`**、板厚 **`0.8 mm`**（详见 [`hardware/README.md`](hardware/README.md)）。
 2. **2.13" 裸排线焊接款 (`pcb_solder` + `HINK-E0213A41-FPC`) 工艺警告**：
    - `0.8 mm 24-Pin` 排线必须采用**低温/中温锡膏回流焊（恒温加热台 `200~230°C` 或热风枪小风速均匀扫吹）**；严禁用普通大功率电烙铁长时间硬拖焊，避免聚酰亚胺 FPC 起泡脱铜。
    - 若直接选用 `pcb_zif` 版本配 `AFC24-S24FIA-00` 连接器（`C262683`, MOQ=5 编带），插入屏幕排线锁紧即可免焊。
 3. **屏幕背面 NFC 组装与电池安全检查清单**：
-   - 在 `2.13"` 墨水屏金属/塑料背板上居中贴好 `0.10 mm` 铁氧体抗金属吸波片，再贴上 [`Gerber_NFC_FPC.zip`](hardware/nfc_fpc/Gerber_NFC_FPC.zip)（0.12 mm 聚酰亚胺柔性线路板打样，无补强区弯曲半径留足 `1.8 mm`），尾端 4P 金手指插入主板 `J4` 即可。
+   - 在 `2.13"` 墨水屏金属/塑料背板上居中贴好 `0.10 mm` 铁氧体抗金属吸波片，再贴上 [`Gerber_NFC_Universal_12up_Panel.zip`](hardware/nfc_fpc_universal/Gerber_NFC_Universal_12up_Panel.zip) 剪下的单片通用线圈，尾端 4P 金手指插入主板 `J4` 即可。
    - **锂电池与极性核对**：务必确认自带保护板的 `3.7V` 锂电池所配 **JST SH 1.0mm 2P 公头**线序与主板丝印一致（**`Pin 1 = B+ (BAT_RAW 红线)`**，**`Pin 2 = B- (GND 黑线)`**），且电池铝塑壳与主板芯片/天线区域之间建议隔垫一条耐高温 Kapton 绝缘胶带。
    - 拨至 `ON` 上电前，请用万用表蜂鸣档抽测 `3V3-GND`、`VBUS-GND`、`B+/B-` 确认无短路。
 
@@ -153,10 +157,9 @@
 
 ## ✅ 自动化验证与生产文件状态
 
-- **`pcb_zif` / `pcb_solder` / `nfc_fpc`**：已全部升级至 `CW2217BAAD` / `NT3H2111W0FHKH` / `QMI8658A (4+3+4+3)` / `MLT-5020` / `AW9523BTQR` / `TP4057` 并通过 KiCad 10 + FreeRouting 全绿验证（`Unconn=0, Errors=0, Parity=0, Warnings=0`）；三份领券下单直开 `.epro2` 工程均已更新至 2026-12-16（主板已同步新丝印与 4 层铺铜，FPC 已内置底层 `0.20mm PI` 补强）。
-- **`nfc_fpc`**：KiCad 10 DRC 全绿零违规（**`Unconnected: 0 | Errors: 0 | Violations: 0`**），已生成 [`Gerber_NFC_FPC.zip`](hardware/nfc_fpc/Gerber_NFC_FPC.zip)。
-- **`hardware/stl` & `3d_models`**：8 个 `.stl` / `.step` 实体（含 `lanyard_pin`、`light_pipe_rgb` 及双款带 `27×27×0.45 mm` 后盖 NFC 贴纸下沉槽的背壳）全部通过 `trimesh` 水密检验（`watertight=True`）及空间对齐审计。
-- **工程与 EDA 直开工程包**：各板卡均提供可直接打开领券下单的嘉立创 EDA 专业版工程（[`epd213_c6_zif.epro2`](hardware/pcb_zif/epd213_c6_zif.epro2)、[`epd213_c6_solder.epro2`](hardware/pcb_solder/epd213_c6_solder.epro2)、[`nfc_antenna_213.epro2`](hardware/nfc_fpc/nfc_antenna_213.epro2)），以及包含源码与生产包在内的 KiCad 工程 ZIP（[`epd213_c6_zif.zip`](hardware/pcb_zif/epd213_c6_zif.zip)、[`epd213_c6_solder.zip`](hardware/pcb_solder/epd213_c6_solder.zip)、[`nfc_antenna_213.zip`](hardware/nfc_fpc/nfc_antenna_213.zip)）。
+- **`pcb_213`**：已修复 `U7 (CHT40MEMS)` 官方图 8 焊盘间距（`X=±0.70, Y=±0.40 mm`，`NoCentralPad`）及底部净空走线，通过 `kicad-cli` DRC **`0 err / 0 warn / 0 unconn`**。
+- **`nfc_fpc_universal`**：KiCad 10 DRC 全绿零违规（**`Unconnected: 0 | Errors: 0 | Violations: 0`**）。
+- **`hardware/stl` & `3d_models`**：全套水密外壳 STL / STEP 实体已保留在 `hardware/stl/` 与 `hardware/3d_models/`，旧版与废弃工程均已归档至 [`hardware/old/`](hardware/old/README.md)。
 
 ---
 

@@ -1,0 +1,25 @@
+Designator,Mid X,Mid Y,Layer,Rotation
+C_PIR,54.800mm,-15.600mm,top,0
+C_RAD,40.800mm,-7.600mm,top,90
+C_TOF_AVDD,45.200mm,-5.200mm,top,0
+C_TOF_IO,46.200mm,-11.900mm,top,0
+D_DM,42.500mm,-1.400mm,top,90
+D_DP,40.000mm,-1.400mm,top,90
+J_FPC_H,34.000mm,-16.950mm,bottom,0
+J_PLUG,34.000mm,-0.000mm,top,0
+J_RADAR,35.680mm,-8.200mm,top,0
+LED_CW1,4.000mm,-1.400mm,top,0
+LED_CW2,55.800mm,-1.400mm,top,0
+LED_WW1,12.200mm,-1.400mm,top,0
+LED_WW2,64.000mm,-1.400mm,top,0
+R_CC,45.500mm,-1.400mm,top,0
+R_CW1,8.000mm,-1.400mm,top,0
+R_CW2,51.800mm,-1.400mm,top,0
+R_TOF_INT,49.600mm,-14.300mm,top,0
+R_TOF_LPN,45.400mm,-14.300mm,top,0
+R_TOF_R6,49.200mm,-5.200mm,top,0
+R_TOF_RST,49.600mm,-11.900mm,top,0
+R_WW1,16.200mm,-1.400mm,top,0
+R_WW2,60.000mm,-1.400mm,top,0
+U_PIR,60.000mm,-10.600mm,top,0
+U_TOF,47.200mm,-8.600mm,top,0

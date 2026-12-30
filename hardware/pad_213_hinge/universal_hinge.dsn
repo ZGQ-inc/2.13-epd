@@ -1,0 +1,305 @@
+(pcb C:\Users\ZGQ\Documents\antigravity\2.13epd\hardware\universal_hinge_pcb\universal_hinge.dsn
+  (parser
+    (string_quote ")
+    (space_in_quoted_tokens on)
+    (host_cad "KiCad's Pcbnew")
+    (host_version "10.0.1")
+  )
+  (resolution um 10)
+  (unit um)
+  (structure
+    (layer F.Cu
+      (type signal)
+      (property
+        (index 0)
+      )
+    )
+    (layer B.Cu
+      (type signal)
+      (property
+        (index 1)
+      )
+    )
+    (boundary
+      (path pcb 0  29050 0  50400 0  50712.1 -30.743  51012.3 -121.792  51288.9 -269.648
+            51531.4 -468.629  51730.4 -711.087  51878.2 -987.706  51969.3 -1287.86
+            52000 -1600  52000 -8900  51969.3 -9212.14  51878.2 -9512.29
+            51730.4 -9788.91  51531.4 -10031.4  51288.9 -10230.4  51012.3 -10378.2
+            50712.1 -10469.3  50400 -10500  1600 -10500  1287.86 -10469.3
+            987.706 -10378.2  711.087 -10230.4  468.629 -10031.4  269.648 -9788.91
+            121.792 -9512.29  30.743 -9212.14  0 -8900  0 -1600  30.743 -1287.86
+            121.792 -987.706  269.648 -711.087  468.629 -468.629  711.087 -269.648
+            987.706 -121.792  1287.86 -30.743  1600 0  22950 0  22950 900
+            29050 900  29050 0)
+    )
+    (plane GND (polygon F.Cu 0  350 -350  51650 -350  51650 -10150  350 -10150  350 -350))
+    (plane GND (polygon B.Cu 0  350 -350  51650 -350  51650 -10150  350 -10150  350 -350))
+    (via "Via[0-1]_600:300_um" "Via[0-1]_500:300_um" "Via[0-1]_450:250_um")
+    (rule
+      (width 200)
+      (clearance 200)
+      (clearance 50 (type smd_smd))
+    )
+  )
+  (placement
+    (component Custom:LED_0602_Side
+      (place LED_CW2 45800 -2000 front 0 (PN E6X0602CWAY1UDA))
+      (place LED_CW1 2600 -2000 front 0 (PN E6X0602CWAY1UDA))
+      (place LED_WW1 6200 -2000 front 0 (PN "TJ-S1606EXET5A"))
+      (place LED_WW2 49400 -2000 front 0 (PN "TJ-S1606EXET5A"))
+    )
+    (component Resistor_SMD:R_0402_1005Metric
+      (place R_CW1 2600 -4500 front 90 (PN 100R))
+      (place R_WW2 49400 -4500 front 90 (PN 100R))
+      (place R_WW1 6200 -4500 front 90 (PN 100R))
+      (place R_CW2 45800 -4500 front 90 (PN 100R))
+    )
+    (component Custom:Breakaway_X39
+      (place BRK_39 39000 0 front 0 (PN BREAKAWAY))
+      (place BRK_13 13000 0 front 0 (PN BREAKAWAY))
+    )
+    (component "Diode_SMD:D_DFN1006-2_1.0x0.6mm"
+      (place D_DM 32400 -2500 front 0 (PN PESD5V0S1BL))
+      (place D_DP 19600 -2500 front 0 (PN PESD5V0S1BL))
+    )
+    (component Custom:USB_C_Male_GTJB040_C3151751_EXACT
+      (place J_PLUG 26000 0 front 0 (PN "TYPE-C_24P-GTJB040"))
+    )
+    (component Resistor_SMD:R_0402_1005Metric::1
+      (place R_CC 26000 -5200 front 0 (PN 47k))
+    )
+    (component Custom:FPC_AFC24_S10FIA_00_B_SOUTH
+      (place J_FPC_H 26000 -6800 back 180 (PN "AFC24-S10FIA-00"))
+    )
+  )
+  (library
+    (image Custom:LED_0602_Side
+      (outline (polygon signal 0  1045 -545  -1045 -545  -1045 545  1045 545))
+      (outline (path signal 120  -920 420  920 420  920 -420  -920 -420  -920 420))
+      (outline (path signal 120  -1020 300  -1035.88 245.936  -1078.46 209.037  -1134.23 201.018
+            -1185.49 224.425  -1215.95 271.827  -1215.95 328.173  -1185.49 375.575
+            -1134.23 398.982  -1078.46 390.963  -1035.88 354.064  -1020 300))
+      (outline (path signal 100  -800 300  800 300  800 -300  -800 -300  -800 300))
+      (pin RoundRect[T]Pad_560.000000x650.000000_84.320000_um_0.000000_0 1 -680 0)
+      (pin RoundRect[T]Pad_560.000000x650.000000_84.320000_um_0.000000_0 2 680 0)
+    )
+    (image Resistor_SMD:R_0402_1005Metric
+      (outline (path signal 100  500 250  500 -250))
+      (outline (path signal 100  -500 250  500 250))
+      (outline (path signal 100  500 -250  -500 -250))
+      (outline (path signal 100  -500 -250  -500 250))
+      (pin Rect[T]Pad_500.000000x600.000000_um 1 -450 0)
+      (pin Rect[T]Pad_500.000000x600.000000_um 2 450 0)
+    )
+    (image Custom:Breakaway_X39
+      (keepout "" (circle F.Cu 1050 0 -1100))
+      (keepout "" (circle B.Cu 1050 0 -1100))
+      (keepout "" (circle F.Cu 1050 0 -2000))
+      (keepout "" (circle B.Cu 1050 0 -2000))
+      (keepout "" (circle F.Cu 1050 0 -2900))
+      (keepout "" (circle B.Cu 1050 0 -2900))
+      (keepout "" (circle F.Cu 1050 0 -7600))
+      (keepout "" (circle B.Cu 1050 0 -7600))
+      (keepout "" (circle F.Cu 1050 0 -8500))
+      (keepout "" (circle B.Cu 1050 0 -8500))
+      (keepout "" (circle F.Cu 1050 0 -9400))
+      (keepout "" (circle B.Cu 1050 0 -9400))
+    )
+    (image "Diode_SMD:D_DFN1006-2_1.0x0.6mm"
+      (outline (polygon signal 0  675 -445  -675 -445  -675 445  675 445))
+      (outline (path signal 100  -500 300  500 300))
+      (outline (path signal 100  -500 -300  -500 300))
+      (outline (path signal 100  500 300  500 -300))
+      (outline (path signal 100  500 -300  -500 -300))
+      (pin RoundRect[T]Pad_380.000000x560.000000_57.217000_um_0.000000_0 1 -350 0)
+      (pin RoundRect[T]Pad_380.000000x560.000000_57.217000_um_0.000000_0 2 350 0)
+    )
+    (image Custom:USB_C_Male_GTJB040_C3151751_EXACT
+      (pin Rect[T]Pad_300.000000x1500.000000_um A1 2750 -1050)
+      (pin Rect[T]Pad_300.000000x1500.000000_um A2 2250 -1050)
+      (pin Rect[T]Pad_300.000000x1500.000000_um A3 1750 -1050)
+      (pin Rect[T]Pad_300.000000x1500.000000_um A4 1250 -1050)
+      (pin Rect[T]Pad_300.000000x1500.000000_um A5 750 -1050)
+      (pin Rect[T]Pad_300.000000x1500.000000_um A6 250 -1050)
+      (pin Rect[T]Pad_300.000000x1500.000000_um A7 -250 -1050)
+      (pin Rect[T]Pad_300.000000x1500.000000_um A8 -750 -1050)
+      (pin Rect[T]Pad_300.000000x1500.000000_um A9 -1250 -1050)
+      (pin Rect[T]Pad_300.000000x1500.000000_um A10 -1750 -1050)
+      (pin Rect[T]Pad_300.000000x1500.000000_um A11 -2250 -1050)
+      (pin Rect[T]Pad_300.000000x1500.000000_um A12 -2750 -1050)
+      (pin Rect[B]Pad_300.000000x1500.000000_um B1 -2750 -1050)
+      (pin Rect[B]Pad_300.000000x1500.000000_um B2 -2250 -1050)
+      (pin Rect[B]Pad_300.000000x1500.000000_um B3 -1750 -1050)
+      (pin Rect[B]Pad_300.000000x1500.000000_um B4 -1250 -1050)
+      (pin Rect[B]Pad_300.000000x1500.000000_um B5 -750 -1050)
+      (pin Rect[B]Pad_300.000000x1500.000000_um B6 -250 -1050)
+      (pin Rect[B]Pad_300.000000x1500.000000_um B7 250 -1050)
+      (pin Rect[B]Pad_300.000000x1500.000000_um B8 750 -1050)
+      (pin Rect[B]Pad_300.000000x1500.000000_um B9 1250 -1050)
+      (pin Rect[B]Pad_300.000000x1500.000000_um B10 1750 -1050)
+      (pin Rect[B]Pad_300.000000x1500.000000_um B11 2250 -1050)
+      (pin Rect[B]Pad_300.000000x1500.000000_um B12 2750 -1050)
+      (pin Rect[T]Pad_700.000000x1400.000000_um SH -3600 -1100)
+      (pin Rect[B]Pad_700.000000x1400.000000_um SH@1 -3600 -1100)
+      (pin Rect[T]Pad_700.000000x1400.000000_um SH@2 3600 -1100)
+      (pin Rect[B]Pad_700.000000x1400.000000_um SH@3 3600 -1100)
+    )
+    (image Resistor_SMD:R_0402_1005Metric::1
+      (outline (path signal 100  -500 250  500 250))
+      (outline (path signal 100  -500 -250  -500 250))
+      (outline (path signal 100  500 250  500 -250))
+      (outline (path signal 100  500 -250  -500 -250))
+      (pin Rect[T]Pad_500.000000x600.000000_um 1 -450 0)
+      (pin Rect[T]Pad_500.000000x600.000000_um 2 450 0)
+    )
+    (image Custom:FPC_AFC24_S10FIA_00_B_SOUTH
+      (outline (path signal 240  -3600 2650  3600 2650))
+      (outline (path signal 130  -4250 -2100  4250 -2100  4250 2100  -4250 2100  -4250 -2100))
+      (pin Rect[T]Pad_300.000000x1200.000000_um 1 2250 -1775)
+      (pin Rect[T]Pad_300.000000x1200.000000_um 2 1750 -1775)
+      (pin Rect[T]Pad_300.000000x1200.000000_um 3 1250 -1775)
+      (pin Rect[T]Pad_300.000000x1200.000000_um 4 750 -1775)
+      (pin Rect[T]Pad_300.000000x1200.000000_um 5 250 -1775)
+      (pin Rect[T]Pad_300.000000x1200.000000_um 6 -250 -1775)
+      (pin Rect[T]Pad_300.000000x1200.000000_um 7 -750 -1775)
+      (pin Rect[T]Pad_300.000000x1200.000000_um 8 -1250 -1775)
+      (pin Rect[T]Pad_300.000000x1200.000000_um 9 -1750 -1775)
+      (pin Rect[T]Pad_300.000000x1200.000000_um 10 -2250 -1775)
+      (pin Rect[T]Pad_1800.000000x2000.000000_um MP -3900 1375)
+      (pin Rect[T]Pad_1800.000000x2000.000000_um MP@1 3900 1375)
+    )
+    (padstack RoundRect[T]Pad_380.000000x560.000000_57.217000_um_0.000000_0
+      (shape (polygon F.Cu 0  -190.217 223  -185.862 244.896  -173.459 263.459  -154.896 275.862
+            -132.999 280.216  133 280.217  154.896 275.862  173.459 263.459
+            185.862 244.896  190.216 222.999  190.217 -223  185.862 -244.896
+            173.459 -263.459  154.896 -275.862  132.999 -280.216  -133 -280.217
+            -154.896 -275.862  -173.459 -263.459  -185.862 -244.896  -190.216 -222.999
+            -190.217 223))
+      (attach off)
+    )
+    (padstack RoundRect[T]Pad_560.000000x650.000000_84.320000_um_0.000000_0
+      (shape (polygon F.Cu 0  -280.32 241  -273.902 273.268  -255.623 300.623  -228.268 318.902
+            -196 325.32  196 325.32  228.268 318.902  255.623 300.623  273.902 273.268
+            280.32 241  280.32 -241  273.902 -273.268  255.623 -300.623
+            228.268 -318.902  196 -325.32  -196 -325.32  -228.268 -318.902
+            -255.623 -300.623  -273.902 -273.268  -280.32 -241  -280.32 241))
+      (attach off)
+    )
+    (padstack Rect[B]Pad_300.000000x1500.000000_um
+      (shape (rect B.Cu -150 -750 150 750))
+      (attach off)
+    )
+    (padstack Rect[B]Pad_700.000000x1400.000000_um
+      (shape (rect B.Cu -350 -700 350 700))
+      (attach off)
+    )
+    (padstack Rect[T]Pad_300.000000x1200.000000_um
+      (shape (rect F.Cu -150 -600 150 600))
+      (attach off)
+    )
+    (padstack Rect[T]Pad_300.000000x1500.000000_um
+      (shape (rect F.Cu -150 -750 150 750))
+      (attach off)
+    )
+    (padstack Rect[T]Pad_500.000000x600.000000_um
+      (shape (rect F.Cu -250 -300 250 300))
+      (attach off)
+    )
+    (padstack Rect[T]Pad_700.000000x1400.000000_um
+      (shape (rect F.Cu -350 -700 350 700))
+      (attach off)
+    )
+    (padstack Rect[T]Pad_1800.000000x2000.000000_um
+      (shape (rect F.Cu -900 -1000 900 1000))
+      (attach off)
+    )
+    (padstack "Via[0-1]_600:300_um"
+      (shape (circle F.Cu 600))
+      (shape (circle B.Cu 600))
+      (attach off)
+    )
+    (padstack "Via[0-1]_500:300_um"
+      (shape (circle F.Cu 500))
+      (shape (circle B.Cu 500))
+      (attach off)
+    )
+    (padstack "Via[0-1]_450:250_um"
+      (shape (circle F.Cu 450))
+      (shape (circle B.Cu 450))
+      (attach off)
+    )
+  )
+  (network
+    (net LED_CW_K
+      (pins LED_CW2-1 LED_CW1-1 J_FPC_H-2)
+    )
+    (net LED_CW2_A
+      (pins LED_CW2-2 R_CW2-2)
+    )
+    (net VCC_SYS_IN
+      (pins R_CW1-1 R_WW2-1 R_WW1-1 R_CW2-1 J_FPC_H-3)
+    )
+    (net LED_CW1_A
+      (pins R_CW1-2 LED_CW1-2)
+    )
+    (net TOP_DM
+      (pins D_DM-1 J_PLUG-A7 J_FPC_H-5)
+    )
+    (net GND
+      (pins D_DM-2 J_PLUG-A1 J_PLUG-A12 J_PLUG-B1 J_PLUG-B12 J_PLUG-SH J_PLUG-SH@1
+        J_PLUG-SH@2 J_PLUG-SH@3 D_DP-2 J_FPC_H-4 J_FPC_H-6 J_FPC_H-8)
+    )
+    (net VBUS_BADGE
+      (pins J_PLUG-A4 J_PLUG-A9 J_PLUG-B4 J_PLUG-B9 R_CC-1 J_FPC_H-9 J_FPC_H-10)
+    )
+    (net CC_PLUG
+      (pins J_PLUG-A5 R_CC-2)
+    )
+    (net TOP_DP
+      (pins J_PLUG-A6 D_DP-1 J_FPC_H-7)
+    )
+    (net LED_WW_K
+      (pins LED_WW1-1 LED_WW2-1 J_FPC_H-1)
+    )
+    (net LED_WW1_A
+      (pins LED_WW1-2 R_WW1-2)
+    )
+    (net LED_WW2_A
+      (pins LED_WW2-2 R_WW2-2)
+    )
+    (class kicad_default CC_PLUG GND LED_CW1_A LED_CW2_A LED_CW_K LED_WW1_A
+      LED_WW2_A LED_WW_K TOP_DM TOP_DP VBUS_BADGE VCC_SYS_IN
+      (circuit
+        (use_via "Via[0-1]_600:300_um")
+      )
+      (rule
+        (width 200)
+        (clearance 200)
+      )
+    )
+  )
+  (wiring
+    (wire (path F.Cu 220  19950 -2500  20670 -2500)(net GND)(type route))
+    (wire (path F.Cu 250  29600 -1050  29600 -2350)(net GND)(type route))
+    (wire (path F.Cu 250  22400 -1050  22400 -2350)(net GND)(type route))
+    (wire (path F.Cu 220  32750 -2500  33470 -2500)(net GND)(type route))
+    (wire (path B.Cu 250  22400 -1050  22400 -2350)(net GND)(type route))
+    (wire (path B.Cu 250  29600 -1050  29600 -2350)(net GND)(type route))
+    (wire (path F.Cu 250  24750 -1050  24750 -2350)(net VBUS_BADGE)(type route))
+    (wire (path F.Cu 250  27250 -1050  27250 -2350)(net VBUS_BADGE)(type route))
+    (wire (path B.Cu 250  24750 -1050  24750 -2350)(net VBUS_BADGE)(type route))
+    (wire (path B.Cu 250  27250 -1050  27250 -2350)(net VBUS_BADGE)(type route))
+    (via "Via[0-1]_500:300_um"  20670 -2500 (net GND)(type route))
+    (via "Via[0-1]_450:250_um"  35500 -7200 (net GND)(type route))
+    (via "Via[0-1]_450:250_um"  29600 -2350 (net GND)(type route))
+    (via "Via[0-1]_450:250_um"  50400 -8500 (net GND)(type route))
+    (via "Via[0-1]_450:250_um"  42500 -7200 (net GND)(type route))
+    (via "Via[0-1]_450:250_um"  9500 -7200 (net GND)(type route))
+    (via "Via[0-1]_450:250_um"  1600 -8500 (net GND)(type route))
+    (via "Via[0-1]_500:300_um"  33470 -2500 (net GND)(type route))
+    (via "Via[0-1]_450:250_um"  22400 -2350 (net GND)(type route))
+    (via "Via[0-1]_450:250_um"  16500 -7200 (net GND)(type route))
+    (via "Via[0-1]_450:250_um"  27250 -2350 (net VBUS_BADGE)(type route))
+    (via "Via[0-1]_450:250_um"  24750 -2350 (net VBUS_BADGE)(type route))
+  )
+)

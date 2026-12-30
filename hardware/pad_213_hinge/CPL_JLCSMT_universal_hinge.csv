@@ -1,0 +1,14 @@
+Designator,Mid X,Mid Y,Layer,Rotation
+D_DM,32.400mm,-2.500mm,top,0
+D_DP,19.600mm,-2.500mm,top,0
+J_FPC_H,26.000mm,-6.800mm,bottom,0
+J_PLUG,26.000mm,-0.000mm,top,0
+LED_CW1,2.600mm,-2.000mm,top,0
+LED_CW2,45.800mm,-2.000mm,top,0
+LED_WW1,6.200mm,-2.000mm,top,0
+LED_WW2,49.400mm,-2.000mm,top,0
+R_CC,26.000mm,-5.200mm,top,0
+R_CW1,2.600mm,-4.500mm,top,90
+R_CW2,45.800mm,-4.500mm,top,90
+R_WW1,6.200mm,-4.500mm,top,90
+R_WW2,49.400mm,-4.500mm,top,90

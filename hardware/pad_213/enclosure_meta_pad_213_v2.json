@@ -1,0 +1,12 @@
+{
+  "outer_mm": [
+    91.0,
+    67.0
+  ],
+  "lower_grip_thickness_mm": 14.0,
+  "upper_wedge_max_mm": 19.7,
+  "battery": "803450 1500mAh (50x34x8.0mm)",
+  "speaker": "3520BOXCF-2P1.25 (35x20x3.7mm) @ 20deg upper wedge, 2x Ø1.45mm locator pins",
+  "rgb_prisms": "2x beveled acrylic/PETG light guides refracting 10+10 WS2812B-1313-V6 upward",
+  "hinge": "24T hidden gear (OD 7.16mm, 15deg/step) + slide-in 2.13epd guide rails"
+}
