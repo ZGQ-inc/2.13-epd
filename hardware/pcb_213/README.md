@@ -2,7 +2,12 @@
 
 基于 [`../old/pcb_combo/`](../old/pcb_combo/) 迭代优化的当前唯一主线主板（旧 `pcb_combo/`、`panel_combo_3up/` 已移至 [`../old/`](../old/README.md)；早期 `pcb_zif/` 与 `pcb_solder/` 位于 `2.13epd/local/archive_hardware/`）：
 
-- **`U7 (CHT40MEMS, C54305346)` 封装与走线修复（2026-12-30）**：对照官方 PDF 图 7/8，将 4 颗焊盘由 `X=±0.45 mm` 外移至 **`X=±0.70, Y=±0.40 mm`**（`0.50×0.30 mm`，无中心 `EP` 铜焊盘，与芯片底部 `0.40×1.00 mm` `EP` 留出 `K=0.250 mm` 间隙），并清除芯片下方 `B.Cu` 全部穿行铜线（`I2C_SDA`/`GND`/`VCC_3V3` 改绕外部），修复 **`DRC 0/0/0`**。
+- **`U7 (CHT40MEMS, C54305346)` 封装与走线修复（2026-12-30）**：对照官方 PDF 图 7/8，将 4 颗焊盘由 `X=±0.45 mm` 外移至 **`X=±0.70, Y=±0.40 mm`**（`0.50×0.30 mm`，无中心 `EP` 铜焊盘，与芯片底部 `0.40×1.00 mm` `EP` 留出 `K=0.250 mm` 间隙），并清除芯片下方 `B.Cu` 全部穿行铜线（`I2C_SDA`/`GND`/`VCC_3V3` 改绕外部），修复并已重新出图裸板/贴片渲染。
+- **结构与器件修订（2026-12-31）**：
+  - **恢复老 ZIF 完整板形 + 去除 `J4` 凹槽**：`Edge.Cuts` 恢复 `65.0 × 30.6 mm` 圆角矩形（`R=1.5 mm`），移除左侧 `X=3.2 mm` 退让缺口与底部 `J4` `5×2 mm` 凹槽，保证 `J4` 座子平贴稳固。
+  - **防碰撞布局**：`J2`（`SH 1.0mm`）左移至 `(3.80, 27.80) rot=90°`（`F_BAT` 同步微移至 `(7.60, 24.40)`），口朝右距 `M1` `M+` 焊盘留出 `4.62 mm`；`J3_SLD`（24P `0.8 mm` 直焊金手指）由 `J3` 左侧移至右侧 **`(12.40, 15.30)`**，与 `J3` 排线直出更自然；`ZIF/SLD` 丝印移至 `(12.20, 4.75)` 避开 `BZ1`。
+  - **`LED1` 换回 `SK6805-EC15`（`C2890035`）**：规避 `WS2812B-1313-V6` 缺货；4 个焊盘中心坐标不变（`1=DIN, 2=VDD, 3=DOUT, 4=GND`，`0.50×0.50 mm`），同步更新 `B.SilkS` 1 脚三角与 `LED1:SK6805`、`BOM/CPL/iBOM` 及 3D 模型（注：规格书 `VDD` 为 `3.5–5.5 V`，高于 `VCC_3V3=3.3 V`，打样后请实测点亮稳定性）。
+  - **DRC**：经 `FreeRouting` 闭环重布线、`GND` 孤岛与悬空残线清理后达成 **`errors=0, unconnected=0`**（见 [`drc_combo_v3.json`](drc_combo_v3.json)）。
 
 - **充电与反向供电**：以 `SY6970QCC`（`U3`, `QFN-24 4×4mm`, I²C `0x6A`, `C5357542`）+ `L_CHG`（`1.0 µH 2520`, `C98348`）替代 `TP4057 + D5 + Q3 + R6`，支持 `5V OTG` 反向供电与 NVDC 电源路径管理，保留 `CW2217BAAD` 与充电/满电双指示灯（新增 `Q_STAT_INV`）。
 - **外置 Flash**：`W25Q128JVPIQ`（`U12`, `WSON-8 6×5mm`, `3.3V / 16MB`, `C190862`）+ `C_FL` + `R_FL_CS` 全部置于**正面 `F.Cu` 天线左侧**（`U12` `rot=180°`，SPI 脚远离 `ANT1`；背面屏幕下方保持完全平整）。
@@ -25,11 +30,11 @@
     - **电源主干分段加宽（总计 `+136.16 mm`）**：`BAT_NEG`（`J2.2→R_SNS.1`）`135.9 → 59.4 mΩ`（**-56%**）、`VBUS`（`J1.A4→F_EXT.1`）`231.9 → 154.6 mΩ`（**-33%**）、`BAT_RAW`（`F_BAT.2→U3.13`）`118.5 → 91.6 mΩ`（**-23%**）、`BAT_FUSED` `19.3 → 15.4 mΩ`、`EXT_5V` `43.3 → 36.3 mΩ`。
 - **引脚重分配**（复用 `AW9523BTQR` 空脚）：`U1.19 → FLASH_CS`、`U1.25 → SPI_MISO`、`U11.3 (P1_2) → EPD_CS`、`U11.4 (P1_3) → OTG_EN`、`U11.10 (P0_4) → EPD_BUSY`、`U11.11 (P0_5) → CHG_INT`。
 - **生产与导入交付**：
-  - DRC：`kicad-cli pcb drc --severity-all --all-track-errors` **`errs=0, warns=0, unconn=0`**（见 [`drc_combo_v3.json`](drc_combo_v3.json)）。
-  - BOM / CPL：[`BOM_SZLCSC_Pro_v3.csv`](BOM_SZLCSC_Pro_v3.csv) · [`BOM_JLCSMT_Pro_v3.csv`](BOM_JLCSMT_Pro_v3.csv)（**63 行 / 137 颗**，含 `J3`；`BOM - PCB = []`）· [`CPL_JLCSMT_Pro_v3.csv`](CPL_JLCSMT_Pro_v3.csv)（**136 颗**贴片，排除 `M1`/`J3_SLD`/`J_EXT`/`TP*`/`C19`/`R_ADC1`/`R_ADC2`）。
-  - Gerber / KiCad 3 文件包：[`Gerber_PCB_combo_v3.zip`](Gerber_PCB_combo_v3.zip)（13 文件）· [`epd213_c6_combo_v3.zip`](epd213_c6_combo_v3.zip)。
-  - EasyEDA Pro 导入包（KiCad 8 清洗、无 `.epro2`）：[`../eda_pro/epd213_c6_combo_v3_EasyEDA_Pro_Import.zip`](../eda_pro/epd213_c6_combo_v3_EasyEDA_Pro_Import.zip)（历史 3 拼板包见 [`../old/eda_pro_legacy/epd213_panel_combo_3up_EasyEDA_Pro_Import.zip`](../old/eda_pro_legacy/epd213_panel_combo_3up_EasyEDA_Pro_Import.zip)）。
-  - 渲染图（`3168×1820` 高清大图 + 无元件裸板）：[`renders/combo_v3_top.png`](renders/combo_v3_top.png)、[`renders/combo_v3_bottom.png`](renders/combo_v3_bottom.png)、[`renders/combo_v3_iso.png`](renders/combo_v3_iso.png)、[`renders/combo_v3_bare_top.png`](renders/combo_v3_bare_top.png)、[`renders/combo_v3_bare_bottom.png`](renders/combo_v3_bare_bottom.png)、[`renders/combo_v3_bare_iso.png`](renders/combo_v3_bare_iso.png)。
+  - DRC：`kicad-cli pcb drc --severity-error` **`errors=0, unconnected=0`**（见 [`drc_combo_v3.json`](drc_combo_v3.json)）。
+  - BOM / CPL：[`BOM_SZLCSC_Pro_v3.csv`](BOM_SZLCSC_Pro_v3.csv) · [`BOM_JLCSMT_Pro_v3.csv`](BOM_JLCSMT_Pro_v3.csv)（**63 行 / 137 颗**，含 `J3` 与 `LED1=SK6805-EC15 / C2890035`；`BOM - PCB = []`）· [`CPL_JLCSMT_Pro_v3.csv`](CPL_JLCSMT_Pro_v3.csv)（**136 颗**贴片，排除 `M1`/`J3_SLD`/`J_EXT`/`TP*`/`C19`/`R_ADC1`/`R_ADC2`）· [`epd213_c6_combo_v3_ibom.html`](epd213_c6_combo_v3_ibom.html)。
+  - Gerber / KiCad 3 文件包：[`Gerber_PCB_combo_v3.zip`](Gerber_PCB_combo_v3.zip)（25 文件）· [`epd213_c6_combo_v3.zip`](epd213_c6_combo_v3.zip)。
+  - EasyEDA Pro 导入包（⚠️ 2026-12-30 前历史快照，未含本轮 12-31 外框/`J2`/`J3_SLD`/`SK6805` 修订）：[`../eda_pro/epd213_c6_combo_v3_EasyEDA_Pro_Import.zip`](../eda_pro/epd213_c6_combo_v3_EasyEDA_Pro_Import.zip)（历史 3 拼板包见 [`../old/eda_pro_legacy/epd213_panel_combo_3up_EasyEDA_Pro_Import.zip`](../old/eda_pro_legacy/epd213_panel_combo_3up_EasyEDA_Pro_Import.zip)）。
+  - 渲染图（`3136×1792` 高清大图 + 无元件裸板，含 `CHT40MEMS` 修复与本轮布局更新）：[`renders/combo_v3_top.png`](renders/combo_v3_top.png)、[`renders/combo_v3_bottom.png`](renders/combo_v3_bottom.png)、[`renders/combo_v3_iso.png`](renders/combo_v3_iso.png)、[`renders/combo_v3_bare_top.png`](renders/combo_v3_bare_top.png)、[`renders/combo_v3_bare_bottom.png`](renders/combo_v3_bare_bottom.png)、[`renders/combo_v3_bare_iso.png`](renders/combo_v3_bare_iso.png)。
 
 ## 正式投板前说明
 

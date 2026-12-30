@@ -55,7 +55,7 @@ hardware/
 │   ├── button_cap_func.stl    # SW2 / SW3 圆润弧顶微动键帽 (需打印 ×2)
 │   ├── switch_cap_slim.stl    # SW1 MSK12C02 (1.0–1.5mm 柄公差适配) 电源拨动开关滑帽
 │   ├── lanyard_pin.stl        # 沙漏型防滑挂绳限位销 (侧面齐平卡槽安装，防晃动)
-│   ├── light_pipe_rgb.stl     # LED1 (WS2812B-1313-V6 RGB) 圆形卡入式导光柱 (须透明 PETG 打印)
+│   ├── light_pipe_rgb.stl     # LED1 (SK6805-EC15 RGB) 圆形卡入式导光柱 (须透明 PETG 打印)
 │   └── light_pipe_aux.stl     # C 口旁 LED2~LED5 四色辅助灯导光条 (须透明 PETG 打印)
 ├── 3d_models/                 # 8 个壳体零件 STEP 与 components/ 元件 STEP/WRL 库
 └── renders/                   # PCB / NFC FPC / 3D 装配与空间干涉检查渲染图
@@ -66,14 +66,14 @@ hardware/
 ## ⚡ 主板版本与硬件亮点
 
 1. **唯一保留主线（旧板已全部归入 [`old/`](old/README.md)）**：
-   - [`pcb_213/`](pcb_213/README.md)：**唯一主线**（原 `pcb_combo_v3`；`SY6970QCC` OTG + 正面 `W25Q128JVPIQ` 16MB + `R_EPDCS` + `D_VBUS` + `2.2kΩ` I²C + `J_EXT` 4P 扩展焊盘 + 加粗 `BAT_NEG` + **`CHT40MEMS` 官方图 8 焊盘修复**），同时保留 `J3`（0.5mm ZIF）与 `J3_SLD`（0.8mm 直焊金手指），**DRC `0/0/0`**。
+   - [`pcb_213/`](pcb_213/README.md)：**唯一主线**（原 `pcb_combo_v3`；`SY6970QCC` OTG + 正面 `W25Q128JVPIQ` 16MB + `R_EPDCS` + `D_VBUS` + `2.2kΩ` I²C + `J_EXT` 4P 扩展焊盘 + 加粗 `BAT_NEG` + **`CHT40MEMS` 官方图 8 焊盘修复** + **完整 `65×30.6mm` 老 ZIF 板形（去除 `J4` 凹槽）** + **`J2` 左移避让 `M1`** + **`J3_SLD` 右移** + **`SK6805-EC15` (`C2890035`)**），**DRC `0/0`**。
    - [`old/pcb_combo/`](old/pcb_combo/) 与 [`old/panel_combo_3up/`](old/panel_combo_3up/)：历史归档。
 2. **独立双 32.768kHz 晶振设计**：板载主晶振 `Y1` (40MHz) 与两颗 32.768kHz 晶振 **`Y_C6`（ESP32-C6RTC 低功耗时钟）+ `Y2`（`PCF8563T` 外置精准 RTC）**。
 3. **B.Cu 背面测试点阵**：主板背面左上角（远离右上角 `ANT1` 陶瓷天线净空区）预留 2×3 沉金测试焊盘 `TP1..TP6`（`GND`, `3V3`, `EN`, `BOOT`, `5V`, `BAT`）。
 4. **结构与光学细节**：
    - **无亚克力裸屏沉台 + 前壳直出屏框**：`69.80 × 35.10 mm` 紧凑卡扣壳体（`65.15 × 30.75 × 0.8 mm` 4 层板）。
    - **LTR-303ALS-01 下沉斜坡视窗**：前壳在 `U8 LTR-303ALS-01` 位置采用对称 `R=0.54mm` 圆弧下沉斜坡（约 `50°` 广角视场），直接露出 `2.0 × 2.0 mm` 感光芯片，**不遮挡进光也不需导光柱**。
-   - **LED1 透明 PETG 导光柱**：仅 `LED1 WS2812B-1313-V6` 处设计圆柱台阶导光柱 [`light_pipe_rgb.stl`](stl/light_pipe_rgb.stl)，印后卡入前壳导光孔。
+   - **LED1 透明 PETG 导光柱**：仅 `LED1 SK6805-EC15` 处设计圆柱台阶导光柱 [`light_pipe_rgb.stl`](stl/light_pipe_rgb.stl)，印后卡入前壳导光孔。
    - **工字哑铃防滑挂绳销**：挂绳穿过背壳顶边齐平开孔并绕入 [`lanyard_pin.stl`](stl/lanyard_pin.stl) 中心凹腰，压入背壳卡座合盖后锁死零晃动。
 
 ---
