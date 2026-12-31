@@ -80,13 +80,13 @@ hardware/
 
 ## 🖨️ 3D 打印建议参数 (`hardware/stl/`)
 
-> **最新 `build123d` 外壳状态 (V3.0 / solder 突出底耳版)**：已通过 [`scripts/build_enclosure_213_b123d.py`](scripts/build_enclosure_213_b123d.py) 直接读取最新 `solder` 版型（左沿 FPC 凹槽 `X_k=3.20` + 突出底耳 `X_k=-2.90`、`J2=(0.50, 27.60)`）`epd213_c6_combo_v3.kicad_pcb` 参数化生成全部 9 件水密 STL 与 STEP（右沿外扩 `+2.60 mm`，整机 **`72.40 × 35.10 × 11.65 / 14.65 mm`**）。经 **306 个真实 PCB 实体 + 官方 LCSC `J3/J4` + `M1` + `303040/603040` 电池包络**校验 **0 碰撞**、**11/11 光学/声学/灌胶通道射线通过**、**12/12 `manifold3d` 装配与全行程运动校验通过**（渲染/剖面/爆炸图见 [`renders/enclosure_b123d_*.png`](renders/)）。
+> **最新 `build123d` 外壳状态 (V3.0 / 对称圆润双耳版)**：已通过 [`scripts/build_enclosure_213_b123d.py`](scripts/build_enclosure_213_b123d.py) 直接读取最新对称圆弧双耳版（`BZ1` / `J2` 双耳均外伸至 `X_k=-2.90`，全 8 拐角真圆弧）`epd213_c6_combo_v3.kicad_pcb` 参数化生成全部 9 件水密 STL 与 STEP（整机 **`72.90 × 35.10 × 11.65 / 14.65 mm`**）。经 **321 个真实 PCB 实体（含 `ATECC608B`）+ 官方 LCSC `J3/J4` + `M1` + `303040/603040` 电池包络**校验 **0 碰撞**、**11/11 光学/声学/灌胶通道射线通过**、**12/12 `manifold3d` 装配与全行程运动校验通过**（渲染/剖面/爆炸图见 [`renders/enclosure_b123d_*.png`](renders/)）。
 
 | STL 文件名 | 实测尺寸 (`X × Y × Z mm`) | 层高 | 填充 / 支撑 | 建议材料与摆放 |
 | :--- | :---: | :---: | :---: | :--- |
-| [`case_front_zif.stl`](stl/case_front_zif.stl) / [`case_front_solder.stl`](stl/case_front_solder.stl) | `72.40 × 35.10 × 3.70` | `0.12 mm` | `100%` / 无需支撑 | PETG / PLA+ / 树脂；正面朝下平放（含 `45°` 视窗倒角、`0.90mm` 高 `U7` 错位风道、`U8` 亚克力槽 & `LED1` 柔光罩槽、突出底耳仓） |
-| [`case_back_standard.stl`](stl/case_back_standard.stl) | `72.40 × 35.10 × 9.60` | `0.12 - 0.16 mm` | `100%` / 局部轻支撑 | PETG / PLA+；含 `41.2×30.8mm` 电池限位仓、5 根 PCB 压紧柱、斜向封闭灌胶灯道（整机 `11.65 mm`） |
-| [`case_back_longlife.stl`](stl/case_back_longlife.stl) | `72.40 × 35.10 × 12.60` | `0.12 - 0.16 mm` | `100%` / 局部轻支撑 | PETG / PLA+；适配 `603040` 800mAh 限位仓 + 加强锥台 `SW4` 柱（整机 `14.65 mm`） |
+| [`case_front_zif.stl`](stl/case_front_zif.stl) / [`case_front_solder.stl`](stl/case_front_solder.stl) | `72.90 × 35.10 × 3.70` | `0.12 mm` | `100%` / 无需支撑 | PETG / PLA+ / 树脂；正面朝下平放（含 `45°` 视窗倒角、`0.90mm` 高 `U7` 错位风道、`U8` 亚克力槽 & `LED1` 柔光罩槽、对称双耳仓 & `Q_REV` 盲槽） |
+| [`case_back_standard.stl`](stl/case_back_standard.stl) | `72.90 × 35.10 × 9.60` | `0.12 - 0.16 mm` | `100%` / 局部轻支撑 | PETG / PLA+；含 `41.2×30.8mm` 电池限位仓、5 根 PCB 压紧柱、斜向封闭灌胶灯道（整机 `11.65 mm`） |
+| [`case_back_longlife.stl`](stl/case_back_longlife.stl) | `72.90 × 35.10 × 12.60` | `0.12 - 0.16 mm` | `100%` / 局部轻支撑 | PETG / PLA+；适配 `603040` 800mAh 限位仓 + 加强锥台 `SW4` 柱（整机 `14.65 mm`） |
 | [`button_cap_func.stl`](stl/button_cap_func.stl) (**×2**) | `4.26 × 2.60 × 2.08` | `0.08 - 0.10 mm` | `100%` / 无需支撑 | 高韧性树脂 / PETG；T 型翼片滑入后盖导槽，合盖后由前壳锁止舌防脱 |
 | [`switch_cap_slim.stl`](stl/switch_cap_slim.stl) | `4.90 × 2.89 × 2.08` | `0.08 - 0.10 mm` | `100%` / 无需支撑 | PETG / 树脂；T 型滑槽直落 + 垂直 U 型槽适配 `1.0–1.5mm` 拨柄 |
 | [`lanyard_pin.stl`](stl/lanyard_pin.stl) | `6.56 × 2.48 × 2.68` | `0.08 - 0.10 mm` | `100%` / 无需支撑 | PETG；工字哑铃防脱挂绳锁销，建议多壁环打印增强抗拉 |
