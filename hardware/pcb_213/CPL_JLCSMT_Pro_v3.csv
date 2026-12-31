@@ -1,4 +1,4 @@
-﻿Designator,Mid X,Mid Y,Layer,Rotation
+Designator,Mid X,Mid Y,Layer,Rotation
 ANT1,61.600mm,-4.000mm,top,0
 BZ1,7.500mm,-2.850mm,top,180
 C1,21.200mm,-6.800mm,top,0
@@ -135,3 +135,6 @@ U9,46.200mm,-27.600mm,top,180
 Y1,58.400mm,-13.600mm,top,90
 Y2,52.600mm,-27.600mm,top,90
 Y_C6,44.800mm,-6.800mm,top,0
+Q_RGB_INV,9.100mm,-27.650mm,top,180
+R_RGB_PU,61.420mm,-25.730mm,top,0
+U_RGB_LS,38.750mm,-29.150mm,top,0
