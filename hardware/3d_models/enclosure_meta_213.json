@@ -1,5 +1,5 @@
 {
-  "name": "2.13epd_Badge_C6_combo_v3",
+  "name": "2.13epd_Badge_C6_combo_v3_shell_v3",
   "pcb_step": "C:\\Users\\ZGQ\\.gemini\\antigravity\\brain\\9ae0bf93-9008-410c-9c5b-cd056f9ca71a\\scratch\\pcb_213_combo_v3.step",
   "pcb_transform": {
     "tx": 31.7,
@@ -7,10 +7,27 @@
     "tz": 0.0,
     "rot_y": 180
   },
-  "total_size": [
+  "total_size_standard": [
     69.8,
     35.1,
-    10.95
+    11.649999999999999
+  ],
+  "total_size_longlife": [
+    69.8,
+    35.1,
+    14.649999999999999
+  ],
+  "z_front_face": 2.7,
+  "als_acrylic_mm": [
+    3.4,
+    3.4,
+    0.8,
+    0.35
+  ],
+  "diffuser_dia_mm": 3.32,
+  "battery_cradle_xy_mm": [
+    41.2,
+    30.8
   ],
   "fps_key": {
     "J1": {
@@ -27,11 +44,11 @@
       "ref": "J2",
       "val": "GT-A1002WRS-102SBT01",
       "layer": "F.Cu",
-      "pcb_x": 7.6,
-      "pcb_y": 27.7,
+      "pcb_x": 3.8,
+      "pcb_y": 27.8,
       "rot": 90.0,
-      "cx": 24.1,
-      "cy": -12.399999999999999
+      "cx": 27.9,
+      "cy": -12.5
     },
     "J3": {
       "ref": "J3",
@@ -117,7 +134,7 @@
     },
     "LED1": {
       "ref": "LED1",
-      "val": "WS2812B-1313-V6",
+      "val": "SK6805-EC15",
       "layer": "B.Cu",
       "pcb_x": 62.2,
       "pcb_y": 12.2,
