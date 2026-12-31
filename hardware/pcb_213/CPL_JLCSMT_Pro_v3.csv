@@ -57,7 +57,7 @@ D_VBUS,39.500mm,-7.750mm,top,0
 F_BAT,7.600mm,-24.400mm,top,0
 F_EXT,21.900mm,-5.200mm,top,0
 J1,37.000mm,-2.400mm,top,180
-J2,3.800mm,-27.800mm,top,90
+J2,0.500mm,-27.600mm,top,90
 J3,8.800mm,-15.300mm,top,0
 J4,35.000mm,-27.300mm,top,0
 L1,17.500mm,-8.200mm,top,0
