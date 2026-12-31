@@ -50,7 +50,7 @@ hardware/
 ├── stl/                       # 9 个直接切片打印的水密 STL (watertight=True, V3.0)
 │   ├── case_front_zif.stl     # ZIF 版前壳 (2.70mm 厚, 14.4mm 槽, U8 亚克力槽, LED1 Ø3.4 柔光罩窗, U7 0.9mm 错位风道, 锁止舌 & PCB 压筋)
 │   ├── case_front_solder.stl  # 直焊版前壳 (21.4mm FPC 弯折槽，其余结构同 ZIF)
-│   ├── case_back_standard.stl # 标准后盖 (303040 电池四边限位仓, 5 根 PCB 压紧柱含底耳外角, LED2..5 斜向封闭灌胶道, T 型滑槽, 整机 11.65mm)
+│   ├── case_back_standard.stl # 标准后盖 (全平无阻挡电池仓兼容 303040/303048, 5 根悬空不挡电池的 PCB 压紧柱, LED2..5 斜向封闭灌胶道, T 型滑槽, 整机 11.65mm)
 │   ├── case_back_longlife.stl # 长续航加厚后盖 (603040 电池限位仓, 加强锥台 SW4 柱, 整机 14.65mm)
 │   ├── button_cap_func.stl    # SW2 / SW3 T 型滑槽侧按帽 (需打印 ×2，合盖后由前壳锁止舌防脱)
 │   ├── switch_cap_slim.stl    # SW1 MSK12C02 T 型滑槽拨动开关滑帽 (合盖锁止，1.0–1.5mm 柄公差适配)
@@ -85,8 +85,8 @@ hardware/
 | STL 文件名 | 实测尺寸 (`X × Y × Z mm`) | 层高 | 填充 / 支撑 | 建议材料与摆放 |
 | :--- | :---: | :---: | :---: | :--- |
 | [`case_front_zif.stl`](stl/case_front_zif.stl) / [`case_front_solder.stl`](stl/case_front_solder.stl) | `72.90 × 35.10 × 3.70` | `0.12 mm` | `100%` / 无需支撑 | PETG / PLA+ / 树脂；正面朝下平放（含 `45°` 视窗倒角、`0.90mm` 高 `U7` 错位风道、`U8` 亚克力槽 & `LED1` 柔光罩槽、对称双耳仓 & `Q_REV` 盲槽） |
-| [`case_back_standard.stl`](stl/case_back_standard.stl) | `72.90 × 35.10 × 9.60` | `0.12 - 0.16 mm` | `100%` / 局部轻支撑 | PETG / PLA+；含 `41.2×30.8mm` 电池限位仓、5 根 PCB 压紧柱、斜向封闭灌胶灯道（整机 `11.65 mm`） |
-| [`case_back_longlife.stl`](stl/case_back_longlife.stl) | `72.90 × 35.10 × 12.60` | `0.12 - 0.16 mm` | `100%` / 局部轻支撑 | PETG / PLA+；适配 `603040` 800mAh 限位仓 + 加强锥台 `SW4` 柱（整机 `14.65 mm`） |
+| [`case_back_standard.stl`](stl/case_back_standard.stl) | `72.90 × 35.10 × 9.60` | `0.12 - 0.16 mm` | `100%` / 局部轻支撑 | PETG / PLA+；全平电池仓底面（无凸起围栏/下探柱，兼容 `303040/303048` 等电芯）、5 根壁挂 PCB 压紧柱、斜向封闭灌胶灯道（整机 `11.65 mm`） |
+| [`case_back_longlife.stl`](stl/case_back_longlife.stl) | `72.90 × 35.10 × 12.60` | `0.12 - 0.16 mm` | `100%` / 局部轻支撑 | PETG / PLA+；全平电池仓底面（兼容 `603040/603048` 等电芯）+ 细径 `SW4` 复位导孔柱（整机 `14.65 mm`） |
 | [`button_cap_func.stl`](stl/button_cap_func.stl) (**×2**) | `4.26 × 2.60 × 2.08` | `0.08 - 0.10 mm` | `100%` / 无需支撑 | 高韧性树脂 / PETG；T 型翼片滑入后盖导槽，合盖后由前壳锁止舌防脱 |
 | [`switch_cap_slim.stl`](stl/switch_cap_slim.stl) | `4.90 × 2.89 × 2.08` | `0.08 - 0.10 mm` | `100%` / 无需支撑 | PETG / 树脂；T 型滑槽直落 + 垂直 U 型槽适配 `1.0–1.5mm` 拨柄 |
 | [`lanyard_pin.stl`](stl/lanyard_pin.stl) | `6.56 × 2.48 × 2.68` | `0.08 - 0.10 mm` | `100%` / 无需支撑 | PETG；工字哑铃防脱挂绳锁销，建议多壁环打印增强抗拉 |
@@ -100,7 +100,7 @@ hardware/
 1. **灌注 `LED2..5` 导光胶**（合盖/装板前进行）：用高温/美纹胶带封住后盖内侧 `LED2..5` 出光孔底面，顶边朝上，向 4 个斜向封闭灌胶口滴入透明 UV 胶或光学环氧胶（针筒排净气泡）固化后撕掉胶带；不再需要旧版松散 `light_pipe_aux.stl`。
 2. **前壳光学件**：将乳白柔光罩 [`diffuser_rgb_led1.stl`](stl/diffuser_rgb_led1.stl) 压入 `LED1` `Ø3.40mm` 槽，将 `3.40×3.40×0.80mm` 透明亚克力片压入 `U8` 压筋槽（内缩 `0.05mm` 防刮）。
 3. **滑入侧键**：将 [`switch_cap_slim.stl`](stl/switch_cap_slim.stl) 与两枚 [`button_cap_func.stl`](stl/button_cap_func.stl) 由接缝方向垂直滑入后盖对应 **T 型滑槽**。
-4. **装板与电池**：挂绳绕入 [`lanyard_pin.stl`](stl/lanyard_pin.stl) 压入卡座；屏幕排线穿入前壳 FPC 槽并将主板轻按卡入前壳防晃压筋；锂电池（`303040`/`603040`）放入后盖四边限位仓（引线经 `+X` 缺口接 `J2`），合盖时前壳锁止舌扣住侧键、后盖 5 根压紧柱抵实主板无元件区，四边 6 卡扣咔哒锁紧。
+4. **装板与电池**：挂绳绕入 [`lanyard_pin.stl`](stl/lanyard_pin.stl) 压入卡座；屏幕排线穿入前壳 FPC 槽并将主板轻按卡入前壳防晃压筋；锂电池（`303040`/`303048`/`603040`/`603048`）平放于全平无阻挡的后盖电池仓内（引线接 `J2`），合盖时前壳锁止舌扣住侧键、后盖 5 根壁挂压紧柱抵实主板无元件区，四边 6 卡扣咔哒锁紧。
 
 ---
 
