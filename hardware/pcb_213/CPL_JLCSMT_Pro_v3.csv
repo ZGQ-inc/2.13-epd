@@ -138,3 +138,7 @@ Y_C6,44.800mm,-6.800mm,top,0
 Q_RGB_INV,9.100mm,-27.650mm,top,180
 R_RGB_PU,61.420mm,-25.730mm,top,0
 U_RGB_LS,38.750mm,-29.150mm,top,0
+Q_REV,-0.680mm,-26.100mm,bottom,0
+Q_REV_EN,0.120mm,-28.880mm,bottom,180
+R_REV,-1.250mm,-25.550mm,top,0
+R_REV_PD,-1.250mm,-29.600mm,top,0

@@ -37,11 +37,11 @@
 | **LED2~5** | `GL0603UR01` / `NCD0603{G,W,B}1` | `0603` | 见 CSV | ✅ | ✅ | C 口旁红/绿（充/满）、白/蓝（辅助）指示灯 |
 | **D_RTC** | `BAV70` | `SOT-23` | `C68978` | ✅ | ❌ DNP | 共阴极双二极管构成常供 `VDD_RTC` |
 | **D2, D_BZ, D_MOT** | `BAT54WS` | `SOD-323` | `C22629` | ✅ | 按版 | `SW2` 唤醒隔离与蜂鸣/马达续流 |
-| **Q1 / Q2, Q3…** | `AO3400A` / `AO3401A` | `SOT-23` | `C347475` / `C347476` | ✅ | ✅ | 升压、蜂鸣、马达、灯控与电源门控 MOS |
+| **Q1 / Q2, Q_REV…** | `AO3400A` / `AO3401A` | `SOT-23` | `C347475` / `C347476` | ✅ (×8 / ×4) | ✅ | 升压、蜂鸣、马达、灯控、**`LED1` 5V 电平隔离 (`Q_RGB_INV`)** 及 **电池全工况防反接 (`Q_REV` / `Q_REV_EN`)** |
 | **D1, D3, D4, D5** | `MBR0540` | `SOD-123F` | `C77337` | ✅ | ✅ | 肖特基二极管 |
 | **R_ADC1/2** | `1 MΩ 1%` (×2) | `0402` | `C26083` | ❌ DNP | ✅ | Lite 版复用 `IMU_INT` (`GPIO5 / ADC1_CH5`) 电池分压采样 |
 
-> **BOM 统计**：`pcb_combo_v3`（`SY6970 + OTG_EN + R_ILIM 330Ω + W25Q128 + R_EPDCS + PPTC/OTG/ESD + ATECC608B + 2.2kΩ I²C + J_EXT`）Pro **63 行 / 137 颗**（`CPL` **136** 颗，含 `J3`，详见 [`pcb_combo_v3/BOM_SZLCSC_Pro_v3.csv`](pcb_combo_v3/BOM_SZLCSC_Pro_v3.csv)、[`pcb_combo_v3/BOM_JLCSMT_Pro_v3.csv`](pcb_combo_v3/BOM_JLCSMT_Pro_v3.csv) 与 [`pcb_combo_v3/CPL_JLCSMT_Pro_v3.csv`](pcb_combo_v3/CPL_JLCSMT_Pro_v3.csv)）；原 `pcb_zif`/`pcb_solder` 已归档至 `local/archive_hardware/`。完整采购与单套参考见 [`PRICE_REFERENCE.md`](PRICE_REFERENCE.md)。
+> **BOM 统计**：`pcb_213`（原 `pcb_combo_v3`，含 **`solder` 突出底耳 + `J2` 外移 + 全工况电池防反接 `Q_REV/Q_REV_EN/R_REV/R_REV_PD` + `LED1` 5V `PMID` 供电与 `U_RGB_LS` + `U7` 居中 `GND` 焊盘**）Pro **66 行 / 144 颗**（`CPL` **143** 颗，0 新增料号；详见 [`pcb_213/BOM_SZLCSC_Pro_v3.csv`](pcb_213/BOM_SZLCSC_Pro_v3.csv)、[`pcb_213/BOM_JLCSMT_Pro_v3.csv`](pcb_213/BOM_JLCSMT_Pro_v3.csv) 与 [`pcb_213/CPL_JLCSMT_Pro_v3.csv`](pcb_213/CPL_JLCSMT_Pro_v3.csv)）。若追求极低静默待机功耗，可将 `R_REV`/`R_REV_PD` 同封装替换为 `1MΩ (0402)`。
 
 ---
 
