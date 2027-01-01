@@ -52,7 +52,7 @@ hardware/
 │   ├── case_front_solder.stl  # 直焊版前壳 (21.4mm FPC 弯折槽，正面朝下 Z=0 直切，其余结构同 ZIF)
 │   ├── case_back_standard.stl # 标准后盖 (全平无凸起内壁, 去掉 M1/PCB压紧柱/SW4导孔柱, J4 NFC排线弯折凹槽, BZ1 顶边槽, LED2..5 顶部敞口 U 型槽, 整机 11.65mm)
 │   ├── case_back_longlife.stl # 长续航加厚后盖 (全平无凸起电池仓, 兼容 603040/603048, J4 NFC排线弯折凹槽, 扁平 SW4 复位孔, 整机 14.65mm)
-│   ├── button_cap_func.stl    # SW2 / SW3 二合一卡扣帽 (套罩 TSC4A + 双弧 0.50mm PETG 弹性悬臂一体按键，需打印 ×2)
+│   ├── button_cap_func.stl    # SW2 / SW3 二合一卡扣帽 (套罩 TSC4A + 3 臂 0.42mm PETG X 向蛇形柔顺簧一体按键，倒扣零支撑，×2)
 │   ├── switch_cap_slim.stl    # SW1 二合一卡扣滑罩 (四角套罩 MSK12C02 本体 + 5 臂 0.42mm PETG 蛇形柔顺簧一体推钮，倒扣零支撑)
 │   ├── lanyard_pin.stl        # 沙漏型防滑挂绳限位销 (侧面齐平卡槽安装，防晃动)
 │   ├── diffuser_rgb_led1.stl  # 共用 LED1 (SK6805-EC15) Ø3.32mm 微弧柔光罩 (乳白/半透材料，与 3.98 共用)
@@ -85,9 +85,9 @@ hardware/
 | STL 文件名 | 实测尺寸 (`X × Y × Z mm`) | 层高 | 填充 / 支撑 | 建议材料与摆放 |
 | :--- | :---: | :---: | :---: | :--- |
 | [`case_front_zif.stl`](stl/case_front_zif.stl) / [`case_front_solder.stl`](stl/case_front_solder.stl) | `72.90 × 35.10 × 3.70` | `0.12 mm` | `100%` / 无需支撑 | PETG / PLA+ / 树脂；已正面朝下平放于 `Z=0`（内腔与 `U7` 削薄槽朝上直切，含 `45°` 视窗倒角、`U8` 亚克力槽 & `LED1` 柔光罩槽、对称双耳仓 & `Q_REV` 盲槽） |
-| [`case_back_standard.stl`](stl/case_back_standard.stl) | `72.90 × 35.10 × 9.60` | `0.12 - 0.16 mm` | `100%` / 局部轻支撑 | PETG / PLA+；**5500.2 mm³**，全平无凸起内壁（已移除 `M1` 凸台、5 根 PCB 压紧柱与 `SW4` 高柱）、**`J4` NFC 排线弯折槽**、**`BZ1` 顶边长条槽**、**`LED2..5` 顶部敞口 U 型槽**（整机 `11.65 mm`） |
-| [`case_back_longlife.stl`](stl/case_back_longlife.stl) | `72.90 × 35.10 × 12.60` | `0.12 - 0.16 mm` | `100%` / 局部轻支撑 | PETG / PLA+；**6656.8 mm³**，全平无凸起电池仓（兼容 `603040/603048` 等电芯）+ **`J4` NFC 排线弯折槽** + 纯平壁 `SW4` 复位孔（整机 `14.65 mm`） |
-| [`button_cap_func.stl`](stl/button_cap_func.stl) (**×2**) | `5.10 × 5.93 × 1.72` | `0.08 - 0.10 mm` | `100%` / 无需支撑 | **PETG（利用韧性回弹）**；套罩 `TSC4A` 本体（内空避开焊盘与 `1.50mm` 金属顶），双弧 `0.50mm` 柔性臂驱动按键 |
+| [`case_back_standard.stl`](stl/case_back_standard.stl) | `72.90 × 35.10 × 9.60` | `0.12 - 0.16 mm` | `100%` / 局部轻支撑 | PETG / PLA+；**5498.5 mm³**，全平无凸起内壁（已移除 `M1` 凸台、5 根 PCB 压紧柱与 `SW4` 高柱）、**`J4` NFC 排线弯折槽**、**`BZ1` 顶边长条槽**、**`LED2..5` 顶部敞口 U 型槽**（整机 `11.65 mm`） |
+| [`case_back_longlife.stl`](stl/case_back_longlife.stl) | `72.90 × 35.10 × 12.60` | `0.12 - 0.16 mm` | `100%` / 局部轻支撑 | PETG / PLA+；**6655.1 mm³**，全平无凸起电池仓（兼容 `603040/603048` 等电芯）+ **`J4` NFC 排线弯折槽** + 纯平壁 `SW4` 复位孔（整机 `14.65 mm`） |
+| [`button_cap_func.stl`](stl/button_cap_func.stl) (**×2**) | `4.56 × 5.76 × 1.84` | `0.08 - 0.12 mm` | `100%` / 无需支撑 | **PETG（`0.4mm` 喷嘴单壁 `0.42mm`）**；**20.9 mm³**，倒扣平放 `Z=0` 零悬空；3 臂 `X` 向蛇形柔顺簧（最小间隙 `0.29–0.64mm`、`0.30mm` 按压力仅 `22.2gf`） |
 | [`switch_cap_slim.stl`](stl/switch_cap_slim.stl) | `7.92 × 7.17 × 1.78` | `0.08 - 0.12 mm` | `100%` / 无需支撑 | **PETG（`0.4mm` 喷嘴单壁 `0.42mm`）**；**27.2 mm³**，倒扣平放 `Z=0` 零悬空；四角套罩 `MSK12C02` + 5 臂蛇形柔顺簧（`±0.80mm` 回弹力仅 `±16.3gf`，远低于开关自锁力 `130–150gf`） |
 | [`lanyard_pin.stl`](stl/lanyard_pin.stl) | `6.56 × 2.48 × 2.68` | `0.08 - 0.10 mm` | `100%` / 无需支撑 | PETG；工字哑铃防脱挂绳锁销，建议多壁环打印增强抗拉 |
 | [`diffuser_rgb_led1.stl`](stl/diffuser_rgb_led1.stl) | `3.32 × 3.32 × 0.96` | `0.08 - 0.10 mm` | `100%` / 无需支撑 | **乳白/半透明 PETG 或光敏树脂**；卡入前壳 `Ø3.40mm` 柔光罩台阶窗（与 `3.98` 共用） |
