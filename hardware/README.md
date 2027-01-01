@@ -47,14 +47,13 @@ hardware/
 ├── firmware_skeleton/         # 底座/手柄 USBFS CDC-ACM COBS+CRC16 协议与固件参考骨架
 ├── eda_pro/                   # 主线 EasyEDA Pro 导入包（pcb_213 / dock_213 / dock_213_hinge / pad_213 / pad_213_hinge / universal NFC）
 ├── old/                       # 历史废弃工程归档（pcb_combo / panel_combo_3up / nfc_fpc / universal_v_stand / 旧 hinge 等，见 old/README.md）
-├── stl/                       # 9 个直接切片打印的水密 STL (watertight=True, V3.0)
+├── stl/                       # 8 个直接切片打印的水密 STL (watertight=True, V3.0，已取消独立 lanyard_pin)
 │   ├── case_front_zif.stl     # ZIF 版前壳 (2.70mm 厚, 14.4mm 槽, 正面朝下 Z=0 直切, U8 亚克力槽, LED1 Ø3.4 柔光罩窗, U7 削薄透气槽 & PCB 压筋)
 │   ├── case_front_solder.stl  # 直焊版前壳 (21.4mm FPC 弯折槽，正面朝下 Z=0 直切，其余结构同 ZIF)
-│   ├── case_back_standard.stl # 标准后盖 (全平无凸起内壁, 去掉 M1/PCB压紧柱/SW4导孔柱, J4 NFC排线弯折凹槽, BZ1 顶边槽, LED2..5 顶部敞口 U 型槽, 整机 11.65mm)
-│   ├── case_back_longlife.stl # 长续航加厚后盖 (全平无凸起电池仓, 兼容 603040/603048, J4 NFC排线弯折凹槽, 扁平 SW4 复位孔, 整机 14.65mm)
+│   ├── case_back_standard.stl # 标准后盖 (全平电池仓, SW4 细径防歪导引套管, 一体挂绳柱, J4 NFC排线弯折槽, BZ1 顶边槽, LED2..5 顶部敞口 U 型槽, 整机 11.65mm)
+│   ├── case_back_longlife.stl # 长续航加厚后盖 (全平电池仓兼容 603040/603048, SW4 锥根导引套管, 一体挂绳柱, J4 NFC排线弯折槽, 整机 14.65mm)
 │   ├── button_cap_func.stl    # SW2 / SW3 二合一卡扣帽 (套罩 TSC4A + 3 臂 0.42mm PETG X 向蛇形柔顺簧一体按键，倒扣零支撑，×2)
 │   ├── switch_cap_slim.stl    # SW1 二合一卡扣滑罩 (四角套罩 MSK12C02 本体 + 5 臂 0.42mm PETG 蛇形柔顺簧一体推钮，倒扣零支撑)
-│   ├── lanyard_pin.stl        # 沙漏型防滑挂绳限位销 (侧面齐平卡槽安装，防晃动)
 │   ├── diffuser_rgb_led1.stl  # 共用 LED1 (SK6805-EC15) Ø3.32mm 微弧柔光罩 (乳白/半透材料，与 3.98 共用)
 │   └── acrylic_als_window.stl # 共用 U8 (LTR-303ALS-01) 3.40×3.40×0.80mm (R0.35) 亚克力透光片参考件 (与 3.98 共用)
 ├── 3d_models/                 # 8 个壳体零件 STEP 与 components/ 元件 STEP/WRL 库
@@ -74,22 +73,21 @@ hardware/
    - **无亚克力裸屏沉台 + 前壳直出屏框**：`69.80 × 35.10 mm` 紧凑卡扣壳体（`65.15 × 30.75 × 0.8 mm` 4 层板）。
    - **LTR-303ALS-01 下沉斜坡视窗**：前壳在 `U8 LTR-303ALS-01` 位置采用对称 `R=0.54mm` 圆弧下沉斜坡（约 `50°` 广角视场），直接露出 `2.0 × 2.0 mm` 感光芯片，**不遮挡进光也不需导光柱**。
    - **LED1 透明 PETG 导光柱**：仅 `LED1 SK6805-EC15` 处设计圆柱台阶导光柱 [`light_pipe_rgb.stl`](stl/light_pipe_rgb.stl)，印后卡入前壳导光孔。
-   - **工字哑铃防滑挂绳销**：挂绳穿过背壳顶边齐平开孔并绕入 [`lanyard_pin.stl`](stl/lanyard_pin.stl) 中心凹腰，压入背壳卡座合盖后锁死零晃动。
+   - **一体式防脱挂绳柱**：挂绳穿过背壳顶边齐平开孔后直接套在后盖内一体成型的圆角立柱（`(-27.10, 14.65)`，`1.80×1.30 mm`）上，合盖后由 PCB 封顶锁死（距板 `0.15 mm`），**无需独立 `lanyard_pin` 零件**。
 
 ---
 
 ## 🖨️ 3D 打印建议参数 (`hardware/stl/`)
 
-> **最新 `build123d` 外壳状态 (V3.0 / 二合一按键帽 + 无凸起内壁版)**：已通过 [`scripts/build_enclosure_213_b123d.py`](scripts/build_enclosure_213_b123d.py) 直接读取最新对称圆弧双耳版（`BZ1` / `J2` 双耳均外伸至 `X_k=-2.90`，全 8 拐角真圆弧）`epd213_c6_combo_v3.kicad_pcb` 参数化生成全部 9 件水密 STL 与 STEP（整机 **`72.90 × 35.10 × 11.65 / 14.65 mm`**）。经 **321 个真实 PCB 实体（含 `ATECC608B`）+ 官方 LCSC `J3/J4` + `M1` + 电池包络**校验 **0 碰撞**、**16/16 光学/声学/灌胶通道射线通过**、**`manifold3d` 装配与 `603048`/`J4` 排线/二合一帽校验全通过**（注：[`renders/enclosure_b123d_*.png`](renders/) 尚未按本版重渲，请以 `stl/` 与 `3d_models/` 为准）。
+> **最新 `build123d` 外壳状态 (V3.0 / 蛇形柔顺按键 + `SW4` 导管 + 一体挂绳柱版)**：已通过 [`scripts/build_enclosure_213_b123d.py`](scripts/build_enclosure_213_b123d.py) 直接读取最新对称圆弧双耳版（`BZ1` / `J2` 双耳均外伸至 `X_k=-2.90`，全 8 拐角真圆弧）`epd213_c6_combo_v3.kicad_pcb` 参数化生成全部 **8 件**水密 STL 与 STEP（整机 **`72.90 × 35.10 × 11.65 / 14.65 mm`**）。经 **321 个真实 PCB 实体（含 `ATECC608B`）+ 官方 LCSC `J3/J4` + `M1` + 电池包络**校验 **0 碰撞**、**16/16 光学/声学/灌胶通道射线通过**、**`manifold3d` 装配与 `SW4` 导管壁厚/合盖校验全通过**（注：[`renders/enclosure_b123d_*.png`](renders/) 尚未按本版重渲，请以 `stl/` 与 `3d_models/` 为准）。
 
 | STL 文件名 | 实测尺寸 (`X × Y × Z mm`) | 层高 | 填充 / 支撑 | 建议材料与摆放 |
 | :--- | :---: | :---: | :---: | :--- |
 | [`case_front_zif.stl`](stl/case_front_zif.stl) / [`case_front_solder.stl`](stl/case_front_solder.stl) | `72.90 × 35.10 × 3.70` | `0.12 mm` | `100%` / 无需支撑 | PETG / PLA+ / 树脂；已正面朝下平放于 `Z=0`（内腔与 `U7` 削薄槽朝上直切，含 `45°` 视窗倒角、`U8` 亚克力槽 & `LED1` 柔光罩槽、对称双耳仓 & `Q_REV` 盲槽） |
-| [`case_back_standard.stl`](stl/case_back_standard.stl) | `72.90 × 35.10 × 9.60` | `0.12 - 0.16 mm` | `100%` / 局部轻支撑 | PETG / PLA+；**5498.5 mm³**，全平无凸起内壁（已移除 `M1` 凸台、5 根 PCB 压紧柱与 `SW4` 高柱）、**`J4` NFC 排线弯折槽**、**`BZ1` 顶边长条槽**、**`LED2..5` 顶部敞口 U 型槽**（整机 `11.65 mm`） |
-| [`case_back_longlife.stl`](stl/case_back_longlife.stl) | `72.90 × 35.10 × 12.60` | `0.12 - 0.16 mm` | `100%` / 局部轻支撑 | PETG / PLA+；**6655.1 mm³**，全平无凸起电池仓（兼容 `603040/603048` 等电芯）+ **`J4` NFC 排线弯折槽** + 纯平壁 `SW4` 复位孔（整机 `14.65 mm`） |
+| [`case_back_standard.stl`](stl/case_back_standard.stl) | `72.90 × 35.10 × 9.60` | `0.12 - 0.16 mm` | `100%` / 局部轻支撑 | PETG / PLA+；**5534.6 mm³**，全平电池仓（保留 **`SW4` `Ø2.60/Ø1.24mm` 防歪导管** + **一体挂绳柱**）、**`J4` NFC 排线弯折槽**、**`BZ1` 顶边长条槽**、**`LED2..5` 顶部敞口 U 型槽**（整机 `11.65 mm`） |
+| [`case_back_longlife.stl`](stl/case_back_longlife.stl) | `72.90 × 35.10 × 12.60` | `0.12 - 0.16 mm` | `100%` / 局部轻支撑 | PETG / PLA+；**6703.5 mm³**，全平电池仓（兼容 `603040/603048` 等电芯）+ **`J4` NFC 排线弯折槽** + **`SW4` 锥根防歪导管** + **一体挂绳柱**（整机 `14.65 mm`） |
 | [`button_cap_func.stl`](stl/button_cap_func.stl) (**×2**) | `4.56 × 5.76 × 1.84` | `0.08 - 0.12 mm` | `100%` / 无需支撑 | **PETG（`0.4mm` 喷嘴单壁 `0.42mm`）**；**20.9 mm³**，倒扣平放 `Z=0` 零悬空；3 臂 `X` 向蛇形柔顺簧（最小间隙 `0.29–0.64mm`、`0.30mm` 按压力仅 `22.2gf`） |
 | [`switch_cap_slim.stl`](stl/switch_cap_slim.stl) | `7.92 × 7.17 × 1.78` | `0.08 - 0.12 mm` | `100%` / 无需支撑 | **PETG（`0.4mm` 喷嘴单壁 `0.42mm`）**；**27.2 mm³**，倒扣平放 `Z=0` 零悬空；四角套罩 `MSK12C02` + 5 臂蛇形柔顺簧（`±0.80mm` 回弹力仅 `±16.3gf`，远低于开关自锁力 `130–150gf`） |
-| [`lanyard_pin.stl`](stl/lanyard_pin.stl) | `6.56 × 2.48 × 2.68` | `0.08 - 0.10 mm` | `100%` / 无需支撑 | PETG；工字哑铃防脱挂绳锁销，建议多壁环打印增强抗拉 |
 | [`diffuser_rgb_led1.stl`](stl/diffuser_rgb_led1.stl) | `3.32 × 3.32 × 0.96` | `0.08 - 0.10 mm` | `100%` / 无需支撑 | **乳白/半透明 PETG 或光敏树脂**；卡入前壳 `Ø3.40mm` 柔光罩台阶窗（与 `3.98` 共用） |
 | [`acrylic_als_window.stl`](stl/acrylic_als_window.stl) | `3.40 × 3.40 × 0.80` | — | 激光切割参考 | **透明 PMMA 亚克力片**（`3.40×3.40×0.80 mm, R0.35`）压入 `U8` 压筋槽（与 `3.98` 共用，亦可透明树脂打印） |
 
@@ -100,7 +98,7 @@ hardware/
 1. **灌注 `LED2..5` 导光胶**（合盖/装板前进行）：后盖 4 条水平 U 型槽顶部（分模面侧）完全敞开，封住外侧出光口即可**从上往下直灌透明 UV 胶/光学环氧胶**排净气泡并固化；不再需要旧版松散 `light_pipe_aux.stl`。
 2. **前壳光学件**：将乳白柔光罩 [`diffuser_rgb_led1.stl`](stl/diffuser_rgb_led1.stl) 压入 `LED1` `Ø3.40mm` 槽，将 `3.40×3.40×0.80mm` 透明亚克力片压入 `U8` 压筋槽（内缩 `0.05mm` 防刮）。
 3. **PCB 预装二合一开关/按键帽**：先将 `SW1` 拨到居中/对应方向，把 [`switch_cap_slim.stl`](stl/switch_cap_slim.stl) 的四角外罩扣在 `SW1` 金属本体上并将套筒卡入白色拨柄，再将两枚 [`button_cap_func.stl`](stl/button_cap_func.stl) 直接扣罩在 `SW2` / `SW3` 本体上（无需再在后盖狭槽里对位穿装滑块）。
-4. **装板与电池**：挂绳绕入 [`lanyard_pin.stl`](stl/lanyard_pin.stl) 压入卡座；屏幕排线穿入前壳 FPC 槽并将主板轻按卡入前壳防晃压筋；锂电池（`303040`/`303048`/`603040`/`603048`）平放于全平无凸起的后盖电池仓内（引线接 `J2`），`J4` NFC 排线尾端自然折入底边内壁的排线弯折凹槽，连同预装好的 `SW1..3` 一起落入后盖宽口槽位，四边 6 卡扣咔哒锁紧。
+4. **装板与电池**：挂绳穿过顶边开孔直接套到后盖一体挂绳柱上；屏幕排线穿入前壳 FPC 槽并将主板轻按卡入前壳防晃压筋；锂电池（`303040`/`303048`/`603040`/`603048`）平放于全平无凸起的后盖电池仓内（引线接 `J2`），`J4` NFC 排线尾端自然折入底边内壁的排线弯折凹槽，连同预装好的 `SW1..3` 一起落入后盖宽口槽位，四边 6 卡扣咔哒锁紧。
 
 ---
 
