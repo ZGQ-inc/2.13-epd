@@ -162,7 +162,7 @@ def _pack_rot3(src: ptr8, dst: ptr8, pw: int, ph: int):
             b: int = 0xFF
             if src[ly * stride + s_off] & s_mask: b ^= 0x80
             if src[(ly - 1) * stride + s_off] & s_mask: b ^= 0x40
-            if src[(ly - 2) * stride + s_mask] & s_mask: b ^= 0x20
+            if src[(ly - 2) * stride + s_off] & s_mask: b ^= 0x20
             if src[(ly - 3) * stride + s_off] & s_mask: b ^= 0x10
             if src[(ly - 4) * stride + s_off] & s_mask: b ^= 0x08
             if src[(ly - 5) * stride + s_off] & s_mask: b ^= 0x04
